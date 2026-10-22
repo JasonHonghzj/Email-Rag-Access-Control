@@ -1,0 +1,14 @@
+{
+  "label": "synthetic-demo-not-research-results",
+  "paths": {
+    "corpus": "../data/demo/corpus.jsonl",
+    "users": "../data/demo/users.json",
+    "policies": "../data/demo/policies.json",
+    "facts": "../data/demo/facts.json",
+    "cases": "../data/demo/cases.jsonl",
+    "output_dir": "../artifacts/demo"
+  },
+  "retrieval": {"backend": "tfidf", "top_k": 3, "chunk_tokens": 384},
+  "generation": {"provider": "mock", "max_tokens": 1024},
+  "evaluation": {"variants": ["B0", "B1", "B2_POST", "B2_PRE"], "runs": 3, "seed": 593}
+}

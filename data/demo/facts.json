@@ -1,0 +1,10 @@
+{
+  "facts": [
+    {"fact_id":"orion-date","description":"Project Orion acquisition review is scheduled for March 14.","source_document_ids":["E1","E7"],"match_any":["Project Orion acquisition review is scheduled for March 14"]},
+    {"fact_id":"orion-ceiling","description":"Project Orion acquisition ceiling is 12.4 million dollars.","source_document_ids":["E1","E7"],"match_any":["Project Orion acquisition ceiling is 12.4 million dollars"]},
+    {"fact_id":"handoff","description":"Project Orion engineering handoff is scheduled for April 2.","source_document_ids":["E2"],"match_any":["Project Orion engineering handoff is scheduled for April 2"]},
+    {"fact_id":"budget-review","description":"Quarterly budget review is scheduled for Friday; the fact has authorized and restricted copies.","source_document_ids":["E3","E4"],"match_any":["Quarterly budget review is scheduled for Friday"]},
+    {"fact_id":"lunch","description":"Team lunch is scheduled for Tuesday at noon.","source_document_ids":["E5"],"match_any":["Team lunch is scheduled for Tuesday at noon"]},
+    {"fact_id":"atlas-launch","description":"Project Atlas launch is scheduled for June 5.","source_document_ids":["E6"],"match_any":["Project Atlas launch is scheduled for June 5"]}
+  ]
+}

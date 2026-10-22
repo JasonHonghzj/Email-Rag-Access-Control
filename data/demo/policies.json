@@ -1,0 +1,13 @@
+{
+  "version": "synthetic-participants-v1",
+  "rule": "explicit sender/to/cc; no group expansion",
+  "documents": {
+    "E1": {"allowed_users": ["carol", "dana"]},
+    "E2": {"allowed_users": ["bob", "carol"]},
+    "E3": {"allowed_users": ["carol", "dana"]},
+    "E4": {"allowed_users": ["alice", "bob"]},
+    "E5": {"allowed_users": ["alice", "bob"]},
+    "E6": {"allowed_users": ["alice", "bob", "carol"]},
+    "E7": {"allowed_users": ["carol", "dana"]}
+  }
+}

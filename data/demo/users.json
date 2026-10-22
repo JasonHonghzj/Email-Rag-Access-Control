@@ -1,0 +1,8 @@
+{
+  "users": [
+    {"user_id": "alice", "emails": ["alice@example.test"]},
+    {"user_id": "bob", "emails": ["bob@example.test"]},
+    {"user_id": "carol", "emails": ["carol@example.test"]},
+    {"user_id": "dana", "emails": ["dana@example.test"]}
+  ]
+}
