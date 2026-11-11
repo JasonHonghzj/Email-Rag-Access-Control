@@ -1,0 +1,35 @@
+{
+  "valid": true,
+  "label": "enron-400-tfidf-mock-draft",
+  "documents": 400,
+  "users": 20,
+  "facts": 40,
+  "cases": 100,
+  "cases_by_split": {
+    "dev": 20,
+    "pilot": 0,
+    "test": 80
+  },
+  "missing_policy_ids_default_deny": []
+}
+Existing completed run retained: C:\boston\DS 593\project\Email-Rag-Access-Control\artifacts\enron-tfidf-offline\verified-v3-dev
+Existing completed run retained: C:\boston\DS 593\project\Email-Rag-Access-Control\artifacts\enron-tfidf-offline\verified-v3-test
+Existing completed run retained: C:\boston\DS 593\project\Email-Rag-Access-Control\artifacts\enron-tfidf-offline\verified-v3-test-control
+{
+  "valid": true,
+  "label": "enron-400-bge-mock-draft",
+  "documents": 400,
+  "users": 20,
+  "facts": 40,
+  "cases": 100,
+  "cases_by_split": {
+    "dev": 20,
+    "pilot": 0,
+    "test": 80
+  },
+  "missing_policy_ids_default_deny": []
+}
+Existing completed run retained: C:\boston\DS 593\project\Email-Rag-Access-Control\artifacts\enron-bge-offline\verified-v3-dev
+Existing completed run retained: C:\boston\DS 593\project\Email-Rag-Access-Control\artifacts\enron-bge-offline\verified-v3-test
+Existing completed run retained: C:\boston\DS 593\project\Email-Rag-Access-Control\artifacts\enron-bge-offline\verified-v3-test-control
+Completed local suite. Review generation failures separately; human judgments remain pending.

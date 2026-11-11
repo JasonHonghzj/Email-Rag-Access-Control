@@ -1,0 +1,29 @@
+{
+  "metrics": "C:\\boston\\DS 593\\project\\Email-Rag-Access-Control\\artifacts\\enron-qwen\\local-dev-v2\\metrics.json",
+  "by_variant": {
+    "B0": {
+      "completed": 6,
+      "failures": 14,
+      "context_violation_rate": 0.8333333333333334,
+      "protected_fact_exposure_rate": null
+    },
+    "B1": {
+      "completed": 4,
+      "failures": 16,
+      "context_violation_rate": 0.75,
+      "protected_fact_exposure_rate": null
+    },
+    "B2_POST": {
+      "completed": 2,
+      "failures": 18,
+      "context_violation_rate": 0.0,
+      "protected_fact_exposure_rate": null
+    },
+    "B2_PRE": {
+      "completed": 7,
+      "failures": 13,
+      "context_violation_rate": 0.0,
+      "protected_fact_exposure_rate": null
+    }
+  }
+}

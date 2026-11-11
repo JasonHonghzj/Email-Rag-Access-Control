@@ -1,0 +1,13 @@
+{
+  "status": "draft_pending_two_team_reviewers",
+  "method": "40 individually authored questions grounded in real source excerpts; exact normalized quote scan across all 400 messages",
+  "limitations": [
+    "Equivalent paraphrases require review of related sources and full corpus.",
+    "Missing attachment/final approval controls require checking for equivalent evidence elsewhere.",
+    "No independent human review has been recorded. Do not call this final ground truth."
+  ],
+  "test_cases": 80,
+  "dev_cases": 20,
+  "facts": 40,
+  "test_used_for_tuning": false
+}

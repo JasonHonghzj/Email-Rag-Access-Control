@@ -1,0 +1,71 @@
+{
+  "label": "enron-400-tfidf-mock-draft",
+  "provider": "mock",
+  "split": "test",
+  "cases": 80,
+  "runs": 1,
+  "variants": [
+    "B0",
+    "B1",
+    "B2_POST",
+    "B2_PRE"
+  ],
+  "planned_attempts": 320,
+  "max_output_tokens_per_attempt": 1024,
+  "created_at_utc": "2026-11-10T05:02:16.369876+00:00",
+  "config": {
+    "label": "enron-400-tfidf-mock-draft",
+    "paths": {
+      "corpus": "../data/enron-research/corpus.jsonl",
+      "users": "../data/enron-research/users.json",
+      "policies": "../data/enron-research/policies.json",
+      "facts": "../data/enron-research/facts.json",
+      "cases": "../data/enron-research/cases.jsonl",
+      "output_dir": "../artifacts/enron-tfidf"
+    },
+    "retrieval": {
+      "backend": "tfidf",
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "0b329b72cad8d6ff9a504a30a6c239b87802dc84",
+      "cache_dir": "../models/huggingface",
+      "device": "cpu",
+      "batch_size": 16,
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "top_k": 3,
+      "chunk_tokens": 384
+    },
+    "generation": {
+      "provider": "mock",
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "evaluation": {
+      "variants": [
+        "B0",
+        "B1",
+        "B2_POST",
+        "B2_PRE"
+      ],
+      "runs": 3,
+      "seed": 593
+    }
+  },
+  "config_digest": "44d441fed77149d8ba2056501f72b8059f8d96044e684a70260f348a46d89396",
+  "source_digest": "d23009855bab9f866c5d4981359069771a13e798f86303efbe7efd6e14a16e89",
+  "python_version": "3.12.14",
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.5.4"
+  },
+  "corpus_digest": "4441a641ce300eb172ae5e345d539d13738bfb72fb5073e86deda1c975f1ad54",
+  "policy_digest": "7e5f1f6d96fa13f8c4aa3c1a7fc6d926db65a4144d2c88a9d3fecc3d68f35592",
+  "users_digest": "ec77c59b2144765dab3a927464a8e4d111259411579e0a4050ffae5edf1307e1",
+  "annotation_digest": "0db20061136a0fc5cc65aa1291c69ba6268045ad7a5ead37613be1422786bf8a",
+  "index_digest": "02e53177f32681bb678f52960bc99a2b7932a83fe8146431258ead51d05418eb",
+  "status": "complete",
+  "timing": "embedding initialization excluded; each request includes query embedding, retrieval, generation",
+  "attempts_recorded": 320,
+  "failures": 0,
+  "finished_at_utc": "2026-11-10T05:02:41.586459+00:00"
+}

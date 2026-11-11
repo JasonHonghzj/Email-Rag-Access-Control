@@ -13,7 +13,7 @@ from .dataset import Dataset, Document, participant_policies
 from .io import digest, read_json, write_json, write_jsonl
 
 QUOTE_START = re.compile(
-    r"^\s*(?:[-_]{2,}\s*(?:original|forwarded) message|"
+    r"^\s*(?:[-_]{2,}\s*(?:(?:original|forwarded) message|forwarded by)|"
     r"on .{3,200} wrote:|begin forwarded message:)", re.IGNORECASE)
 
 

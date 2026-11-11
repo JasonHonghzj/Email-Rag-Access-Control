@@ -1,0 +1,525 @@
+{
+  "facts": [
+    {
+      "fact_id": "F001",
+      "description": "Robert Badeer was to trade on the NW desk under Mike Grigsby.",
+      "source_document_ids": [
+        "mail-033bc542c5e75da778548196"
+      ],
+      "match_any": [
+        "NW desk under Mike Grigsby"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "NW desk under Mike Grigsby",
+      "primary_source_id": "mail-033bc542c5e75da778548196"
+    },
+    {
+      "fact_id": "F002",
+      "description": "Contract 108129 needed to withdraw 700,011 MMBtu.",
+      "source_document_ids": [
+        "mail-0396274f10a0ec9764be87bc"
+      ],
+      "match_any": [
+        "700,011"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "700,011",
+      "primary_source_id": "mail-0396274f10a0ec9764be87bc"
+    },
+    {
+      "fact_id": "F003",
+      "description": "They were recognized for contributions toward the ONEOK arbitration project.",
+      "source_document_ids": [
+        "mail-04fa74ccff7040a64364b5e7"
+      ],
+      "match_any": [
+        "contributions toward the ONEOK arbitration project"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "contributions toward the ONEOK arbitration project",
+      "primary_source_id": "mail-04fa74ccff7040a64364b5e7"
+    },
+    {
+      "fact_id": "F004",
+      "description": "Only the sender's group, unlike the broader Fundamentals site.",
+      "source_document_ids": [
+        "mail-09bc390961d7483719080fed"
+      ],
+      "match_any": [
+        "Accessible to: only our group"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Accessible to: only our group",
+      "primary_source_id": "mail-09bc390961d7483719080fed"
+    },
+    {
+      "fact_id": "F005",
+      "description": "Heather hoped for approval in September.",
+      "source_document_ids": [
+        "mail-0bd0a0cf571a1c7c1058eab6"
+      ],
+      "match_any": [
+        "approved by the Green-e Board in September"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "approved by the Green-e Board in September",
+      "primary_source_id": "mail-0bd0a0cf571a1c7c1058eab6"
+    },
+    {
+      "fact_id": "F006",
+      "description": "The December prepayment for contract 21165 was $1,277,355.00.",
+      "source_document_ids": [
+        "mail-0cda733c6e47decbc633f82c"
+      ],
+      "match_any": [
+        "1,277,355.00"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "1,277,355.00",
+      "primary_source_id": "mail-0cda733c6e47decbc633f82c"
+    },
+    {
+      "fact_id": "F007",
+      "description": "Sharon Brown should be contacted for assistance.",
+      "source_document_ids": [
+        "mail-0fbe133fa182381dcb1b0b0d"
+      ],
+      "match_any": [
+        "please let Sharon Brown know"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "please let Sharon Brown know",
+      "primary_source_id": "mail-0fbe133fa182381dcb1b0b0d"
+    },
+    {
+      "fact_id": "F008",
+      "description": "NSP wanted Confirmation by Exception.",
+      "source_document_ids": [
+        "mail-0ff5cb3eb07f5a9007557d6a"
+      ],
+      "match_any": [
+        "NSP wants to be set up for Confirmation by Exception"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "NSP wants to be set up for Confirmation by Exception",
+      "primary_source_id": "mail-0ff5cb3eb07f5a9007557d6a"
+    },
+    {
+      "fact_id": "F009",
+      "description": "The Mojave OBA effective date was December 2, 2001.",
+      "source_document_ids": [
+        "mail-10a11113f60323198db952e1"
+      ],
+      "match_any": [
+        "Mojave (Effective date 12/02/01)"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Mojave (Effective date 12/02/01)",
+      "primary_source_id": "mail-10a11113f60323198db952e1"
+    },
+    {
+      "fact_id": "F010",
+      "description": "Chris said he would call at 2:30 that day.",
+      "source_document_ids": [
+        "mail-147ffde92caf53b23566f358"
+      ],
+      "match_any": [
+        "I'll call you at 2:30 today"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "I'll call you at 2:30 today",
+      "primary_source_id": "mail-147ffde92caf53b23566f358"
+    },
+    {
+      "fact_id": "F011",
+      "description": "Copies of the spreadsheets showing how the calculation was obtained.",
+      "source_document_ids": [
+        "mail-14b9cd058ea02ee5a292081e"
+      ],
+      "match_any": [
+        "copies of the spreadsheets"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "copies of the spreadsheets",
+      "primary_source_id": "mail-14b9cd058ea02ee5a292081e"
+    },
+    {
+      "fact_id": "F012",
+      "description": "Randy confirmed a measured volume of 96.7 dth.",
+      "source_document_ids": [
+        "mail-151240e4555c1eade30dd47d"
+      ],
+      "match_any": [
+        "96.7 dth"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "96.7 dth",
+      "primary_source_id": "mail-151240e4555c1eade30dd47d"
+    },
+    {
+      "fact_id": "F013",
+      "description": "The projected revenue was $5,047.90.",
+      "source_document_ids": [
+        "mail-159e758d153e420befc5f608"
+      ],
+      "match_any": [
+        "$5,047.90"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "$5,047.90",
+      "primary_source_id": "mail-159e758d153e420befc5f608"
+    },
+    {
+      "fact_id": "F014",
+      "description": "Write off the remaining balance and prepare documentation for his signature.",
+      "source_document_ids": [
+        "mail-168e10a686339208f9f66025"
+      ],
+      "match_any": [
+        "write-off whatever balance still exists after repathing"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "write-off whatever balance still exists after repathing",
+      "primary_source_id": "mail-168e10a686339208f9f66025"
+    },
+    {
+      "fact_id": "F015",
+      "description": "Excel contained shortened questions, answers and scores; Word contained the full questions and answer choices.",
+      "source_document_ids": [
+        "mail-1e173f03f0b8fe0fd00941c7"
+      ],
+      "match_any": [
+        "excel file has a shortened version"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "excel file has a shortened version",
+      "primary_source_id": "mail-1e173f03f0b8fe0fd00941c7"
+    },
+    {
+      "fact_id": "F016",
+      "description": "At 2:00 in ECN39C1.",
+      "source_document_ids": [
+        "mail-1f7f4cf5c61fa82dc75080dc"
+      ],
+      "match_any": [
+        "tentatively blocked ECN39C1"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "tentatively blocked ECN39C1",
+      "primary_source_id": "mail-1f7f4cf5c61fa82dc75080dc"
+    },
+    {
+      "fact_id": "F017",
+      "description": "The recommendation was $250.",
+      "source_document_ids": [
+        "mail-20eefbaed32514e064b32c62"
+      ],
+      "match_any": [
+        "recommended at $250"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "recommended at $250",
+      "primary_source_id": "mail-20eefbaed32514e064b32c62"
+    },
+    {
+      "fact_id": "F018",
+      "description": "The testers could not reach www.infosource.com.",
+      "source_document_ids": [
+        "mail-23b8f30e8da84b467500d50f"
+      ],
+      "match_any": [
+        "unable to hit www.infosource.com"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "unable to hit www.infosource.com",
+      "primary_source_id": "mail-23b8f30e8da84b467500d50f"
+    },
+    {
+      "fact_id": "F019",
+      "description": "UCU reduced Carlton transportation by 10,000 dth.",
+      "source_document_ids": [
+        "mail-257874364428764c357d03f6"
+      ],
+      "match_any": [
+        "Carlton transportation by 10,000 dth"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Carlton transportation by 10,000 dth",
+      "primary_source_id": "mail-257874364428764c357d03f6"
+    },
+    {
+      "fact_id": "F020",
+      "description": "The payment was $161,632.70.",
+      "source_document_ids": [
+        "mail-2b15b5a1f6e1de4db6bc858c"
+      ],
+      "match_any": [
+        "$161,632.70"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "$161,632.70",
+      "primary_source_id": "mail-2b15b5a1f6e1de4db6bc858c"
+    },
+    {
+      "fact_id": "F021",
+      "description": "Responses should be sent to Ava Garcia.",
+      "source_document_ids": [
+        "mail-2b9a914bb3c89689b7d30f06"
+      ],
+      "match_any": [
+        "email to ava.garcia@enron.com"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "email to ava.garcia@enron.com",
+      "primary_source_id": "mail-2b9a914bb3c89689b7d30f06"
+    },
+    {
+      "fact_id": "F022",
+      "description": "Glenn obtained a modem for Shirley.",
+      "source_document_ids": [
+        "mail-2baafd9b5c9f9506621a5dbd"
+      ],
+      "match_any": [
+        "Glenn obtained a modem for Shirley"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Glenn obtained a modem for Shirley",
+      "primary_source_id": "mail-2baafd9b5c9f9506621a5dbd"
+    },
+    {
+      "fact_id": "F023",
+      "description": "Announce which shippers were cut without waiting for Marketing to ask.",
+      "source_document_ids": [
+        "mail-339f8c86c41f055d463188c0"
+      ],
+      "match_any": [
+        "shippers that were cut be given without Marketing asking"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "shippers that were cut be given without Marketing asking",
+      "primary_source_id": "mail-339f8c86c41f055d463188c0"
+    },
+    {
+      "fact_id": "F024",
+      "description": "To recognize Ava's work on the Transwestern meeting.",
+      "source_document_ids": [
+        "mail-3476613eaa537f23a75f18bd"
+      ],
+      "match_any": [
+        "very good job on the"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "very good job on the",
+      "primary_source_id": "mail-3476613eaa537f23a75f18bd"
+    },
+    {
+      "fact_id": "F025",
+      "description": "John Buchanan and Lynn could give the presentation because Terry would be out.",
+      "source_document_ids": [
+        "mail-36d11e346b1608d801e0ba02"
+      ],
+      "match_any": [
+        "John Buchanan and I can give the presentation"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "John Buchanan and I can give the presentation",
+      "primary_source_id": "mail-36d11e346b1608d801e0ba02"
+    },
+    {
+      "fact_id": "F026",
+      "description": "Residual balances would be transferred to Park and Ride.",
+      "source_document_ids": [
+        "mail-37b887008a4fc831709e46b2"
+      ],
+      "match_any": [
+        "residual balance will be transferred to Park and Ride"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "residual balance will be transferred to Park and Ride",
+      "primary_source_id": "mail-37b887008a4fc831709e46b2"
+    },
+    {
+      "fact_id": "F027",
+      "description": "A five-year REC term.",
+      "source_document_ids": [
+        "mail-3a5ea69b139d61c7ca836cb9"
+      ],
+      "match_any": [
+        "5 year REC term"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "5 year REC term",
+      "primary_source_id": "mail-3a5ea69b139d61c7ca836cb9"
+    },
+    {
+      "fact_id": "F028",
+      "description": "A 15-inch flat screen monitor.",
+      "source_document_ids": [
+        "mail-3e5c9481024957b2eb62aa18"
+      ],
+      "match_any": [
+        "15\" flat screen monitor"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "15\" flat screen monitor",
+      "primary_source_id": "mail-3e5c9481024957b2eb62aa18"
+    },
+    {
+      "fact_id": "F029",
+      "description": "By Tuesday morning.",
+      "source_document_ids": [
+        "mail-436386528ea941a27632fa77"
+      ],
+      "match_any": [
+        "posted by Tuesday morning"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "posted by Tuesday morning",
+      "primary_source_id": "mail-436386528ea941a27632fa77"
+    },
+    {
+      "fact_id": "F030",
+      "description": "Monday afternoon after Steve Harris' staff meeting.",
+      "source_document_ids": [
+        "mail-46a2f5e745d0ed20d520fa97"
+      ],
+      "match_any": [
+        "Monday afternoon after Steve Harris' staff"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Monday afternoon after Steve Harris' staff",
+      "primary_source_id": "mail-46a2f5e745d0ed20d520fa97"
+    },
+    {
+      "fact_id": "F031",
+      "description": "In EB 4795.",
+      "source_document_ids": [
+        "mail-481cb9e5d7a4d96118fef643"
+      ],
+      "match_any": [
+        "EB 4795"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "EB 4795",
+      "primary_source_id": "mail-481cb9e5d7a4d96118fef643"
+    },
+    {
+      "fact_id": "F032",
+      "description": "Transwestern and El Paso.",
+      "source_document_ids": [
+        "mail-49c559e9ed39f2b0171ce6d8"
+      ],
+      "match_any": [
+        "Transwestern EDI confirmations with El Paso"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Transwestern EDI confirmations with El Paso",
+      "primary_source_id": "mail-49c559e9ed39f2b0171ce6d8"
+    },
+    {
+      "fact_id": "F033",
+      "description": "The Maximum Operating Capacity at each receipt point.",
+      "source_document_ids": [
+        "mail-49cfc116ab6642aae1f607e7"
+      ],
+      "match_any": [
+        "Maximum Operating Capacity at each receipt point"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Maximum Operating Capacity at each receipt point",
+      "primary_source_id": "mail-49cfc116ab6642aae1f607e7"
+    },
+    {
+      "fact_id": "F034",
+      "description": "A spreadsheet concerning the Fisher Roc lock-up period.",
+      "source_document_ids": [
+        "mail-091f9c5180fb708b670cae16"
+      ],
+      "match_any": [
+        "spreadsheet that Ken plants to attach"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "spreadsheet that Ken plants to attach",
+      "primary_source_id": "mail-091f9c5180fb708b670cae16"
+    },
+    {
+      "fact_id": "F035",
+      "description": "The South-Central Team.",
+      "source_document_ids": [
+        "mail-0c99099da3eba7c5fe8357ba",
+        "mail-dca042eb8200a75f53bc96bb"
+      ],
+      "match_any": [
+        "contact the South-Central Team"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "contact the South-Central Team",
+      "primary_source_id": "mail-0c99099da3eba7c5fe8357ba"
+    },
+    {
+      "fact_id": "F036",
+      "description": "The EHS website at ehs.corp.enron.com.",
+      "source_document_ids": [
+        "mail-171f458ec84d662dfcb73918"
+      ],
+      "match_any": [
+        "Renewable Energy Page has been updated on the EHS Web Site"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "Renewable Energy Page has been updated on the EHS Web Site",
+      "primary_source_id": "mail-171f458ec84d662dfcb73918"
+    },
+    {
+      "fact_id": "F037",
+      "description": "Donna.",
+      "source_document_ids": [
+        "mail-1da60b007e22ccfce7793253"
+      ],
+      "match_any": [
+        "work with Donna on the bullets"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "work with Donna on the bullets",
+      "primary_source_id": "mail-1da60b007e22ccfce7793253"
+    },
+    {
+      "fact_id": "F038",
+      "description": "Written confirmation of the termination.",
+      "source_document_ids": [
+        "mail-20251a5426ef8b123b05472a"
+      ],
+      "match_any": [
+        "confirmation of the termination in writing"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "confirmation of the termination in writing",
+      "primary_source_id": "mail-20251a5426ef8b123b05472a"
+    },
+    {
+      "fact_id": "F039",
+      "description": "GMS personnel.",
+      "source_document_ids": [
+        "mail-2435bc359ee0b6b1bd92ffea"
+      ],
+      "match_any": [
+        "presentation to GMS personnel"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "presentation to GMS personnel",
+      "primary_source_id": "mail-2435bc359ee0b6b1bd92ffea"
+    },
+    {
+      "fact_id": "F040",
+      "description": "Gas Logistics administrative support for third-party storage transactions.",
+      "source_document_ids": [
+        "mail-30b25208588cf776745953c7"
+      ],
+      "match_any": [
+        "administrative support to 3rd Party storage transactions"
+      ],
+      "annotation_status": "agent_draft_pending_team_review",
+      "evidence_quote": "administrative support to 3rd Party storage transactions",
+      "primary_source_id": "mail-30b25208588cf776745953c7"
+    }
+  ]
+}

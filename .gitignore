@@ -7,3 +7,5 @@ artifacts/
 data/enron/
 models/
 *.partial
+.worktmp/
+data/raw-enron/

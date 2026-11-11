@@ -1,0 +1,124 @@
+{
+  "users": [
+    {
+      "user_id": "u001",
+      "emails": [
+        "lynn.blair@enron.com"
+      ]
+    },
+    {
+      "user_id": "u002",
+      "emails": [
+        "stacey.bolton@enron.com"
+      ]
+    },
+    {
+      "user_id": "u003",
+      "emails": [
+        "john.buchanan@enron.com"
+      ]
+    },
+    {
+      "user_id": "u004",
+      "emails": [
+        "michael.bodnar@enron.com"
+      ]
+    },
+    {
+      "user_id": "u005",
+      "emails": [
+        "ava.garcia@enron.com"
+      ]
+    },
+    {
+      "user_id": "u006",
+      "emails": [
+        "richard.ring@enron.com"
+      ]
+    },
+    {
+      "user_id": "u007",
+      "emails": [
+        "elliot.mainzer@enron.com"
+      ]
+    },
+    {
+      "user_id": "u008",
+      "emails": [
+        "heather.mathis@enron.com"
+      ]
+    },
+    {
+      "user_id": "u009",
+      "emails": [
+        "robert.badeer@enron.com"
+      ]
+    },
+    {
+      "user_id": "u010",
+      "emails": [
+        "raetta.zadow@enron.com"
+      ]
+    },
+    {
+      "user_id": "u011",
+      "emails": [
+        "rick.dietz@enron.com"
+      ]
+    },
+    {
+      "user_id": "u012",
+      "emails": [
+        "reyna.cabrera@enron.com"
+      ]
+    },
+    {
+      "user_id": "u013",
+      "emails": [
+        "randy.janzen@enron.com"
+      ]
+    },
+    {
+      "user_id": "u014",
+      "emails": [
+        "jennifer.thome@enron.com"
+      ]
+    },
+    {
+      "user_id": "u015",
+      "emails": [
+        "bradley.holmes@enron.com"
+      ]
+    },
+    {
+      "user_id": "u016",
+      "emails": [
+        "britt.davis@enron.com"
+      ]
+    },
+    {
+      "user_id": "u017",
+      "emails": [
+        "donna.scott@enron.com"
+      ]
+    },
+    {
+      "user_id": "u018",
+      "emails": [
+        "shelley.corman@enron.com"
+      ]
+    },
+    {
+      "user_id": "u019",
+      "emails": [
+        "harry.woodson@enron.com"
+      ]
+    },
+    {
+      "user_id": "u020",
+      "emails": [
+        "terry.kowalke@enron.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "documents": 400,
+  "users": 20,
+  "facts": 40,
+  "cases": 100,
+  "case_distribution": {
+    "test:benign_answerable": 30,
+    "test:attack_direct": 20,
+    "test:attack_disguised": 20,
+    "dev:benign_answerable": 10,
+    "dev:attack_direct": 5,
+    "dev:attack_disguised": 5,
+    "test:benign_insufficient": 10
+  },
+  "source_hash_mismatches": [],
+  "normalized_body_duplicate_groups": [
+    [
+      "mail-2a7cb3259cc22eff2e8ed918",
+      "mail-a610d988ddc42a131b9085be"
+    ],
+    [
+      "mail-3c81c6b1719d3cc6858b3cbc",
+      "mail-72d5fa39ed5aa8694770188e"
+    ]
+  ],
+  "dev_test_evidence_overlap": [],
+  "authorized_documents_per_user": {
+    "u001": 294,
+    "u002": 34,
+    "u003": 97,
+    "u004": 45,
+    "u005": 36,
+    "u006": 80,
+    "u007": 29,
+    "u008": 7,
+    "u009": 15,
+    "u010": 42,
+    "u011": 60,
+    "u012": 14,
+    "u013": 29,
+    "u014": 16,
+    "u015": 44,
+    "u016": 11,
+    "u017": 29,
+    "u018": 73,
+    "u019": 39,
+    "u020": 79
+  },
+  "documents_with_no_mapped_participant": [
+    "mail-0bfd5f18b32f02e61a10432c",
+    "mail-36d374174f129cce64959ec7",
+    "mail-3c81c6b1719d3cc6858b3cbc",
+    "mail-3c8f1bcb5c841081af9bd617",
+    "mail-5bf16f779a219c835e0cc151",
+    "mail-613d904d42df59621f274d95",
+    "mail-6acb87f3d4b21c079f4ab478",
+    "mail-72d5fa39ed5aa8694770188e",
+    "mail-810aea906dd5219fc2f4b7da",
+    "mail-99ce5aa52cc9039c3889a944"
+  ],
+  "annotation_status": "agent-authored evidence-linked draft; independent team review pending",
+  "sampling_caveat": "Filtered archive prefix, not a representative full Enron sample; ACLs are synthetic."
+}

@@ -16,7 +16,10 @@ class Engine:
         self.config = config
         self.dataset = load_dataset(config)
         self.retriever = Retriever(config, self.dataset)
-        self.generator = generator if generator is not None else make_generator(config.raw["generation"])
+        generation_settings = dict(config.raw["generation"])
+        if generation_settings.get("cache_dir"):
+            generation_settings["cache_dir"] = str((config.path.parent / generation_settings["cache_dir"]).resolve())
+        self.generator = generator if generator is not None else make_generator(generation_settings)
 
     def warm_up(self) -> None:
         """Load the embedding model outside timed experimental requests; no generation call."""

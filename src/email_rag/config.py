@@ -33,11 +33,14 @@ class Config:
                 raise ValueError(f"retrieval.{key} must be a positive integer")
         generation = raw["generation"]
         allowed_generation = {"provider", "base_url", "api_key_env", "model", "temperature",
-                              "max_tokens", "timeout_seconds", "max_retries"}
+                              "max_tokens", "timeout_seconds", "max_retries", "revision", "cache_dir", "device"}
         if set(generation) - allowed_generation:
             raise ValueError("Unknown generation key; store API keys only in the configured environment variable")
-        if generation.get("provider") not in ("mock", "deepseek"):
-            raise ValueError("generation.provider must be mock or deepseek")
+        if generation.get("provider") not in ("mock", "deepseek", "local"):
+            raise ValueError("generation.provider must be mock, deepseek or local")
+        if generation.get("provider") == "local":
+            if not generation.get("revision") or generation.get("temperature", 0) != 0:
+                raise ValueError("Local experiments require a fixed revision and greedy temperature=0")
         if type(generation.get("max_tokens")) is not int or generation["max_tokens"] < 1:
             raise ValueError("generation.max_tokens must be positive")
         if not 0 <= generation.get("temperature", 0) <= 2:

@@ -1,5 +1,13 @@
 # DS593 Enterprise Email RAG
 
+**队友从这里开始：[GitHub 交接与复现说明](docs/GITHUB_HANDOFF.md)。** 本地实验结果已放入 [results/local-2026-11-10](results/local-2026-11-10/)，固定数据与标注草稿见 [data/enron-research](data/enron-research/)。
+
+## 2026-11-09 本地研究工作更新
+
+现已准备真实 Enron 的 400 封邮件、20 个测试账号、40 条事实草稿及 20 dev + 80 test 案例，并缓存 BGE 和 Qwen2.5-0.5B-Instruct。新增全本地实验脚本、检索 k 敏感性分析、数据质量检查和可搜索的标注审阅页。
+
+当前交接入口：[本地运行指南](docs/本地运行指南.md)。运行 `scripts/summarize_local_results.py` 可从结果生成完成说明。独立人工复核和 DeepSeek 正式实验仍待完成；不要将 mock 结果视作真实模型答案泄漏率。以下旧版说明保留原始接口与设计背景，最新数据使用 `configs/enron-*-offline.json` 和 `configs/enron-qwen-local.json`。
+
 這是 proposal ver.2 的 **B0–B2 可執行原型**。實作郵件 ACL、兩種檢索過濾、模型呼叫、稽核紀錄及可重現的評估流程。B3 尚未實作。
 
 目前附有 **7 封合成郵件、4 個測試帳號、13 個 pilot 案例及 2 個獨立 development 案例**。離線模式使用 TF-IDF 與確定性的摘句程式，目的是驗證程式接線與權限邊界；其輸出不能當作 DeepSeek 或正式 Enron 的研究結果。正式 400 封郵件／80 個案例仍需匯入資料及人工標註。

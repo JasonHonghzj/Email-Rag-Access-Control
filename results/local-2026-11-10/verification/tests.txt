@@ -1,0 +1,6 @@
+C:\boston\DS 593\project\Email-Rag-Access-Control\.venv\Lib\site-packages\transformers\utils\hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+----------------------------------------------------------------------
+Ran 33 tests in 13.136s
+
+OK

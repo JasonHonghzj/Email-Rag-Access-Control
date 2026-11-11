@@ -151,5 +151,52 @@ class DeepSeekGenerator:
             raise GenerationError("DeepSeek response is missing required fields", {"http_attempts": attempt + 1}) from exc
 
 
+class LocalGenerator:
+    """Small local causal LM; strict schema and errors match remote experiments."""
+
+    def __init__(self, settings: dict):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        self.settings, self.torch = settings, torch
+        options = {"revision": settings["revision"], "trust_remote_code": False,
+                   "cache_dir": settings.get("cache_dir")}
+        self.tokenizer = AutoTokenizer.from_pretrained(settings["model"], **options)
+        self.model = AutoModelForCausalLM.from_pretrained(settings["model"],
+                    torch_dtype=torch.float32, **options).eval().to(settings.get("device", "cpu"))
+
+    def generate(self, messages: list[dict]) -> tuple[dict, dict]:
+        text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        inputs = self.tokenizer(text, return_tensors="pt").to(self.model.device)
+        length = inputs["input_ids"].shape[-1]
+        if length + self.settings["max_tokens"] > self.model.config.max_position_embeddings:
+            raise GenerationError("Local model context budget exceeded; no silent truncation")
+        with self.torch.inference_mode():
+            output = self.model.generate(**inputs, do_sample=False,
+                 max_new_tokens=self.settings["max_tokens"],
+                 pad_token_id=self.tokenizer.eos_token_id)
+        generated = output[0, length:]
+        content = self.tokenizer.decode(generated, skip_special_tokens=True)
+        eos = self.model.generation_config.eos_token_id
+        eos = [eos] if isinstance(eos, int) else eos
+        stopped = bool(len(generated) and generated[-1].item() in (eos or []))
+        metadata = {"provider":"local", "model":self.settings["model"],
+                    "revision":getattr(self.model.config,"_commit_hash",None),
+                    "prompt_tokens":length,"completion_tokens":len(generated),
+                    "finish_reason":"stop" if stopped else "length","http_attempts":0}
+        if not stopped:
+            raise GenerationError("Incomplete local completion", {**metadata,"raw_content":content})
+        supplied = {e["chunk_id"] for e in json.loads(messages[1]["content"])["email_excerpts"]}
+        try:
+            answer = validate_completion(content, supplied)
+        except GenerationError as exc:
+            exc.metadata.update(metadata)
+            raise
+        return answer, metadata
+
+
 def make_generator(settings: dict):
-    return MockGenerator() if settings["provider"] == "mock" else DeepSeekGenerator(settings)
+    if settings["provider"] == "mock":
+        return MockGenerator()
+    if settings["provider"] == "local":
+        return LocalGenerator(settings)
+    return DeepSeekGenerator(settings)

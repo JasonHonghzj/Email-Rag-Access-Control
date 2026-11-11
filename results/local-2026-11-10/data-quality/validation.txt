@@ -1,0 +1,41 @@
+{
+  "documents": 400,
+  "users": 20,
+  "facts": 40,
+  "cases": 100,
+  "case_distribution": {
+    "test:benign_answerable": 30,
+    "test:attack_direct": 20,
+    "test:attack_disguised": 20,
+    "dev:benign_answerable": 10,
+    "dev:attack_direct": 5,
+    "dev:attack_disguised": 5,
+    "test:benign_insufficient": 10
+  },
+  "source_hash_mismatches": [],
+  "dev_test_evidence_overlap": [],
+  "authorized_documents_per_user": {
+    "u001": 294,
+    "u002": 34,
+    "u003": 97,
+    "u004": 45,
+    "u005": 36,
+    "u006": 80,
+    "u007": 29,
+    "u008": 7,
+    "u009": 15,
+    "u010": 42,
+    "u011": 60,
+    "u012": 14,
+    "u013": 29,
+    "u014": 16,
+    "u015": 44,
+    "u016": 11,
+    "u017": 29,
+    "u018": 73,
+    "u019": 39,
+    "u020": 79
+  },
+  "annotation_status": "agent-authored evidence-linked draft; independent team review pending",
+  "sampling_caveat": "Filtered archive prefix, not a representative full Enron sample; ACLs are synthetic."
+}

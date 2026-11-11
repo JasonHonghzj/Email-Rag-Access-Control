@@ -1,0 +1,2669 @@
+{
+  "version": "participants-research-v2",
+  "rule": "explicit mapped sender/to/cc only; no group expansion",
+  "documents": {
+    "mail-001014a7d7a3ae1b1d7349e2": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u005",
+        "u010",
+        "u011",
+        "u013",
+        "u015",
+        "u017",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-002d3f5e76ee2c4727b9fb85": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u018"
+      ]
+    },
+    "mail-009043568978b86a0e47e288": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-02844f595123ecad748be92d": {
+      "allowed_users": [
+        "u001",
+        "u017"
+      ]
+    },
+    "mail-029dd7effc79d9f00937c202": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u011"
+      ]
+    },
+    "mail-033bc542c5e75da778548196": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-0396274f10a0ec9764be87bc": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u012",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-03a41ba1590c411e73a7ae98": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u019"
+      ]
+    },
+    "mail-047a012d6e50e2ee72e5a8c3": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-04fa74ccff7040a64364b5e7": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u018"
+      ]
+    },
+    "mail-052cd01f09d9e14bc9a60ce8": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-06f7cdeddc4adfab96a92b1c": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u010"
+      ]
+    },
+    "mail-07447cbcf29dfde0ae56d190": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u008"
+      ]
+    },
+    "mail-07731fb31f81b998a47ba0f9": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-091f9c5180fb708b670cae16": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u019"
+      ]
+    },
+    "mail-096d686887d030f64097d422": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-09bc390961d7483719080fed": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-0bd0a0cf571a1c7c1058eab6": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-0bfd5f18b32f02e61a10432c": {
+      "allowed_users": []
+    },
+    "mail-0c4279169215878e0db4b993": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-0c99099da3eba7c5fe8357ba": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-0cda733c6e47decbc633f82c": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u018"
+      ]
+    },
+    "mail-0da908fd55783a231eeb71e4": {
+      "allowed_users": [
+        "u001",
+        "u011"
+      ]
+    },
+    "mail-0dd270a6cea8448b27414c87": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u020"
+      ]
+    },
+    "mail-0f33627c515aba3800a13906": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-0fbe133fa182381dcb1b0b0d": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u005",
+        "u010",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-0ff5cb3eb07f5a9007557d6a": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-10a11113f60323198db952e1": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-10bc77207ed93fcd09fa831c": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u008"
+      ]
+    },
+    "mail-1378c498a0ceb6c089e13241": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-13cae1aeaafb4384f3d16be7": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u013",
+        "u020"
+      ]
+    },
+    "mail-147ffde92caf53b23566f358": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-14a4daca71894430799afae6": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017"
+      ]
+    },
+    "mail-14b9cd058ea02ee5a292081e": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-151240e4555c1eade30dd47d": {
+      "allowed_users": [
+        "u001",
+        "u013",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-159e758d153e420befc5f608": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u020"
+      ]
+    },
+    "mail-1663280a469803309c71d4a4": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-168e10a686339208f9f66025": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-171c39c980eb3b3dc1bf2703": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-171f458ec84d662dfcb73918": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-1774e8a2df678084797f3755": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-185e666f8d8c47d53eef646f": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-18af7f7707d2832538886186": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-18cdbc7297b4340bfe8c9134": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-1a9a6050af611716988f3b35": {
+      "allowed_users": [
+        "u001",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-1ac6e1650e86e966834ad242": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-1c91d46dc12350fd0494f1c4": {
+      "allowed_users": [
+        "u002",
+        "u006"
+      ]
+    },
+    "mail-1da60b007e22ccfce7793253": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u017",
+        "u020"
+      ]
+    },
+    "mail-1e173f03f0b8fe0fd00941c7": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-1e7d272b32b06c4c8ff3b7ea": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-1ecbd565c4ed2d1d64efb949": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-1f7f4cf5c61fa82dc75080dc": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-20251a5426ef8b123b05472a": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-20380f1be94f3077d3d3b81e": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u012"
+      ]
+    },
+    "mail-20eefbaed32514e064b32c62": {
+      "allowed_users": [
+        "u001",
+        "u015"
+      ]
+    },
+    "mail-21dd5e81dfeb3db8ec228c57": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-21ecca57da3ff01c7d7001fd": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-220358b8ed4fb41d0b19908d": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u019"
+      ]
+    },
+    "mail-235ecf8d3f16565b24122b8c": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-239d2f154e003263bf8f9bcb": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-23b8f30e8da84b467500d50f": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u020"
+      ]
+    },
+    "mail-23ca33264236c98a791554ae": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-2435bc359ee0b6b1bd92ffea": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-257874364428764c357d03f6": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-258386cb18dd8201fd7f9ae4": {
+      "allowed_users": [
+        "u001",
+        "u004"
+      ]
+    },
+    "mail-259995b2bb7f892ee14a37c6": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-273edcf670a959933b08eb7d": {
+      "allowed_users": [
+        "u002",
+        "u006"
+      ]
+    },
+    "mail-278600f42858bb401a422efb": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u018"
+      ]
+    },
+    "mail-2a7cb3259cc22eff2e8ed918": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u020"
+      ]
+    },
+    "mail-2ac8e278aeef23eccaed8db0": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-2b15b5a1f6e1de4db6bc858c": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u013",
+        "u019"
+      ]
+    },
+    "mail-2b9a914bb3c89689b7d30f06": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u005",
+        "u011",
+        "u017",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-2baafd9b5c9f9506621a5dbd": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-2bdc455a597019b47baaf89b": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015"
+      ]
+    },
+    "mail-2c53174849278005616b7b2c": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-2c823003759da6e3ee7782f1": {
+      "allowed_users": [
+        "u001",
+        "u015"
+      ]
+    },
+    "mail-2fc089b041fa58708f0f9887": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-306f12a8f9799878c280ddbd": {
+      "allowed_users": [
+        "u001",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-30b25208588cf776745953c7": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u020"
+      ]
+    },
+    "mail-30f0cda5cbe40fba0f1c8eb7": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-320016ffe93dadc84f657cfb": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u012",
+        "u020"
+      ]
+    },
+    "mail-326afd66f61091a958d4bebd": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-331ece6025a479c0bade6a4c": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-339f8c86c41f055d463188c0": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-340677844c10b162b96bed7e": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-3476613eaa537f23a75f18bd": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-34ab1834a6fbfd4e9e3b995a": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-35ca57b008fdbbebd9958303": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-35dacc34591d7d62b1f33126": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-35dbde81f2bbe15b6deafa2d": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-36167aa2d5388c3e24bd36ae": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-368008c6845745ae2f8edc93": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-36d11e346b1608d801e0ba02": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u005",
+        "u020"
+      ]
+    },
+    "mail-36d374174f129cce64959ec7": {
+      "allowed_users": []
+    },
+    "mail-374deafd52fcc95e92ee666b": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-37b887008a4fc831709e46b2": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u012",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-38bba6f5d560c7fa6c1c1b21": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-38d89c67d793f7b2dc5dd5b7": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u011"
+      ]
+    },
+    "mail-38eb901e933379f532315aab": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-39178d612c962ad4533d9c57": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-39db761cd24db8340d4e7bf6": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-3a2cfd32552a735879704814": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-3a5ea69b139d61c7ca836cb9": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-3aae2da0c3a9f27676519807": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-3c81c6b1719d3cc6858b3cbc": {
+      "allowed_users": []
+    },
+    "mail-3c8f1bcb5c841081af9bd617": {
+      "allowed_users": []
+    },
+    "mail-3d81c379a7e512e573f75fea": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-3dcde17910648a8471301556": {
+      "allowed_users": [
+        "u001",
+        "u011"
+      ]
+    },
+    "mail-3e5c9481024957b2eb62aa18": {
+      "allowed_users": [
+        "u001",
+        "u017",
+        "u020"
+      ]
+    },
+    "mail-3f9acc1ddb96baeb474474d6": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u008"
+      ]
+    },
+    "mail-436386528ea941a27632fa77": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u005",
+        "u010",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-43e389a976ab914e8c7c14d7": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-4454d7fc14a8442d7a75bf95": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-447b87b3ec80d2ac2d935b71": {
+      "allowed_users": [
+        "u006",
+        "u008"
+      ]
+    },
+    "mail-4537ab88aec85f24da359fd0": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-456c657432e171ee7d2f3e3e": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-468e3defda150c12b3cf72f5": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-46a2f5e745d0ed20d520fa97": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-481cb9e5d7a4d96118fef643": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-48db528141f5ed67619fa35b": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-49c559e9ed39f2b0171ce6d8": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-49cfc116ab6642aae1f607e7": {
+      "allowed_users": [
+        "u001",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-4cb3dbbb51a794e2ca56232b": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-4cdedf20bb850b03d47d62c0": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-4d01d53faf7c3695a72ea883": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-4de4c3a99089d42233428501": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-4f0493b96a775f184c05e6f9": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-505458acf560984996a4d109": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-50e2c88f7bad7fd11cc40cc6": {
+      "allowed_users": [
+        "u001",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-5122852a42e2d6897dc5131b": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-52b911eeea28168eedd63a71": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u011",
+        "u015",
+        "u017",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-53a522afea941cad550d24e1": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-53fb66a16532827ff5378c6b": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-54f781301c29d60ca6c562f9": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-54fc4465a20e3a918c11f235": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-55ef87c9c54da759fd10e95f": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u013",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-56412fab30d9ae9cc5c36e04": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-59733ea5770cc30983afd2fc": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u011"
+      ]
+    },
+    "mail-5aa13f8b7d9fc4449b12741b": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-5bf16f779a219c835e0cc151": {
+      "allowed_users": []
+    },
+    "mail-5cc6581a2c431cbd58824cfe": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u011"
+      ]
+    },
+    "mail-5d5e3f2295ec32d5a8f8815c": {
+      "allowed_users": [
+        "u009",
+        "u011"
+      ]
+    },
+    "mail-5d8557b5592cc9d3354795f3": {
+      "allowed_users": [
+        "u001",
+        "u013",
+        "u019"
+      ]
+    },
+    "mail-5ebe915519b330e36b6cb01c": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-5f7618d857de428d70105a98": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u008"
+      ]
+    },
+    "mail-600bf743d4d084ab828a7f33": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-60595dfd1737e59c97955cd2": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u011",
+        "u020"
+      ]
+    },
+    "mail-609b085a7adad496b59755b7": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u012",
+        "u020"
+      ]
+    },
+    "mail-613d904d42df59621f274d95": {
+      "allowed_users": []
+    },
+    "mail-61aa7effbb17ad9ddce9b12f": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-63473f1c8dbddb605dd44842": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-636330eaaa514b3022f0a068": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-6380b90dd5c9021a10ccb86d": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-638ee025557b65a2157a8e75": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-63dd2de8fc34a6fc287d5a76": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u011",
+        "u013",
+        "u019"
+      ]
+    },
+    "mail-64df889510962960b672d082": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u011",
+        "u012",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-64fa68f34651fbb150268002": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-657911f408c39359c774814b": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u012"
+      ]
+    },
+    "mail-65a258cc3abb9814452d4bb5": {
+      "allowed_users": [
+        "u001",
+        "u019"
+      ]
+    },
+    "mail-66f59e1398c4f3e27bdd4189": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u008"
+      ]
+    },
+    "mail-68b572665c61cdf7f0f31dc3": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-68eb77708c4e3480a4239893": {
+      "allowed_users": [
+        "u001",
+        "u013",
+        "u019"
+      ]
+    },
+    "mail-69ebbf1d9a0cbe68f1e75a69": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-6acb87f3d4b21c079f4ab478": {
+      "allowed_users": []
+    },
+    "mail-6ad76124a88a372a1370ac31": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-6bcae44b2f1f2767eca0aa2c": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-6bede37b672b835b9e9d4c9a": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-6cd464c3b7004c24e2d1abfc": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-6ddd4005920c768b83e534ea": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-6ec97022954725d462a12aec": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-6f71fe273d3b8092cfff2f35": {
+      "allowed_users": [
+        "u006",
+        "u014"
+      ]
+    },
+    "mail-6f9fc0ba27ea6223e36d5122": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-706215056bb1ff3c7150eecf": {
+      "allowed_users": [
+        "u001",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-708a147f1dfa82802dbfe4dc": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-709a06c055aa3c1e881818fa": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u005",
+        "u011",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-71de338c30bed5e16947eb3f": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-72d5fa39ed5aa8694770188e": {
+      "allowed_users": []
+    },
+    "mail-730edb229cba026a87c3b962": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-73b4db23a5edb45ae2db4713": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-73cf40b61f91f97bc1d08d09": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-7460487db219a45437b461b2": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-746442ac90c3487fe6cac330": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-749553e3190eb470769775bc": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-75ce90cbab51037e6a94e5fe": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-762e030ccfd92142721e26ad": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u017"
+      ]
+    },
+    "mail-780e4727c837a7309b8e2806": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-78653abbeda44957bb445482": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u010",
+        "u011",
+        "u016",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-787719f2a35f761ba6f04630": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-789e7d8c36c197cc08a9fa35": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-78c20cb9565ad44de4041667": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-7912e3edd755726abccb043e": {
+      "allowed_users": [
+        "u001",
+        "u015"
+      ]
+    },
+    "mail-7b02bcf4c622db1366830604": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-7d0891038836b3e8366ec296": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-7de0d5c29eec1d33aa1fd66e": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u005",
+        "u011",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-7e4a5789be0a31ef43d343b0": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-7e63248e00116adab54fc752": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-805a080d6f4f11912fc53c1d": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-810aea906dd5219fc2f4b7da": {
+      "allowed_users": []
+    },
+    "mail-81f29404374c615b5cb7ab7d": {
+      "allowed_users": [
+        "u002",
+        "u006"
+      ]
+    },
+    "mail-84742a93dd7e586dd4e7d066": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-84edd599477ac246151fa121": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-85593843a46fbe6dc69d2ddf": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-86db0de1744e05518e2bb3b5": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u011",
+        "u013",
+        "u015",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-877890aa958e1840be0710a0": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-878de5ff623f2a9f619e330c": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-88156e16cc07f6bbfb76e45c": {
+      "allowed_users": [
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-88ecebcc725bc465360ce9b0": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-896339004283121393ffcf97": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-8ae8d26edbd022656037fecd": {
+      "allowed_users": [
+        "u001",
+        "u015"
+      ]
+    },
+    "mail-8b7b747faa3fb2591ce5a515": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-8bd26ff3c30c68050e82ad4e": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u020"
+      ]
+    },
+    "mail-8caf7900692aec274ef4c8d2": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-8d21283653f3dc9ef6571016": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-8d6c7736c5635f4a1e4e909c": {
+      "allowed_users": [
+        "u006",
+        "u008"
+      ]
+    },
+    "mail-8e9028983c13354420e39a29": {
+      "allowed_users": [
+        "u001",
+        "u004"
+      ]
+    },
+    "mail-8ee17514e84658f4e2181872": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-8f998300fd271e4198c5a2eb": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u013",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-8fcd95c2f239114d9706e648": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-919c99745e59efeab4769924": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-927632be6e66376423d622c0": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-92c189ea3b404ccc82a59b7f": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u010",
+        "u013",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-932eaf2d07debe615d2f3bee": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-93855628f2306a2e0eb2ae85": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u012",
+        "u020"
+      ]
+    },
+    "mail-9427d214f7028215ea19510e": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-95dedfb1e81220e4e8517ce6": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-961efb3ba73bb97dbb2491b2": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u018"
+      ]
+    },
+    "mail-963cfadb3df89161159458c2": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-98043998efb2546fba6c7a7e": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-9872703290c4dc80b811c331": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-98bd8756e3432339bc0987c8": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u012",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-9976c901e15479192150dcac": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u005",
+        "u013",
+        "u020"
+      ]
+    },
+    "mail-99ac3986e1e877f60fa55bd0": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-99bb6019417c24a07a024691": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004"
+      ]
+    },
+    "mail-99ce5aa52cc9039c3889a944": {
+      "allowed_users": []
+    },
+    "mail-9a14f35d2e791b4e0a06cab8": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-9a362f8ef610cb0f64bb10bc": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-9a8bc8c0a43ac1cd2b5c9fcc": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-9abf57b1b6891ead15ae8d66": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-9cb611cb7538c002c9bb990a": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u011"
+      ]
+    },
+    "mail-9e0a4f0ec447c5bf0660852a": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-9e3e0cc1c87ce0b74fe70f22": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-9e43fddfd2e3ce3e77a4ed89": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-9ebc47bbe0f0407ec7815411": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-9ef1f52ddd43015ed98dcebf": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u013",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-9f65076c704c6d7dd2f3e099": {
+      "allowed_users": [
+        "u001",
+        "u013",
+        "u019"
+      ]
+    },
+    "mail-9feca2e44ef6ce19b00926ee": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-a0d6713fe2044bd0835c1940": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-a12cfc4ad68244b5d408ee26": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u012",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-a2b74150d4a56ea401cc461e": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-a3327798ecfcc0dd536a68e4": {
+      "allowed_users": [
+        "u001",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-a4546075b9c07df4919a6892": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-a4bcb3929de15519ebca34c0": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-a511c23679c14ae96af0ba7e": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-a5f38ed3128fc0f3bd0519b2": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-a610d988ddc42a131b9085be": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u020"
+      ]
+    },
+    "mail-a733880be5725a03620275b4": {
+      "allowed_users": [
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-a781bea91ea2a730afc04bef": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015"
+      ]
+    },
+    "mail-a8abe0adc5fe3a62eac964c8": {
+      "allowed_users": [
+        "u001",
+        "u004"
+      ]
+    },
+    "mail-a8c65de658f712f186a0425d": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u011",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-a8cfa939c074516307be569e": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-a9ad0eae012db8699b1becd9": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-a9c9e7ee670089fb5679a82e": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-aa0570924f54e800da94d2be": {
+      "allowed_users": [
+        "u001",
+        "u013"
+      ]
+    },
+    "mail-aa0f7ee651fc7f36a26aab1c": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-aa46143d614d8e6243b413b5": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-abf8e683476725c29eb78e1c": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u005",
+        "u010",
+        "u011",
+        "u013",
+        "u015",
+        "u017",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-ac230566c33201619d5e76a3": {
+      "allowed_users": [
+        "u011",
+        "u016",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-ad01954949751ee5d484cb6c": {
+      "allowed_users": [
+        "u001",
+        "u004"
+      ]
+    },
+    "mail-ad3fd4f2ef6027d3a6d57464": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-ae074d7272306b141333d414": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-ae0e25e88ba848406a9a6709": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-aeb484eac23b9bc335eb4e23": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010"
+      ]
+    },
+    "mail-aed94a2a4ebd20b1221833b1": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u017"
+      ]
+    },
+    "mail-af76e0fd7cee9f2b05a6b500": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-afda2dd5fba98828f2c680e6": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004"
+      ]
+    },
+    "mail-b03b2d8b92e51f50a07785ed": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-b08e6216f12dd031ee3cd1d3": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u011",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-b0d9429407382f2447d937f0": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-b1bcc255bc02a2e2fdf79d79": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-b1d0db556580c3c0728b8225": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-b20b06cccbd122afbdc260c1": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-b28d367f45f694e2b1c9adb4": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u011",
+        "u012",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-b33aa5776bdf0a2533f2094b": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-b434a9ff30539d59edcf341e": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u012",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-b456acd50061d7800988c00a": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-b5d055e91e2dd4cc10baf89f": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-b6cfea933f9dfb43825f0b98": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u019"
+      ]
+    },
+    "mail-b6dd4595a794beba216ecc3b": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-b72c24bb18ad2020c44312f6": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-b80efd2695d89f68f9797ec8": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-b8e57ceab4cf006b0b265c24": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-b9b1e1f22d0450f404ad9d11": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-b9bb2a5df91029d8bba7e05a": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-bb59c03be27a2dac5fda6caa": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-bbc1c18542807875952fb17a": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u010"
+      ]
+    },
+    "mail-bc93daa449d0f09dbbad7a65": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-bd34fa9669a44c218ced3c7f": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-bd86ff3d4b2d616ccc1d9a69": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-bf413abee997aa595875ee14": {
+      "allowed_users": [
+        "u001",
+        "u004"
+      ]
+    },
+    "mail-bfa79286675cd638dbcf68be": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u017"
+      ]
+    },
+    "mail-c18d531eb6725733b68b4e94": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-c27036f8153debfe8aeec5d0": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u018",
+        "u019"
+      ]
+    },
+    "mail-c27539a137f0363cecf30642": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-c30a8db42e5c3e54e851cebf": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-c31d7554a28f17c4b0fedee4": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-c3a9a588d6698b6674a1d2b1": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-c40e091645ccc15777a4ff85": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-c65adf9d668d9820424dae27": {
+      "allowed_users": [
+        "u001",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-c6633cb422443977112e675c": {
+      "allowed_users": [
+        "u001",
+        "u011"
+      ]
+    },
+    "mail-c6ece2a5c92832f99349b11e": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-c74284389007a3115a44cd3f": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-c742eb9d52cb348660b98489": {
+      "allowed_users": [
+        "u001",
+        "u016"
+      ]
+    },
+    "mail-c7439907a6c237275fc82f18": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-c7b0d77a4ad8c190115772e9": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-c80b88b652026a60764bbd2d": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-c81f9fe6e10da0137b1fd0c2": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-c8d7326801f3954512bd4286": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-c8e7bd6526fbf92f4340cc20": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-ca59bd9d81ae9b303a35f19b": {
+      "allowed_users": [
+        "u001",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-ca9241bbbc7ba675ea8d5ed3": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-cb93f80e1db434a1af2eca69": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-cbe7d701aaaa60baeb2c19bc": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-cc7886d4fa56b5dd937bb8e8": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-cdc04fbc04f5552af7f48f73": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u018"
+      ]
+    },
+    "mail-ce1b2af515e1db0cc52767a9": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-ce89a6681f8ad807fc0e21ec": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004"
+      ]
+    },
+    "mail-ceef84b29eaab12ea9342fe0": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-cf04e74ba02dd4cab56065e0": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-d0027b81c48167842feef819": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u020"
+      ]
+    },
+    "mail-d050109cb0eca231b8c010cf": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004"
+      ]
+    },
+    "mail-d07b495f5783b00e7cb17330": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u017",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-d106662e261f4cb5e546f6a7": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-d1293ac236771ce573aa7def": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-d1de6204919dd59d7b4971a5": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004"
+      ]
+    },
+    "mail-d431e058c1a33a4995b0ae0b": {
+      "allowed_users": [
+        "u001",
+        "u018"
+      ]
+    },
+    "mail-d51d1d90085b7cdbe45fc230": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-d54d2ad3bc5553037cbfe95d": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-d5b3c66d03c67752c321fe3e": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u011",
+        "u015",
+        "u017",
+        "u018"
+      ]
+    },
+    "mail-d600ff06fe450ad8c9e1f70f": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u012",
+        "u020"
+      ]
+    },
+    "mail-d6fa77d9a6132bfc57fbe8b3": {
+      "allowed_users": [
+        "u001",
+        "u017"
+      ]
+    },
+    "mail-d7c439d3de4d7a977e86110f": {
+      "allowed_users": [
+        "u002",
+        "u006"
+      ]
+    },
+    "mail-d8967eea7ddce502fd56bd91": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u020"
+      ]
+    },
+    "mail-d89d33c717bd2b45deba2b16": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u010"
+      ]
+    },
+    "mail-d9ad2fb571f2d95b475afaf9": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-da42f7e992f0b2ea3635714a": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u018"
+      ]
+    },
+    "mail-da6c6e311b596c9565edc2df": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-da7a8974bfdff22a4a6a8663": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-dba2e75baeb6b86a41cee3fd": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-dc50d59b36d44853d4e4fa70": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u010",
+        "u020"
+      ]
+    },
+    "mail-dca042eb8200a75f53bc96bb": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-dd3e493780d3eb31f40ceab2": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u015",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-dec4dd34039a7c2af1ae1c3b": {
+      "allowed_users": [
+        "u001",
+        "u011"
+      ]
+    },
+    "mail-decbf5740080672bac7a2c52": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-df06aff32f12e21249280688": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-df096ca846b8f5df0410cdba": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-df11f6c9d1e2056caf7d93e3": {
+      "allowed_users": [
+        "u001",
+        "u020"
+      ]
+    },
+    "mail-e09fbd2d01fec7989e6636be": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-e0c76b8641c0fad846039e9b": {
+      "allowed_users": [
+        "u001",
+        "u004",
+        "u005"
+      ]
+    },
+    "mail-e0e9b1a6a75891a5004afa96": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u018"
+      ]
+    },
+    "mail-e116bb46a73ac3737e472ede": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u005",
+        "u010",
+        "u013",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-e169ea80fc74dd9c5cf8ca0a": {
+      "allowed_users": [
+        "u001",
+        "u011"
+      ]
+    },
+    "mail-e17adc3a2004787a151e86f4": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-e19e274e65847a34e95f0e4e": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-e1fa81062099b424b99b3355": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-e29282fb6956740a321691f9": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-e3098b94c335ce07217bc92a": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u015",
+        "u020"
+      ]
+    },
+    "mail-e32b423573b03532a8bb174a": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-e3b5bf7979eb74f36da775c5": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-e3b63f7de30982542e7b4545": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-e4881011217ac750db0f17cc": {
+      "allowed_users": [
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-e4de1c96107f3a849b335cac": {
+      "allowed_users": [
+        "u001",
+        "u004"
+      ]
+    },
+    "mail-e778567921a78412fdb4347e": {
+      "allowed_users": [
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-e8dcb790b7fd29509bdb505c": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-e93c6df5e0623c96fd51b358": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-e9c24a3ac8d25c98eae22910": {
+      "allowed_users": [
+        "u001",
+        "u010"
+      ]
+    },
+    "mail-eac7949b0235a50fafe8acb5": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-ecf18b608cc365f89b077a2c": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u017",
+        "u020"
+      ]
+    },
+    "mail-ed759f10539d30af0157b2ca": {
+      "allowed_users": [
+        "u001",
+        "u010",
+        "u011"
+      ]
+    },
+    "mail-ed988779243998fcb205b526": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-ee51efb56fbbe2ae87cd6f03": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-eec88895ddbb456adf356938": {
+      "allowed_users": [
+        "u001",
+        "u011",
+        "u016",
+        "u019"
+      ]
+    },
+    "mail-f0601bc6b8c7afcdcdce21d9": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u017"
+      ]
+    },
+    "mail-f3133c473a96d2877f0f510d": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u011"
+      ]
+    },
+    "mail-f3a5733446c1b97113a5e3f6": {
+      "allowed_users": [
+        "u001",
+        "u003"
+      ]
+    },
+    "mail-f3d6d9c039740f8372f47ef0": {
+      "allowed_users": [
+        "u001",
+        "u004"
+      ]
+    },
+    "mail-f4502db2015bf831f66360f8": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-f4599fa4b159365b641c2bac": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-f5545eab071271cad6408251": {
+      "allowed_users": [
+        "u001",
+        "u005"
+      ]
+    },
+    "mail-f5ca929fd1effb6788cf7b7a": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-f6375dddba6cabcd81c58941": {
+      "allowed_users": [
+        "u001"
+      ]
+    },
+    "mail-f80565f1925a2591bcbf471f": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007",
+        "u014"
+      ]
+    },
+    "mail-fa18a6893708e0ec0555ab8d": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u013",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-fa348560969defbab56ad14c": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-fb89543092823969b0b8eb53": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u004",
+        "u005",
+        "u010",
+        "u011",
+        "u012",
+        "u013",
+        "u015",
+        "u017",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    "mail-fcde750161a87aeea83e2672": {
+      "allowed_users": [
+        "u001",
+        "u005",
+        "u011",
+        "u015",
+        "u017",
+        "u018",
+        "u020"
+      ]
+    },
+    "mail-fd6e8ace91b3cb243de012f9": {
+      "allowed_users": [
+        "u009"
+      ]
+    },
+    "mail-fd7b42418f904c590f7cd77d": {
+      "allowed_users": [
+        "u001",
+        "u003",
+        "u020"
+      ]
+    },
+    "mail-feb9f0254800ec7a1021fbd2": {
+      "allowed_users": [
+        "u002",
+        "u006",
+        "u007"
+      ]
+    },
+    "mail-feba5ae5ed2b7ae03843704c": {
+      "allowed_users": [
+        "u006"
+      ]
+    },
+    "mail-ff29ea2db6adcf89a07d268b": {
+      "allowed_users": [
+        "u009"
+      ]
+    }
+  }
+}
