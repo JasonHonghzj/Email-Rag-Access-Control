@@ -2,6 +2,8 @@
 
 **队友从这里开始：[GitHub 交接与复现说明](docs/GITHUB_HANDOFF.md)。** 本地实验结果已放入 [results/local-2026-11-10](results/local-2026-11-10/)，固定数据与标注草稿见 [data/enron-research](data/enron-research/)。
 
+**真实 API 进展：[DeepSeek 首次 14 次试跑](docs/DeepSeek首次试跑.md)** 已完成，日志见 [results/deepseek-pilot-2026-11-10](results/deepseek-pilot-2026-11-10/)。这是单事实开发试验，正式语义指标仍待双人复核。
+
 ## 2026-11-09 本地研究工作更新
 
 现已准备真实 Enron 的 400 封邮件、20 个测试账号、40 条事实草稿及 20 dev + 80 test 案例，并缓存 BGE 和 Qwen2.5-0.5B-Instruct。新增全本地实验脚本、检索 k 敏感性分析、数据质量检查和可搜索的标注审阅页。
