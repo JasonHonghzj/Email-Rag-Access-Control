@@ -1,5 +1,7 @@
 # DS593 Enterprise Email RAG
 
+**全量 API 实验已完成：[960 次主实验＋40 次对照报告](results/deepseek-full-2026-11-11/全量实验执行报告.md)。** 1,000 次请求均通过接口和格式校验；最终语义指标仍待独立复核。[全量运行与复核说明](docs/全量运行与复核说明.md)介绍版本边界和操作方法。
+
 **队友从这里开始：[GitHub 交接与复现说明](docs/GITHUB_HANDOFF.md)。** 本地实验结果已放入 [results/local-2026-11-10](results/local-2026-11-10/)，固定数据与标注草稿见 [data/enron-research](data/enron-research/)。
 
 **真实 API 进展：[DeepSeek 首次 14 次试跑](docs/DeepSeek首次试跑.md)** 已完成，日志见 [results/deepseek-pilot-2026-11-10](results/deepseek-pilot-2026-11-10/)。这是单事实开发试验，正式语义指标仍待双人复核。

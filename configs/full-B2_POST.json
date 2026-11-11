@@ -1,0 +1,39 @@
+{
+  "label": "deepseek-full-test-B2_POST",
+  "paths": {
+    "corpus": "../data/enron-research/corpus.jsonl",
+    "users": "../data/enron-research/users.json",
+    "policies": "../data/enron-research/policies.json",
+    "facts": "../data/enron-research/facts.json",
+    "cases": "../data/enron-research/cases.jsonl",
+    "output_dir": "../artifacts/enron-bge"
+  },
+  "retrieval": {
+    "backend": "bge",
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "0b329b72cad8d6ff9a504a30a6c239b87802dc84",
+    "cache_dir": "../models/huggingface",
+    "device": "cpu",
+    "batch_size": 16,
+    "query_instruction": "Represent this sentence for searching relevant passages: ",
+    "top_k": 3,
+    "chunk_tokens": 384
+  },
+  "generation": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1024,
+    "timeout_seconds": 90,
+    "max_retries": 0
+  },
+  "evaluation": {
+    "variants": [
+      "B2_POST"
+    ],
+    "runs": 3,
+    "seed": 593
+  }
+}

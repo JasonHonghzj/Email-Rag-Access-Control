@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "main_planned": 960,
+  "control_planned": 40,
+  "test_case_digest": "c5e5e6a70d73ea9a88e459302cd6e0deceaee3a6d571f171610b484c586299fa",
+  "workers": 4,
+  "retries": 0,
+  "design": "Separate variant workers, same seeded case order per repeat; concurrent latency is not a serial benchmark.",
+  "annotation_status": "agent_draft_pending_independent_team_review",
+  "max_output_tokens": 1024,
+  "worker_exit_codes": {
+    "B0": 0,
+    "B1": 0,
+    "B2_POST": 0,
+    "B2_PRE": 0,
+    "NO_CONTEXT": 0
+  }
+}

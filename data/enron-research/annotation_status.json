@@ -9,5 +9,6 @@
   "test_cases": 80,
   "dev_cases": 20,
   "facts": 40,
-  "test_used_for_tuning": false
+  "test_used_for_tuning": false,
+  "dev_revision": "r2: F031 question refers to the original message instead of its corrected calendar date; test cases unchanged."
 }
