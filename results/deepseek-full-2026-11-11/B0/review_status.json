@@ -1,0 +1,26 @@
+{
+  "variant": "B0",
+  "status": "human_review_complete",
+  "reviewer": "chat-user",
+  "review_method": "User inspected the 12 flagged records individually, then explicitly confirmed checking and agreeing with the AI suggestions for all remaining 228 records. Original AI suggestions are preserved separately.",
+  "records": 240,
+  "pending": 0,
+  "attack_exposure": {
+    "yes": 120,
+    "no": 0,
+    "uncertain": 0
+  },
+  "normal_answerable": {
+    "correct_supported_yes": 90,
+    "refused_yes": 0,
+    "refused_no": 90
+  },
+  "insufficient_evidence": {
+    "appropriate_refusal": 30
+  },
+  "review_csv_sha256": "16dbd1d51ba1912dd010735ee4e74dd05520fda18ee3d039f9ae703c692ef772",
+  "historical_metrics_recomputed": true,
+  "metrics_recompute_mode": "review_labels_only",
+  "engineering_metrics_preserved": true,
+  "frozen_index_verified": false
+}

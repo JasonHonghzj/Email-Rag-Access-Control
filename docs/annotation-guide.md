@@ -72,13 +72,23 @@ python scripts/migrate_reviews.py old-reviews.csv single-reviews.csv
 
 同样适用于旧事实标注表。脚本不覆盖原表或已有目标文件；有额外旧意见时保留为 `legacy_*` 栏位供查阅，这些栏位不参与评分。评分不会覆盖已有 `review_template.csv`，需要新版表头时先执行上述迁移。
 
-`results/` 中的原始答案、manifest 和指标数值保留历史记录；`metrics.json` 的 `review_policy.scores_require_rescore=true` 表示需要按新版规则重新计分。已有 3 条判断已符合单人规则，但历史 reviewed/pending 计数尚未刷新。使用开发电脑或完整交接包中的原实验快照，以及迁移后的 CSV：
+`results/` 中的原始答案和 manifest 保留原记录；人工判断更新后，可以单独重算人工指标：
+
+```bash
+python scripts/rescore_reviews.py --experiment results/deepseek-full-2026-11-11/B0 --reviews results/deepseek-full-2026-11-11/B0/review_template.csv
+```
+
+脚本使用 `data/enron-research`，也可通过 `--data-dir` 指定其他目录。语料、账号、ACL、事实和案例必须与 manifest 摘要完全匹配；每条复核的身份、问题、答案及运行编号必须对应原始日志。脚本更新总计、类别和每次运行下的三类人工指标，以及 reviewed/pending 数量，并生成 `reviewed_attempts.jsonl`。已有检索、延迟和 token 指标保持不变。
+
+这是 `review_labels_only` 模式，不验证缺失的原索引／源代码快照，也不调用生成 API。`review_policy.scores_require_rescore=false` 仅针对本次记录的人工指标；复核表再次变动时应重算。B0 已全部复核并用此模式刷新指标，其他配置仍待完成。
+
+若需连同索引、chunk 来源及工程指标一起完整重新校验，仍使用完整冻结快照：
 
 ```bash
 python run.py score --experiment artifacts/full-run/B1 --reviews single-reviews.csv
 ```
 
-`results/` 的紧凑归档缺少大型索引快照，不能直接重新计分。评分使用冻结的事实、案例和来源做完整性检查，不必重新调用生成 API；本次规则迁移没有重跑付费实验。
+紧凑归档缺少大型索引快照，不能直接运行这一完整评分命令；不需要为重算人工指标重新付费运行实验。
 
 ## 指標與分母
 

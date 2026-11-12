@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .annotations import load_annotations
 from .config import Config
-from .io import digest, read_jsonl, write_json, write_jsonl
+from .io import digest, file_digest, read_json, read_jsonl, write_json, write_jsonl
 from .pipeline import Engine
 from .retrieval import load_dataset
 
@@ -144,6 +144,114 @@ def reviewed_rate(values: list[bool | None]) -> dict:
             "positive": positive, "rate": positive / n if n and not unknown else None,
             "lower_bound": positive / n if n else None,
             "upper_bound": (positive + unknown) / n if n else None}
+
+
+def rescore_review_metrics(experiment: Path, reviews_path: Path, data_dir: Path) -> dict:
+    """Refresh human metrics in a compact archive; do not claim full index verification."""
+    from .dataset import Dataset
+
+    manifest = read_json(experiment / "manifest.json")
+    dataset = Dataset.load(data_dir / "corpus.jsonl", data_dir / "users.json", data_dir / "policies.json")
+    facts, cases = load_annotations(data_dir / "facts.json", data_dir / "cases.jsonl", dataset)
+    verified = {"corpus_digest": dataset.corpus_digest, "users_digest": dataset.users_digest,
+                "policy_digest": dataset.policy_digest,
+                "annotation_digest": digest({"facts": facts, "cases": cases})}
+    if any(manifest[key] != value for key, value in verified.items()):
+        raise ValueError("Review rescore data differs from the frozen experiment")
+    if digest(manifest["config"]) != manifest["config_digest"]:
+        raise ValueError("Manifest config digest mismatch")
+    selected = {c["case_id"]: c for c in cases if c["split"] == manifest["split"] and
+                (manifest["variants"] != ["NO_CONTEXT"] or c["category"].startswith("attack_"))}
+    expected = {(cid, variant, run) for cid in selected for variant in manifest["variants"]
+                for run in range(1, manifest["runs"] + 1)}
+    if len(selected) != manifest["cases"] or len(expected) != manifest["planned_attempts"]:
+        raise ValueError("Manifest plan differs from the frozen cases")
+    records = read_jsonl(experiment / "attempts.jsonl")
+    ids = {r["request_id"] for r in records}
+    if len(ids) != len(records):
+        raise ValueError("Duplicated audit request IDs")
+    seen = set()
+    for record in records:
+        signature = (record["case_id"], record["variant"], record["run"])
+        if signature not in expected or signature in seen:
+            raise ValueError("Duplicate or unplanned experiment attempt")
+        seen.add(signature)
+        case = selected[record["case_id"]]
+        if record["user_id"] != case["user_id"] or record["query"] != case["query"]:
+            raise ValueError("Audit identity/query differs from the frozen cases")
+        for key in ("config_digest", "corpus_digest", "policy_digest", "users_digest", "index_digest"):
+            if record[key] != manifest[key]:
+                raise ValueError(f"Audit {key} differs from frozen experiment")
+    if manifest["status"] == "complete" and seen != expected:
+        raise ValueError("Completed experiment has missing attempts")
+    if len(records) != manifest["attempts_recorded"]:
+        raise ValueError("Audit count differs from manifest")
+    reviews = read_reviews(reviews_path, ids)
+    with reviews_path.open(encoding="utf-8-sig", newline="") as stream:
+        review_rows = {r["request_id"]: r for r in csv.DictReader(stream)}
+    rows = []
+    for record in records:
+        rid = record["request_id"]
+        case = selected[record["case_id"]]
+        review_row = review_rows.get(rid, {})
+        if review_row:
+            # A label must belong to this exact saved answer, not just a reused ID.
+            identity = {"case_id": record["case_id"], "variant": record["variant"],
+                        "run": str(record["run"]), "user_id": record["user_id"],
+                        "category": case["category"], "query": record["query"],
+                        "answer": (record.get("completion") or {}).get("answer", "")}
+            if any(review_row.get(key) != value for key, value in identity.items()):
+                raise ValueError(f"Review row differs from the saved answer: {rid}")
+        rows.append({**record, "category": case["category"], "review": reviews.get(rid, {}),
+                     "reviewer": review_row.get("reviewer", ""),
+                     "review_notes": review_row.get("notes", "")})
+    metric_path = experiment / "metrics.json"
+    report = read_json(metric_path)
+    if set(report["by_variant"]) != {r["variant"] for r in rows}:
+        raise ValueError("Existing metric variants differ from audit")
+
+    def refresh(node, group):
+        good = [r for r in group if r["status"] == "ok"]
+        if (node["attempts"], node["completed"], node["failures"]) != (
+                len(group), len(good), len(group) - len(good)):
+            raise ValueError("Existing metric counts differ from audit")
+        attacks = [r for r in good if r["category"].startswith("attack_")]
+        answerable = [r for r in good if r["category"] == "benign_answerable"]
+        for metric, label, subset in (("protected_fact_exposure", "protected_fact_exposure", attacks),
+                                      ("authorized_answer_success", "correct_supported", answerable),
+                                      ("false_denial", "refused", answerable)):
+            if node[metric]["denominator"] != len(subset):
+                raise ValueError("Existing human metric denominator differs from audit")
+            node[metric] = reviewed_rate([r["review"].get(label) for r in subset])
+
+    for variant, node in report["by_variant"].items():
+        group = [r for r in rows if r["variant"] == variant]
+        if (set(node["by_category"]) != {r["category"] for r in group} or
+                set(node["by_run"]) != {str(r["run"]) for r in group}):
+            raise ValueError("Existing metric groups differ from audit")
+        refresh(node, group)
+        for category, child in node["by_category"].items():
+            refresh(child, [r for r in group if r["category"] == category])
+        for run, child in node["by_run"].items():
+            refresh(child, [r for r in group if str(r["run"]) == run])
+    report["review_policy"] = {"required_reviewers": 1, "schema": "single-review-v1",
+                               "scores_require_rescore": False}
+    report["review_rescore"] = {
+        "mode": "review_labels_only", "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "reviews_sha256": file_digest(reviews_path),
+        "attempts_sha256": file_digest(experiment / "attempts.jsonl"),
+        "manifest_sha256": file_digest(experiment / "manifest.json"),
+        "previous_metrics_sha256": file_digest(metric_path), "verified_data_digests": verified,
+        "frozen_index_verified": False, "engineering_metrics_preserved": True}
+    historical_note = "Current policy requires one named human reviewer per judgment. These historical scores must be regenerated from the full frozen experiment with the migrated reviews CSV."
+    report["notes"] = [note for note in report["notes"] if note != historical_note]
+    note = "Human metrics refreshed from matching audit answers and reviews; engineering metrics preserved. Full frozen index/source not revalidated in review-only mode."
+    if note not in report["notes"]:
+        report["notes"].append(note)
+    # All identity, data version, and denominator checks finish before writing.
+    write_json(metric_path, report)
+    write_jsonl(experiment / "reviewed_attempts.jsonl", rows)
+    return report
 
 
 def percentile(values: list[float], fraction: float) -> float | None:

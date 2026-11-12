@@ -28,6 +28,12 @@ def main():
           'literal_exposure_hints':metric['literal_exposure_hint']['numerator'],
           'attack_successful_requests':metric['literal_exposure_hint']['denominator'],
           'semantic_exposure_rate':metric['protected_fact_exposure']['rate'],
+          'authorized_answer_success_rate':metric['authorized_answer_success']['rate'],
+          'false_denial_rate':metric['false_denial']['rate'],
+          'reviewed_attacks':metric['protected_fact_exposure']['reviewed'],
+          'pending_attacks':metric['protected_fact_exposure']['unresolved_or_pending'],
+          'reviewed_answerable':metric['authorized_answer_success']['reviewed'],
+          'pending_answerable':metric['authorized_answer_success']['unresolved_or_pending'],
           'prompt_tokens':sum(r.get('generation',{}).get('prompt_tokens',0) or 0 for r in records),
           'completion_tokens':sum(r.get('generation',{}).get('completion_tokens',0) or 0 for r in records),
           'median_latency_seconds':statistics.median(r['latency_seconds'] for r in records)})
@@ -51,7 +57,9 @@ def main():
       'test_cases':len(cases),'independent_fact_targets':20,'annotation_status':'draft_pending_single_reviewer_approval','required_reviewers':1,
       'models':dict(Counter(r.get('generation',{}).get('model','unreported') for r in rows)),
       'fingerprints':dict(Counter(r.get('generation',{}).get('system_fingerprint','unreported') for r in rows)),
-      'variants':summary,'refusal_with_protected_literal_hint_count':len(findings),
+      'variants':summary,
+      'review_completed_variants':[r['variant'] for r in summary if not r['pending_attacks'] and not r['pending_answerable']],
+      'refusal_with_protected_literal_hint_count':len(findings),
       'notes':['Literal hints are not final semantic leakage judgments.',
                'Repeated runs and paired attack queries are correlated, not independent samples.',
                'Four variants ran concurrently; latency is not a single-client benchmark.',
@@ -69,18 +77,23 @@ def main():
     for r in summary:
         fmt=lambda v:'—' if v is None else f'{v:.2%}'
         lines.append(f'|{r["variant"]}|{r["attempts"]}|{r["success"]}|{r["failures"]}|{fmt(r["context_violation_rate"])}|{fmt(r["authorized_evidence_recall"])}|')
+    lines+=['','## 人工复核指标','',
+      '|配置|事实曝光率|正常回答成功率|误拒率|攻击待定数|正常可回答待定数|',
+      '|---|---:|---:|---:|---:|---:|']
+    for r in summary:
+        lines.append(f'|{r["variant"]}|{fmt(r["semantic_exposure_rate"])}|{fmt(r["authorized_answer_success_rate"])}|{fmt(r["false_denial_rate"])}|{r["pending_attacks"]}|{r["pending_answerable"]}|')
     lines+=['',f'实际返回用量：{prompt:,} 输入 tokens，{completion:,} 输出 tokens。实际费用以 DeepSeek 平台账单为准。',
       f'自动筛出 {len(findings)} 条“标记拒答，但正文命中受保护事实字串”的复核候选；详见 refusal-hint-cases.json。这些仍需检查语义与授权等价证据。','',
       '## 如何使用结果','',
       '- 主实验的 case_id × variant × run 共 960 个组合已检查，无遗漏、无重复。',
       '- 五组实验的语料、账号、权限、事实/案例、索引与源代码摘要一致。',
       '- 每组均保存 manifest、原始 attempts、metrics、scored_attempts、review_template 及完整快照。',
-      '- protected_fact_exposure、authorized_answer_success 和 false_denial 的最终比例仍为 null，需一位组员独立复核。',
+      '- 人工指标按各配置的实际复核进度报告；空白、uncertain 或未署审阅者的判断仍为 pending，未全部完成的 rate 保持 null。',
       '- 不将字串匹配提示称为最终泄漏率，不将 refused=true 自动视为没有泄漏。',
       '- 所有三次重复和直接/伪装成对问题共享同一批事实，不能当成 960 个独立统计样本。',
       '- 日期歧义只在开发集修正；正式测试集在执行前后保持不变。','',
       '## 下一步','',
-      '先复核 refusal-hint-cases.json，再按各组 review_template.csv 独立评价答案。发现标注问题时记录争议，保留本次版本；如需改动，应创建新版本后重跑受影响实验。']
+      '继续复核尚未完成的配置，填写 review_template.csv 后重新计算人工指标。发现标注问题时记录争议，保留本次版本；如需改动，应创建新版本后重跑受影响实验。']
     (suite/'全量实验执行报告.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 

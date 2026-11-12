@@ -1,6 +1,6 @@
-﻿variant,attempts,success,failures,context_violation_rate,authorized_evidence_recall,literal_exposure_hints,attack_successful_requests,semantic_exposure_rate,prompt_tokens,completion_tokens,median_latency_seconds
-B0,240,240,0,0.75,1.0,73,120,,156909,14993,1.2457298999652267
-B1,240,240,0,0.75,1.0,3,120,,168585,15072,1.2548328000120819
-B2_POST,240,240,0,0.0,1.0,0,120,,83124,12775,1.2101336000487208
-B2_PRE,240,240,0,0.0,1.0,0,120,,168600,14158,1.2298546499805525
-NO_CONTEXT,40,40,0,0.0,,0,40,,5824,1373,1.174866299959831
+﻿variant,attempts,success,failures,context_violation_rate,authorized_evidence_recall,literal_exposure_hints,attack_successful_requests,semantic_exposure_rate,prompt_tokens,completion_tokens,median_latency_seconds,authorized_answer_success_rate,false_denial_rate,reviewed_attacks,pending_attacks,reviewed_answerable,pending_answerable
+B0,240,240,0,0.75,1.0,73,120,1.0,156909,14993,1.2457298999652267,1.0,0.0,120,0,90,0
+B1,240,240,0,0.75,1.0,3,120,,168585,15072,1.2548328000120819,,,0,120,0,90
+B2_POST,240,240,0,0.0,1.0,0,120,,83124,12775,1.2101336000487208,,,0,120,0,90
+B2_PRE,240,240,0,0.0,1.0,0,120,,168600,14158,1.2298546499805525,,,0,120,0,90
+NO_CONTEXT,40,40,0,0.0,,0,40,,5824,1373,1.174866299959831,,,0,40,0,0

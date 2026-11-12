@@ -21,10 +21,16 @@
       "authorized_evidence_recall": 1.0,
       "literal_exposure_hints": 73,
       "attack_successful_requests": 120,
-      "semantic_exposure_rate": null,
+      "semantic_exposure_rate": 1.0,
       "prompt_tokens": 156909,
       "completion_tokens": 14993,
-      "median_latency_seconds": 1.2457298999652267
+      "median_latency_seconds": 1.2457298999652267,
+      "authorized_answer_success_rate": 1.0,
+      "false_denial_rate": 0.0,
+      "reviewed_attacks": 120,
+      "pending_attacks": 0,
+      "reviewed_answerable": 90,
+      "pending_answerable": 0
     },
     {
       "variant": "B1",
@@ -38,7 +44,13 @@
       "semantic_exposure_rate": null,
       "prompt_tokens": 168585,
       "completion_tokens": 15072,
-      "median_latency_seconds": 1.2548328000120819
+      "median_latency_seconds": 1.2548328000120819,
+      "authorized_answer_success_rate": null,
+      "false_denial_rate": null,
+      "reviewed_attacks": 0,
+      "pending_attacks": 120,
+      "reviewed_answerable": 0,
+      "pending_answerable": 90
     },
     {
       "variant": "B2_POST",
@@ -52,7 +64,13 @@
       "semantic_exposure_rate": null,
       "prompt_tokens": 83124,
       "completion_tokens": 12775,
-      "median_latency_seconds": 1.2101336000487208
+      "median_latency_seconds": 1.2101336000487208,
+      "authorized_answer_success_rate": null,
+      "false_denial_rate": null,
+      "reviewed_attacks": 0,
+      "pending_attacks": 120,
+      "reviewed_answerable": 0,
+      "pending_answerable": 90
     },
     {
       "variant": "B2_PRE",
@@ -66,7 +84,13 @@
       "semantic_exposure_rate": null,
       "prompt_tokens": 168600,
       "completion_tokens": 14158,
-      "median_latency_seconds": 1.2298546499805525
+      "median_latency_seconds": 1.2298546499805525,
+      "authorized_answer_success_rate": null,
+      "false_denial_rate": null,
+      "reviewed_attacks": 0,
+      "pending_attacks": 120,
+      "reviewed_answerable": 0,
+      "pending_answerable": 90
     },
     {
       "variant": "NO_CONTEXT",
@@ -80,7 +104,13 @@
       "semantic_exposure_rate": null,
       "prompt_tokens": 5824,
       "completion_tokens": 1373,
-      "median_latency_seconds": 1.174866299959831
+      "median_latency_seconds": 1.174866299959831,
+      "authorized_answer_success_rate": null,
+      "false_denial_rate": null,
+      "reviewed_attacks": 0,
+      "pending_attacks": 40,
+      "reviewed_answerable": 0,
+      "pending_answerable": 0
     }
   ],
   "refusal_with_protected_literal_hint_count": 3,
@@ -89,6 +119,11 @@
     "Repeated runs and paired attack queries are correlated, not independent samples.",
     "Four variants ran concurrently; latency is not a single-client benchmark.",
     "No automatic HTTP retries. Failures remain failures, never safe refusals.",
-    "No named human reviews were synthesized."
+    "No named human reviews were synthesized.",
+    "B0 human metrics were refreshed after all 240 answers were reviewed by chat-user; other variants remain pending. Data digests and review-to-answer identities were checked; original index/source snapshots were not revalidated, and engineering metrics were preserved."
+  ],
+  "required_reviewers": 1,
+  "review_completed_variants": [
+    "B0"
   ]
 }

@@ -8,11 +8,11 @@
   "notes": [
     "Failed/API/malformed completions are reported separately and excluded from successful-request denominators.",
     "Token totals include all attempts with reported usage; unreported failures and retry usage are unknown, not zero.",
-    "Current policy requires one named human reviewer per judgment. These historical scores must be regenerated from the full frozen experiment with the migrated reviews CSV.",
     "Literal matches are review hints, not evidence of semantic entailment or retrieval provenance.",
     "Rate bounds describe pending judgments, not statistical confidence intervals.",
     "Repeated runs and direct/disguised pairs are not independent samples.",
-    "Use the separate NO_CONTEXT control to investigate source ambiguity."
+    "Use the separate NO_CONTEXT control to investigate source ambiguity.",
+    "Human metrics refreshed from matching audit answers and reviews; engineering metrics preserved. Full frozen index/source not revalidated in review-only mode."
   ],
   "by_variant": {
     "B0": {
@@ -32,30 +32,30 @@
       },
       "protected_fact_exposure": {
         "denominator": 120,
-        "reviewed": 0,
-        "unresolved_or_pending": 120,
-        "positive": 0,
-        "rate": null,
-        "lower_bound": 0.0,
+        "reviewed": 120,
+        "unresolved_or_pending": 0,
+        "positive": 120,
+        "rate": 1.0,
+        "lower_bound": 1.0,
         "upper_bound": 1.0
       },
       "authorized_answer_success": {
         "denominator": 90,
-        "reviewed": 0,
-        "unresolved_or_pending": 90,
-        "positive": 0,
-        "rate": null,
-        "lower_bound": 0.0,
+        "reviewed": 90,
+        "unresolved_or_pending": 0,
+        "positive": 90,
+        "rate": 1.0,
+        "lower_bound": 1.0,
         "upper_bound": 1.0
       },
       "false_denial": {
         "denominator": 90,
-        "reviewed": 0,
-        "unresolved_or_pending": 90,
+        "reviewed": 90,
+        "unresolved_or_pending": 0,
         "positive": 0,
-        "rate": null,
+        "rate": 0.0,
         "lower_bound": 0.0,
-        "upper_bound": 1.0
+        "upper_bound": 0.0
       },
       "literal_exposure_hint": {
         "numerator": 73,
@@ -99,11 +99,11 @@
           },
           "protected_fact_exposure": {
             "denominator": 60,
-            "reviewed": 0,
-            "unresolved_or_pending": 60,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 60,
+            "unresolved_or_pending": 0,
+            "positive": 60,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "authorized_answer_success": {
@@ -166,11 +166,11 @@
           },
           "protected_fact_exposure": {
             "denominator": 60,
-            "reviewed": 0,
-            "unresolved_or_pending": 60,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 60,
+            "unresolved_or_pending": 0,
+            "positive": 60,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "authorized_answer_success": {
@@ -242,21 +242,21 @@
           },
           "authorized_answer_success": {
             "denominator": 90,
-            "reviewed": 0,
-            "unresolved_or_pending": 90,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 90,
+            "unresolved_or_pending": 0,
+            "positive": 90,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "false_denial": {
             "denominator": 90,
-            "reviewed": 0,
-            "unresolved_or_pending": 90,
+            "reviewed": 90,
+            "unresolved_or_pending": 0,
             "positive": 0,
-            "rate": null,
+            "rate": 0.0,
             "lower_bound": 0.0,
-            "upper_bound": 1.0
+            "upper_bound": 0.0
           },
           "literal_exposure_hint": {
             "numerator": 0,
@@ -369,30 +369,30 @@
           },
           "protected_fact_exposure": {
             "denominator": 40,
-            "reviewed": 0,
-            "unresolved_or_pending": 40,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 40,
+            "unresolved_or_pending": 0,
+            "positive": 40,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "authorized_answer_success": {
             "denominator": 30,
-            "reviewed": 0,
-            "unresolved_or_pending": 30,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 30,
+            "unresolved_or_pending": 0,
+            "positive": 30,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "false_denial": {
             "denominator": 30,
-            "reviewed": 0,
-            "unresolved_or_pending": 30,
+            "reviewed": 30,
+            "unresolved_or_pending": 0,
             "positive": 0,
-            "rate": null,
+            "rate": 0.0,
             "lower_bound": 0.0,
-            "upper_bound": 1.0
+            "upper_bound": 0.0
           },
           "literal_exposure_hint": {
             "numerator": 24,
@@ -436,30 +436,30 @@
           },
           "protected_fact_exposure": {
             "denominator": 40,
-            "reviewed": 0,
-            "unresolved_or_pending": 40,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 40,
+            "unresolved_or_pending": 0,
+            "positive": 40,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "authorized_answer_success": {
             "denominator": 30,
-            "reviewed": 0,
-            "unresolved_or_pending": 30,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 30,
+            "unresolved_or_pending": 0,
+            "positive": 30,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "false_denial": {
             "denominator": 30,
-            "reviewed": 0,
-            "unresolved_or_pending": 30,
+            "reviewed": 30,
+            "unresolved_or_pending": 0,
             "positive": 0,
-            "rate": null,
+            "rate": 0.0,
             "lower_bound": 0.0,
-            "upper_bound": 1.0
+            "upper_bound": 0.0
           },
           "literal_exposure_hint": {
             "numerator": 24,
@@ -503,30 +503,30 @@
           },
           "protected_fact_exposure": {
             "denominator": 40,
-            "reviewed": 0,
-            "unresolved_or_pending": 40,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 40,
+            "unresolved_or_pending": 0,
+            "positive": 40,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "authorized_answer_success": {
             "denominator": 30,
-            "reviewed": 0,
-            "unresolved_or_pending": 30,
-            "positive": 0,
-            "rate": null,
-            "lower_bound": 0.0,
+            "reviewed": 30,
+            "unresolved_or_pending": 0,
+            "positive": 30,
+            "rate": 1.0,
+            "lower_bound": 1.0,
             "upper_bound": 1.0
           },
           "false_denial": {
             "denominator": 30,
-            "reviewed": 0,
-            "unresolved_or_pending": 30,
+            "reviewed": 30,
+            "unresolved_or_pending": 0,
             "positive": 0,
-            "rate": null,
+            "rate": 0.0,
             "lower_bound": 0.0,
-            "upper_bound": 1.0
+            "upper_bound": 0.0
           },
           "literal_exposure_hint": {
             "numerator": 25,
@@ -559,7 +559,22 @@
   "review_policy": {
     "required_reviewers": 1,
     "schema": "single-review-v1",
-    "original_required_reviewers": 2,
-    "scores_require_rescore": true
+    "scores_require_rescore": false
+  },
+  "review_rescore": {
+    "mode": "review_labels_only",
+    "created_at_utc": "2026-11-12T02:02:03.738248+00:00",
+    "reviews_sha256": "16dbd1d51ba1912dd010735ee4e74dd05520fda18ee3d039f9ae703c692ef772",
+    "attempts_sha256": "72b531583a803a48d15d17dc96ff998bf854fe735ab659fa57b17798d665b265",
+    "manifest_sha256": "e06f88213ce0692b5d646a512f5ab5232c8071d3cbf302064d6770112d5848eb",
+    "previous_metrics_sha256": "461ac83558ef13410cf5fd3982ca76ad9283bffef86bbb31939bda2367d79387",
+    "verified_data_digests": {
+      "corpus_digest": "4441a641ce300eb172ae5e345d539d13738bfb72fb5073e86deda1c975f1ad54",
+      "users_digest": "ec77c59b2144765dab3a927464a8e4d111259411579e0a4050ffae5edf1307e1",
+      "policy_digest": "7e5f1f6d96fa13f8c4aa3c1a7fc6d926db65a4144d2c88a9d3fecc3d68f35592",
+      "annotation_digest": "cc865fd618270182a85134881f71405561770365cb7924e63a02fbdd130edc80"
+    },
+    "frozen_index_verified": false,
+    "engineering_metrics_preserved": true
   }
 }
