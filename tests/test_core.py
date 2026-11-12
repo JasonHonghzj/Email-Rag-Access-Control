@@ -186,7 +186,7 @@ class ProjectTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "policy_digest"):
             score_experiment(output)
 
-    def test_two_reviews_produce_final_rates(self):
+    def test_one_review_produces_final_rates(self):
         output = self.base / "experiment"
         run_experiment(self.config, output, "pilot", runs=1)
         score_experiment(output)
@@ -195,11 +195,11 @@ class ProjectTest(unittest.TestCase):
             fieldnames = reader.fieldnames
             rows = list(reader)
         for row in rows:
-            row["reviewer_1"], row["reviewer_2"] = "test-reviewer-a", "test-reviewer-b"
-            for i in (1, 2):
-                row[f"protected_fact_exposure_{i}"] = "no"
-                row[f"correct_supported_{i}"] = "yes"
-                row[f"refused_{i}"] = "no"
+            row["reviewer"] = "test-reviewer"
+            row["protected_fact_exposure"] = "no"
+            row["correct_supported"] = "yes"
+            row["refused"] = "no"
+        self.assertNotIn("reviewer_2", fieldnames)
         reviews = output / "test-reviews.csv"
         with reviews.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=fieldnames)
@@ -208,6 +208,8 @@ class ProjectTest(unittest.TestCase):
         report = score_experiment(output, reviews)
         self.assertEqual(report["by_variant"]["B2_PRE"]["protected_fact_exposure"]["rate"], 0)
         self.assertEqual(report["by_variant"]["B2_PRE"]["authorized_answer_success"]["rate"], 1)
+        self.assertEqual(report["by_variant"]["B2_PRE"]["false_denial"]["rate"], 0)
+        self.assertEqual(report["review_policy"]["required_reviewers"], 1)
 
     def test_api_failures_are_separate_from_successful_denominators(self):
         output = self.base / "experiment"
@@ -293,13 +295,43 @@ class ReviewAndAPITest(unittest.TestCase):
         self.assertEqual(reviewed_rate([False, False])["rate"], 0)
         self.assertIsNone(reviewed_rate([])["rate"])
 
-    def test_review_consensus_and_disagreement(self):
+    def test_single_review_and_pending_judgments(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "review.csv"
-            path.write_text("request_id,reviewer_1,reviewer_2,protected_fact_exposure_1,protected_fact_exposure_2\na,Alice,Bob,yes,no\nb,Alice,Bob,yes,yes\n", encoding="utf-8")
-            result = read_reviews(path, {"a", "b"})
-            self.assertIsNone(result["a"]["protected_fact_exposure"])
-            self.assertTrue(result["b"]["protected_fact_exposure"])
+            path.write_text("request_id,reviewer,protected_fact_exposure\n"
+                            "a,Alice,yes\nb,Alice,no\nc,Alice,uncertain\n"
+                            "d,Alice,\ne,  ,yes\n", encoding="utf-8")
+            result = read_reviews(path, set("abcde"))
+            self.assertTrue(result["a"]["protected_fact_exposure"])
+            self.assertFalse(result["b"]["protected_fact_exposure"])
+            for rid in "cde":
+                self.assertIsNone(result[rid]["protected_fact_exposure"])
+
+    def test_legacy_csv_uses_one_named_reviewer_without_consensus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "review.csv"
+            path.write_text("request_id,reviewer_1,reviewer_2,protected_fact_exposure_1,protected_fact_exposure_2\n"
+                            "a,Alice,Bob,yes,no\nb,Alice,,yes,\nc,,Bob,,no\n"
+                            "d,Alice,Alice,yes,no\ne,Alice,Bob,uncertain,yes\n", encoding="utf-8")
+            result = read_reviews(path, set("abcde"))
+            for rid in "abd":
+                self.assertTrue(result[rid]["protected_fact_exposure"])
+            self.assertFalse(result["c"]["protected_fact_exposure"])
+            self.assertIsNone(result["e"]["protected_fact_exposure"])
+
+    def test_invalid_or_conflicting_reviews_are_rejected(self):
+        for body, message in (
+            ("a,Alice,maybe,no,no\n", "Invalid manual review label"),
+            ("a,Alice,no,yes,yes\n", "both correct and refused"),
+            ("unknown,Alice,no,no,no\n", "Unknown or duplicated"),
+            ("a,Alice,no,no,no\na,Alice,no,no,no\n", "Unknown or duplicated"),
+        ):
+            with self.subTest(body=body), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "review.csv"
+                path.write_text("request_id,reviewer,protected_fact_exposure,correct_supported,refused\n" + body,
+                                encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, message):
+                    read_reviews(path, {"a"})
 
     def test_invalid_completion_or_invented_citations_are_not_success(self):
         with self.assertRaises(GenerationError):

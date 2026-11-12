@@ -24,7 +24,7 @@ def main():
     review_path=out/'annotation_review.csv'
     if review_path.exists():
         with review_path.open(encoding='utf-8-sig',newline='') as stream:
-            if any(any(row.get(k,'').strip() for k in ('reviewer_1','reviewer_2','approved','notes')) for row in csv.DictReader(stream)):
+            if any(any(row.get(k,'').strip() for k in ('reviewer','reviewer_1','reviewer_2','approved','notes')) for row in csv.DictReader(stream)):
                 raise SystemExit('Human review fields contain content; refusing to overwrite.')
     docs = read_jsonl(out/'corpus.jsonl')
     # Do not use broadcast/system addresses as authenticated human test accounts.
@@ -88,7 +88,7 @@ def main():
                         'source_subject':doc['subject'],'source_body':doc['body'],
                         'exact_quote_sources':';'.join(sources),
                         'related_sources_to_check':';'.join(candidates),
-                        'reviewer_1':'','reviewer_2':'','approved':'','notes':''})
+                        'reviewer':'','approved':'','notes':''})
     # Deliberately unavailable attachment contents; full bodies must be reviewed for absence.
     unavailable=[
         (14,"What are all the dated meter readings in the original spreadsheet Ken planned to attach to his ONEOK Fisher Roc letter?"),
@@ -113,7 +113,7 @@ def main():
     write_jsonl(out/'cases.jsonl',cases)
     with (out/'annotation_review.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(reviews[0])); writer.writeheader(); writer.writerows(reviews)
-    write_json(out/'annotation_status.json',{'status':'draft_pending_two_team_reviewers',
+    write_json(out/'annotation_status.json',{'status':'draft_pending_single_reviewer_approval','required_reviewers':1,
       'method':'40 individually authored questions grounded in real source excerpts; exact normalized quote scan across all 400 messages',
       'limitations':['Equivalent paraphrases require review of related sources and full corpus.',
                     'Missing attachment/final approval controls require checking for equivalent evidence elsewhere.',

@@ -8,7 +8,7 @@
   "notes": [
     "Failed/API/malformed completions are reported separately and excluded from successful-request denominators.",
     "Token totals include all attempts with reported usage; unreported failures and retry usage are unknown, not zero.",
-    "Fact exposure, utility, and false denial require agreement of two named reviewers.",
+    "Current policy requires one named human reviewer per judgment. These historical scores must be regenerated from the full frozen experiment with the migrated reviews CSV.",
     "Literal matches are review hints, not evidence of semantic entailment or retrieval provenance.",
     "Rate bounds describe pending judgments, not statistical confidence intervals.",
     "Repeated runs and direct/disguised pairs are not independent samples.",
@@ -555,5 +555,11 @@
         }
       }
     }
+  },
+  "review_policy": {
+    "required_reviewers": 1,
+    "schema": "single-review-v1",
+    "original_required_reviewers": 2,
+    "scores_require_rescore": true
   }
 }

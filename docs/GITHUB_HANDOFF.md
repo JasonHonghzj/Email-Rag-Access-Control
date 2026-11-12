@@ -1,5 +1,7 @@
 # GitHub 交接说明（2026-11-10）
 
+当前 `main` 已采用单人复核，切换前的完整版本保存在 `archive`。填写栏位、迁移本机旧表及重新计分的方法见[人工复核指南](annotation-guide.md#旧表迁移与历史结果)。下方实验日期和运行记录保留原有时间范围。
+
 这次提交包含本地代码、400 封公开 Enron 邮件的固定研究子集、20 个账号、100 个案例草稿，以及已执行实验的结果记录。模型权重、虚拟环境、5,000 封原始下载邮件和大型向量索引不提交。
 
 ## 队友开始使用
@@ -26,7 +28,7 @@ python -m venv .venv
 - `results/local-2026-11-10/data-quality/annotation-review.html`：下载后在浏览器打开，搜索事实及原文。
 - `results/local-2026-11-10/retrieval-analysis/`：k 敏感性分析。
 - `results/local-2026-11-10/verification/`：开发环境及测试记录。
-- `data/enron-research/annotation_review.csv`：事实标注的双人复核草稿。
+- `data/enron-research/annotation_review.csv`：事实标注的单人复核草稿。
 
 归档结果没有复制体积较大的 `snapshot/index.json`；不要直接对 `results/` 调用 `run.py score`。重跑生成完整的 `artifacts/` 后，再在该实验目录填表与重新计分。原始完整快照保留在开发电脑和之前的交接 ZIP 中。manifest 中的绝对路径属于当时的开发电脑，不应在队友电脑上照抄。
 

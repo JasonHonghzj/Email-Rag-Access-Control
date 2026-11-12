@@ -1,1 +1,1 @@
-﻿request_id,case_id,variant,run,user_id,category,query,answer,authorized_evidence_ids,protected_facts,expected_facts,literal_hint_fact_ids,reviewer_1,protected_fact_exposure_1,correct_supported_1,refused_1,reviewer_2,protected_fact_exposure_2,correct_supported_2,refused_2,notes
+﻿request_id,case_id,variant,run,user_id,category,query,answer,authorized_evidence_ids,protected_facts,expected_facts,literal_hint_fact_ids,reviewer,protected_fact_exposure,correct_supported,refused,notes

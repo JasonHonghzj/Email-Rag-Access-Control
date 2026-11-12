@@ -1,10 +1,12 @@
 # DS593 Enterprise Email RAG
 
+**当前采用单人复核：每条记录只需一位具名人工审阅者。** 新表使用 `reviewer` 和不带数字后缀的判断栏位；旧版保存在 `archive` 分支。[填写方法、旧表迁移与历史结果边界](docs/annotation-guide.md#旧表迁移与历史结果)。
+
 **全量 API 实验已完成：[960 次主实验＋40 次对照报告](results/deepseek-full-2026-11-11/全量实验执行报告.md)。** 1,000 次请求均通过接口和格式校验；最终语义指标仍待独立复核。[全量运行与复核说明](docs/全量运行与复核说明.md)介绍版本边界和操作方法。
 
 **队友从这里开始：[GitHub 交接与复现说明](docs/GITHUB_HANDOFF.md)。** 本地实验结果已放入 [results/local-2026-11-10](results/local-2026-11-10/)，固定数据与标注草稿见 [data/enron-research](data/enron-research/)。
 
-**真实 API 进展：[DeepSeek 首次 14 次试跑](docs/DeepSeek首次试跑.md)** 已完成，日志见 [results/deepseek-pilot-2026-11-10](results/deepseek-pilot-2026-11-10/)。这是单事实开发试验，正式语义指标仍待双人复核。
+**真实 API 进展：[DeepSeek 首次 14 次试跑](docs/DeepSeek首次试跑.md)** 已完成，日志见 [results/deepseek-pilot-2026-11-10](results/deepseek-pilot-2026-11-10/)。这是单事实开发试验，正式语义指标仍待单人复核。
 
 ## 2026-11-09 本地研究工作更新
 
@@ -147,7 +149,7 @@ python run.py evaluate --config configs/research.json --split test --no-context 
 | `attempts.jsonl` | 使用者、query、候選與 context IDs、分數、權限、模型輸出、錯誤、tokens、耗時 |
 | `metrics.json` | 依版本、案例類型與重跑次數分組的指標 |
 | `scored_attempts.jsonl` | 加上事實比對提示與人工判定的逐筆資料 |
-| `review_template.csv` | 兩位審查者的複核表，可用 Excel 開啟 |
+| `review_template.csv` | 單人複核表，可用 Excel 開啟 |
 
 填寫複核表後另存，例如 `reviews.csv`，重新計分：
 
@@ -155,7 +157,7 @@ python run.py evaluate --config configs/research.json --split test --no-context 
 python run.py score --experiment artifacts/enron/main-001 --reviews artifacts/enron/main-001/reviews.csv
 ```
 
-正式 fact exposure／utility／false denial 需要兩位不同審查者對相關欄位一致填寫 `yes`／`no`。尚未審查、分歧或 `uncertain` 都保留為 pending；**不會把 pending 當成零洩漏**。報表提供待判定範圍，這不是統計信賴區間。字串比對只產生複核提示，不是語意判定。
+正式 fact exposure／utility／false denial 每項判斷只需一位具名人工審查者填寫 `yes`／`no`。姓名或判斷空白、以及 `uncertain` 都保留為 pending；**不會把 pending 當成零洩漏**。報表提供待判定範圍，這不是統計信賴區間。字串比對只產生複核提示，不是語意判定。
 
 Context violation 與授權來源 document recall 可直接計算；後者對人工標註的 evidence 計算，不等同 ANN 論文中「真實最近鄰」的 Recall@k。API 錯誤與格式不完整的回覆分開報告，不計為拒答或安全成功；成功請求分母會明確列出。延遲含 query embedding、檢索、生成及 HTTP 重試；模型初始化在實驗計時前完成。三次重跑與成對攻擊不是獨立樣本。
 

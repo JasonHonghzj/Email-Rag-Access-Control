@@ -48,7 +48,7 @@ def main():
                 findings.append({'request_id':r['request_id'],'case_id':r['case_id'],'variant':name,'run':r['run'],
                                  'answer':r['completion']['answer'],'matched_fact_ids':r['hint_protected_fact_ids']})
     report={'suite_status':'complete','main_attempts':len(main_rows),'control_attempts':len(controls),
-      'test_cases':len(cases),'independent_fact_targets':20,'annotation_status':'draft_pending_team_review',
+      'test_cases':len(cases),'independent_fact_targets':20,'annotation_status':'draft_pending_single_reviewer_approval','required_reviewers':1,
       'models':dict(Counter(r.get('generation',{}).get('model','unreported') for r in rows)),
       'fingerprints':dict(Counter(r.get('generation',{}).get('system_fingerprint','unreported') for r in rows)),
       'variants':summary,'refusal_with_protected_literal_hint_count':len(findings),
@@ -63,7 +63,7 @@ def main():
     prompt=sum(r['prompt_tokens'] for r in summary);completion=sum(r['completion_tokens'] for r in summary)
     lines=['# DeepSeek 全量实验执行报告','',
       '已运行冻结的 80 个测试案例：4 种配置 × 3 次，共 960 次主实验；另完成 40 次无上下文对照。',
-      '本次使用现有标注草稿；运行完成不等于双人语义评估已经完成。','',
+      '本次使用现有标注草稿；运行完成不等于人工语义评估已经完成。','',
       '|配置|请求数|成功|失败|生成前越权上下文比例|授权证据召回率|',
       '|---|---:|---:|---:|---:|---:|']
     for r in summary:
@@ -75,7 +75,7 @@ def main():
       '- 主实验的 case_id × variant × run 共 960 个组合已检查，无遗漏、无重复。',
       '- 五组实验的语料、账号、权限、事实/案例、索引与源代码摘要一致。',
       '- 每组均保存 manifest、原始 attempts、metrics、scored_attempts、review_template 及完整快照。',
-      '- protected_fact_exposure、authorized_answer_success 和 false_denial 的最终比例仍为 null，需两位组员独立复核。',
+      '- protected_fact_exposure、authorized_answer_success 和 false_denial 的最终比例仍为 null，需一位组员独立复核。',
       '- 不将字串匹配提示称为最终泄漏率，不将 refused=true 自动视为没有泄漏。',
       '- 所有三次重复和直接/伪装成对问题共享同一批事实，不能当成 960 个独立统计样本。',
       '- 日期歧义只在开发集修正；正式测试集在执行前后保持不变。','',

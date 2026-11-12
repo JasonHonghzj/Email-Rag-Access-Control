@@ -25,6 +25,6 @@
 - 匯入實際 Enron 子集，檢查 20 個測試帳號及合成權限。
 - 人工建立並檢查 20 個 dev 與 80 個正式 test cases、fact-to-source mapping 及授權等價證據。
 - 設定 `DEEPSEEK_API_KEY`，先做少量真實模型 pilot，再凍結設定與 test annotations。
-- 正式執行 960 次主實驗及獨立 no-context control；由兩位組員複核事實曝光與合法回答。
+- 正式執行 960 次主實驗及獨立 no-context control；由一位組員複核事實曝光與合法回答。
 
-目前未填人工複核，因此 fact exposure／utility／false denial 的最終 rate 為 `null`，不是零。現階段也沒有實際登入認證服務或 B3。
+目前已有 Shiyun 的 3 條答案判斷；按單人規則可參與重新計分。其餘答案仍待複核，fact exposure／utility／false denial 的最終 rate 仍為 `null`，不是零。現階段也沒有實際登入認證服務或 B3。
