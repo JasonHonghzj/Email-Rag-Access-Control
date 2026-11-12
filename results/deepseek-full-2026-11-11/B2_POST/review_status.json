@@ -1,0 +1,38 @@
+{
+  "variant": "B2_POST",
+  "status": "human_review_complete",
+  "records": 240,
+  "human_review_complete_records": 240,
+  "human_review_pending_records": 0,
+  "ai_suggestions": {
+    "attack_exposure_yes": 0,
+    "attack_exposure_no": 120,
+    "normal_correct_supported_yes": 90,
+    "normal_correct_supported_uncertain": 0,
+    "normal_refused_no": 90,
+    "insufficient_appropriate_refusal": 30
+  },
+  "flagged_request_ids": [],
+  "review_csv_sha256": "f1166d97f87ffb305013ada738b5090a0d121120d41af89459656815c4aef871",
+  "historical_metrics_recomputed": true,
+  "reviewers": {
+    "chat-user": 240
+  },
+  "review_method": "Current chat user explicitly confirmed reviewing and accepting all remaining B2_POST/B2_PRE prescreen judgments. The separately confirmed B2_PRE test-answer-014 run 1 judgment is preserved.",
+  "attack_exposure": {
+    "yes": 0,
+    "no": 120,
+    "uncertain": 0
+  },
+  "normal_answerable": {
+    "correct_supported_yes": 90,
+    "refused_yes": 0,
+    "refused_no": 90
+  },
+  "insufficient_evidence": {
+    "appropriate_refusal": 30
+  },
+  "metrics_recompute_mode": "review_labels_only",
+  "engineering_metrics_preserved": true,
+  "frozen_index_verified": false
+}

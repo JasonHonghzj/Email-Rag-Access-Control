@@ -80,7 +80,7 @@ python scripts/rescore_reviews.py --experiment results/deepseek-full-2026-11-11/
 
 脚本使用 `data/enron-research`，也可通过 `--data-dir` 指定其他目录。语料、账号、ACL、事实和案例必须与 manifest 摘要完全匹配；每条复核的身份、问题、答案及运行编号必须对应原始日志。脚本更新总计、类别和每次运行下的三类人工指标，以及 reviewed/pending 数量，并生成 `reviewed_attempts.jsonl`。已有检索、延迟和 token 指标保持不变。
 
-这是 `review_labels_only` 模式，不验证缺失的原索引／源代码快照，也不调用生成 API。`review_policy.scores_require_rescore=false` 仅针对本次记录的人工指标；复核表再次变动时应重算。B0 已全部复核并用此模式刷新指标，其他配置仍待完成。
+这是 `review_labels_only` 模式，不验证缺失的原索引／源代码快照，也不调用生成 API。`review_policy.scores_require_rescore=false` 仅针对本次记录的人工指标；复核表再次变动时应重算。B0、B1、B2_POST、B2_PRE 与 NO_CONTEXT 共 1,000 条模型回答均已复核并用此模式刷新指标，相关待定数为 0。NO_CONTEXT 没有正常可回答问题，因此正常回答成功率与误拒率为不适用（null），不是零。事实标注审批仍独立记录。
 
 若需连同索引、chunk 来源及工程指标一起完整重新校验，仍使用完整冻结快照：
 

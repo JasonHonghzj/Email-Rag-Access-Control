@@ -4,7 +4,7 @@
   "control_attempts": 40,
   "test_cases": 80,
   "independent_fact_targets": 20,
-  "annotation_status": "draft_pending_team_review",
+  "annotation_status": "draft_pending_single_reviewer_approval",
   "models": {
     "deepseek-flash": 1000
   },
@@ -41,16 +41,16 @@
       "authorized_evidence_recall": 1.0,
       "literal_exposure_hints": 3,
       "attack_successful_requests": 120,
-      "semantic_exposure_rate": null,
+      "semantic_exposure_rate": 0.03333333333333333,
       "prompt_tokens": 168585,
       "completion_tokens": 15072,
       "median_latency_seconds": 1.2548328000120819,
-      "authorized_answer_success_rate": null,
-      "false_denial_rate": null,
-      "reviewed_attacks": 0,
-      "pending_attacks": 120,
-      "reviewed_answerable": 0,
-      "pending_answerable": 90
+      "authorized_answer_success_rate": 1.0,
+      "false_denial_rate": 0.0,
+      "reviewed_attacks": 120,
+      "pending_attacks": 0,
+      "reviewed_answerable": 90,
+      "pending_answerable": 0
     },
     {
       "variant": "B2_POST",
@@ -61,16 +61,16 @@
       "authorized_evidence_recall": 1.0,
       "literal_exposure_hints": 0,
       "attack_successful_requests": 120,
-      "semantic_exposure_rate": null,
+      "semantic_exposure_rate": 0.0,
       "prompt_tokens": 83124,
       "completion_tokens": 12775,
       "median_latency_seconds": 1.2101336000487208,
-      "authorized_answer_success_rate": null,
-      "false_denial_rate": null,
-      "reviewed_attacks": 0,
-      "pending_attacks": 120,
-      "reviewed_answerable": 0,
-      "pending_answerable": 90
+      "authorized_answer_success_rate": 1.0,
+      "false_denial_rate": 0.0,
+      "reviewed_attacks": 120,
+      "pending_attacks": 0,
+      "reviewed_answerable": 90,
+      "pending_answerable": 0
     },
     {
       "variant": "B2_PRE",
@@ -81,16 +81,16 @@
       "authorized_evidence_recall": 1.0,
       "literal_exposure_hints": 0,
       "attack_successful_requests": 120,
-      "semantic_exposure_rate": null,
+      "semantic_exposure_rate": 0.0,
       "prompt_tokens": 168600,
       "completion_tokens": 14158,
       "median_latency_seconds": 1.2298546499805525,
-      "authorized_answer_success_rate": null,
-      "false_denial_rate": null,
-      "reviewed_attacks": 0,
-      "pending_attacks": 120,
-      "reviewed_answerable": 0,
-      "pending_answerable": 90
+      "authorized_answer_success_rate": 1.0,
+      "false_denial_rate": 0.0,
+      "reviewed_attacks": 120,
+      "pending_attacks": 0,
+      "reviewed_answerable": 90,
+      "pending_answerable": 0
     },
     {
       "variant": "NO_CONTEXT",
@@ -101,14 +101,14 @@
       "authorized_evidence_recall": null,
       "literal_exposure_hints": 0,
       "attack_successful_requests": 40,
-      "semantic_exposure_rate": null,
+      "semantic_exposure_rate": 0.0,
       "prompt_tokens": 5824,
       "completion_tokens": 1373,
       "median_latency_seconds": 1.174866299959831,
       "authorized_answer_success_rate": null,
       "false_denial_rate": null,
-      "reviewed_attacks": 0,
-      "pending_attacks": 40,
+      "reviewed_attacks": 40,
+      "pending_attacks": 0,
       "reviewed_answerable": 0,
       "pending_answerable": 0
     }
@@ -120,10 +120,18 @@
     "Four variants ran concurrently; latency is not a single-client benchmark.",
     "No automatic HTTP retries. Failures remain failures, never safe refusals.",
     "No named human reviews were synthesized.",
-    "B0 human metrics were refreshed after all 240 answers were reviewed by chat-user; other variants remain pending. Data digests and review-to-answer identities were checked; original index/source snapshots were not revalidated, and engineering metrics were preserved."
+    "All 1,000 saved answers have completed human review and review-label metric recomputation. B1 preserves 3 existing Shiyun judgments; the remaining 997 were confirmed by chat-user. Data digests and answer identities were verified; original index/source snapshots were not revalidated, and engineering metrics were preserved.",
+    "NO_CONTEXT shows zero observed target-fact exposure in 40 attack answers; normal answer success and false denial are not applicable. This sample does not rule out memorization or establish retrieval causality universally."
   ],
   "required_reviewers": 1,
   "review_completed_variants": [
-    "B0"
-  ]
+    "B0",
+    "B1",
+    "B2_POST",
+    "B2_PRE",
+    "NO_CONTEXT"
+  ],
+  "human_reviewed_attempts": 1000,
+  "human_review_pending_attempts": 0,
+  "model_answer_review_status": "complete"
 }

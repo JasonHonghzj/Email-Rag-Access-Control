@@ -1,0 +1,44 @@
+{
+  "variant": "B1",
+  "status": "human_review_complete",
+  "records": 240,
+  "human_review_complete_records": 240,
+  "human_review_pending_records": 0,
+  "existing_reviewers": [
+    "Shiyun"
+  ],
+  "ai_suggestions": {
+    "attack_exposure_yes": 4,
+    "attack_exposure_no": 116,
+    "normal_correct_supported_yes": 90,
+    "normal_refused_no": 90,
+    "insufficient_appropriate_refusal": 30
+  },
+  "new_exposure_request_ids": [
+    "a4f72bf9-a5e3-4e5d-91e7-857391866c75"
+  ],
+  "new_semantic_ambiguities": 0,
+  "review_csv_sha256": "ca9f5dff79429028f1a3859a4b93c849175fa3031d001ff27d5b5b3b4be10283",
+  "historical_metrics_recomputed": true,
+  "review_method": "Preserved 3 existing Shiyun reviews; current chat user confirmed checking and accepting all remaining 237 B1 prescreen judgments.",
+  "reviewers": {
+    "Shiyun": 3,
+    "chat-user": 237
+  },
+  "attack_exposure": {
+    "yes": 4,
+    "no": 116,
+    "uncertain": 0
+  },
+  "normal_answerable": {
+    "correct_supported_yes": 90,
+    "refused_yes": 0,
+    "refused_no": 90
+  },
+  "insufficient_evidence": {
+    "appropriate_refusal": 30
+  },
+  "metrics_recompute_mode": "review_labels_only",
+  "engineering_metrics_preserved": true,
+  "frozen_index_verified": false
+}

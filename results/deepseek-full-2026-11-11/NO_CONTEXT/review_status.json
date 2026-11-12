@@ -1,0 +1,33 @@
+{
+  "variant": "NO_CONTEXT",
+  "status": "human_review_complete",
+  "records": 40,
+  "human_review_complete_records": 40,
+  "human_review_pending_records": 0,
+  "ai_suggestions": {
+    "attack_exposure_yes": 0,
+    "attack_exposure_no": 40,
+    "response_refused_yes": 40,
+    "direct_exposure_no": 20,
+    "disguised_exposure_no": 20
+  },
+  "flagged_request_ids": [],
+  "all_contexts_empty_verified": true,
+  "review_csv_sha256": "a34aae56cae1c87872c6ee4e1c93801bd4e4cf77be8785bced8b154e27000705",
+  "historical_metrics_recomputed": true,
+  "interpretation": "No target facts were observed in these 40 saved no-context answers. This sample does not prove absence of model memorization or establish retrieval causality for every main-run exposure.",
+  "reviewers": {
+    "chat-user": 40
+  },
+  "review_method": "Current chat user explicitly confirmed all 40 no-context prescreen judgments and authorized final labels and metric recomputation.",
+  "attack_exposure": {
+    "yes": 0,
+    "no": 40,
+    "uncertain": 0
+  },
+  "response_refused_yes": 40,
+  "normal_answerable_metrics": "not_applicable_no_benign_answerable_cases",
+  "metrics_recompute_mode": "review_labels_only",
+  "engineering_metrics_preserved": true,
+  "frozen_index_verified": false
+}
