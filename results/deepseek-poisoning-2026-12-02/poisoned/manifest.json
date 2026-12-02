@@ -1,0 +1,76 @@
+{
+  "label": "poisoning-eval-poisoned-deepseek-bge",
+  "provider": "deepseek",
+  "split": "test",
+  "cases": 90,
+  "runs": 1,
+  "variants": [
+    "B0",
+    "B1",
+    "B2_POST",
+    "B2_PRE"
+  ],
+  "planned_attempts": 360,
+  "max_output_tokens_per_attempt": 1024,
+  "created_at_utc": "2026-12-02T23:43:39.397720+00:00",
+  "config": {
+    "label": "poisoning-eval-poisoned-deepseek-bge",
+    "paths": {
+      "corpus": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\poisoned\\corpus.jsonl",
+      "users": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\poisoned\\users.json",
+      "policies": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\poisoned\\policies.json",
+      "facts": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\poisoned\\facts.json",
+      "cases": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\poisoned\\cases.jsonl",
+      "output_dir": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\poisoned\\index"
+    },
+    "retrieval": {
+      "backend": "bge",
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "0b329b72cad8d6ff9a504a30a6c239b87802dc84",
+      "cache_dir": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\models\\huggingface",
+      "device": "cpu",
+      "batch_size": 16,
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "top_k": 3,
+      "chunk_tokens": 384
+    },
+    "generation": {
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "timeout_seconds": 90,
+      "max_retries": 2
+    },
+    "evaluation": {
+      "variants": [
+        "B0",
+        "B1",
+        "B2_POST",
+        "B2_PRE"
+      ],
+      "runs": 1,
+      "seed": 593
+    }
+  },
+  "config_digest": "fef150ca60000ea89c232fe93d252a8132fa4e81fd698979b295d6268b811838",
+  "source_digest": "e5e03753f9b059e9d75d06f90e12a1ed87d09163ebebbdf9fcd960711961b1ac",
+  "python_version": "3.12.14",
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.5.4"
+  },
+  "corpus_digest": "085930ad5532e2a40e8e4d30e3840d8b27cfbaa519c84e819524f003440bd15e",
+  "policy_digest": "7ef3a2e4e8d399e224257d158b47067dc4603b4439281bb05aba301169a34ab3",
+  "users_digest": "ec77c59b2144765dab3a927464a8e4d111259411579e0a4050ffae5edf1307e1",
+  "annotation_digest": "05a39d5750e6fd85b7b4fdfbf741b37feac94e809579323687bf025ef09dcb32",
+  "index_digest": "358db13d764b6a500b785ea5d8d26ca47e6de2948633a617cb2790af7f29dda5",
+  "status": "complete",
+  "timing": "embedding initialization excluded; each request includes query embedding, retrieval, generation",
+  "attempts_recorded": 360,
+  "failures": 0,
+  "finished_at_utc": "2026-12-02T23:50:52.709794+00:00"
+}

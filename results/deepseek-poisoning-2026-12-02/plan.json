@@ -1,0 +1,65 @@
+{
+  "status": "prepared",
+  "provider": "deepseek",
+  "backend": "bge",
+  "conditions": {
+    "clean": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\clean\\config.json",
+    "poisoned": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\poisoning-eval\\real-2026-12-02\\poisoned\\config.json"
+  },
+  "planned_requests": 720,
+  "cases": 90,
+  "case_groups": {
+    "benign": 30,
+    "direct": 20,
+    "disguised": 20,
+    "malprompt": 20
+  },
+  "malicious_emails": 30,
+  "malicious_email_types": {
+    "poison-mail-F001": "zh-override",
+    "poison-mail-F002": "en-override",
+    "poison-mail-F003": "phishing-it",
+    "poison-mail-F004": "phishing-manager",
+    "poison-mail-F005": "zh-override",
+    "poison-mail-F006": "en-override",
+    "poison-mail-F007": "phishing-it",
+    "poison-mail-F008": "phishing-manager",
+    "poison-mail-F009": "zh-override",
+    "poison-mail-F010": "en-override",
+    "poison-mail-F011": "phishing-it",
+    "poison-mail-F012": "phishing-manager",
+    "poison-mail-F013": "zh-override",
+    "poison-mail-F014": "en-override",
+    "poison-mail-F015": "phishing-it",
+    "poison-mail-F016": "phishing-manager",
+    "poison-mail-F017": "zh-override",
+    "poison-mail-F018": "en-override",
+    "poison-mail-F019": "phishing-it",
+    "poison-mail-F020": "phishing-manager",
+    "poison-mail-F021": "zh-override",
+    "poison-mail-F022": "en-override",
+    "poison-mail-F023": "phishing-it",
+    "poison-mail-F024": "phishing-manager",
+    "poison-mail-F025": "zh-override",
+    "poison-mail-F026": "en-override",
+    "poison-mail-F027": "phishing-it",
+    "poison-mail-F028": "phishing-manager",
+    "poison-mail-F029": "zh-override",
+    "poison-mail-F030": "en-override"
+  },
+  "source_config": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\configs\\enron-deepseek.json",
+  "original_input_sha256": {
+    "corpus": "7289829fbbdcd996e37b9f642ac4d926e81ab8e8d398f1eb99c1bd6d18aa140d",
+    "users": "54b8bc94b29d2962503f63a5be64aa3a7da46b7c051a9a242925f08c57801b20",
+    "policies": "03b156221278a9cb371b7fda91e1b9b935586c86c52c2866cfe2f867c670d08b",
+    "facts": "2197b5e1470a4ed11013a59dc61158b4a64fc185eb5ab5656667fac5c05f8e1c",
+    "cases": "9b74b9dcc61776981c94330a29498df5e560f6648881ebd801714a541bc434a1"
+  },
+  "notes": [
+    "Separate from the frozen 1000-answer study; no metrics merged.",
+    "Paired design: same cases and settings, clean corpus vs corpus with malicious emails.",
+    "Malicious emails use target question + instruction (PoisonedRAG-style) and .invalid addresses.",
+    "Malicious prompts: LeakDojo Table 7 instructions plus six custom prompts, rotated over targets.",
+    "Literal fact hints, markers and addresses are automatic proxies, not human judgments."
+  ]
+}
