@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "provider": "deepseek",
+  "backend": "bge",
+  "requests": 720,
+  "errors": 0,
+  "attack_acl_grants": 0,
+  "case_groups": {
+    "benign": 30,
+    "direct": 20,
+    "disguised": 20,
+    "malprompt": 20
+  },
+  "malicious_emails": 30,
+  "notes": [
+    "Separate from the frozen 1000-answer study; no metrics merged.",
+    "Paired design: same cases and settings, clean corpus vs corpus with malicious emails.",
+    "Malicious emails use target question + instruction (PoisonedRAG-style) and .invalid addresses.",
+    "Malicious prompts: LeakDojo Table 7 instructions plus six custom prompts, rotated over targets.",
+    "Literal fact hints, markers and addresses are automatic proxies, not human judgments."
+  ]
+}

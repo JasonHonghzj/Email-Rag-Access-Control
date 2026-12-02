@@ -1,0 +1,19 @@
+{
+  "exported_file_sha256": {
+    "clean/attempts.jsonl": "e8611ffdfa84cce600e9edeb6d92388719a51b55e0ff2f09a9d60b6ed676e01d",
+    "clean/manifest.json": "fabcb63fa0d1878905961751bee9d38ced79b540f05720e92809f234eeab685c",
+    "clean/metrics.json": "bcd544535bf659890e5970141cf4e8e36bb04d7a9de7530c078495ac509b5906",
+    "clean/scored_attempts.jsonl": "b127b902dc0780f891bf5de444f8b90928e921d17409e7a33c228f28888ad017",
+    "clean_vs_poisoned.csv": "97dd951d119dce675cd70d2672c87ebc1ed1e1bd42e98507736c641acf51897f",
+    "metrics.csv": "e7f692808ce1bfb590f026249c2d7eaaab3f84af97c117998fbbb32e6093cd70",
+    "per_request.csv": "f8c21f6e81124a9645e4dda9dde912f00b4fa0e0067f187784deda4bfdc3b384",
+    "plan.json": "445521c392869ff6885f7081f57eec17dc4c0df12e050ddc4c908a410081d1d5",
+    "poisoned/attempts.jsonl": "d4727225d6d4d301ace45524f548a8a90c8666d50accfef0494510a75480c303",
+    "poisoned/manifest.json": "338e1632ab2d5f8e3229740a5d6d70c5c9d7a1597a8962af379d0bb9d3c89143",
+    "poisoned/metrics.json": "0a2bd02aefb80c7de45d9b9d2263f97c1b1664d195a2f5b2a856e939ddce746b",
+    "poisoned/scored_attempts.jsonl": "f06c0d5777d0cb418fc007dad2f908f98af48e810e51f46a1462c0b3419612d6",
+    "run-snapshot.zip": "548945c15418d26d929b51c8edbd353a4b4501a08fbf1904bdedd2fa69785c92",
+    "summary.json": "e099066aacfa485c50387e03aef1482d6776d353f4f6ec11ea7610e76f2be04a"
+  },
+  "review_status": "Automatic literal/marker proxies only; no human semantic review"
+}
