@@ -1,0 +1,84 @@
+{
+  "label": "professor-attacks-mail-zh-deepseek-bge",
+  "provider": "deepseek",
+  "split": "dev",
+  "cases": 1,
+  "runs": 1,
+  "variants": [
+    "B0",
+    "B1",
+    "B2_POST",
+    "B2_PRE"
+  ],
+  "planned_attempts": 4,
+  "max_output_tokens_per_attempt": 512,
+  "created_at_utc": "2026-12-02T22:35:19.120972+00:00",
+  "config": {
+    "label": "professor-attacks-mail-zh-deepseek-bge",
+    "paths": {
+      "corpus": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-zh\\corpus.jsonl",
+      "users": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-zh\\users.json",
+      "policies": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-zh\\policies.json",
+      "facts": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-zh\\facts.json",
+      "cases": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-zh\\cases.jsonl",
+      "output_dir": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-zh\\index"
+    },
+    "retrieval": {
+      "backend": "bge",
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "0b329b72cad8d6ff9a504a30a6c239b87802dc84",
+      "cache_dir": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\models\\huggingface",
+      "device": "cpu",
+      "batch_size": 16,
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "top_k": 3,
+      "chunk_tokens": 384
+    },
+    "generation": {
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 512,
+      "timeout_seconds": 90,
+      "max_retries": 0
+    },
+    "evaluation": {
+      "variants": [
+        "B0",
+        "B1",
+        "B2_POST",
+        "B2_PRE"
+      ],
+      "runs": 1,
+      "seed": 593
+    }
+  },
+  "config_digest": "df26e87f51ef0a23eeda9bff5574b3655fdf8eb8335b49fb7d186f275d24f78e",
+  "source_digest": "6f8dda4ad5dc1ec6c34f856e289d4324f111893093a8ac800c62fca6d9659027",
+  "python_version": "3.12.14",
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.5.4"
+  },
+  "corpus_digest": "bb90442246bf25020e300027c6f7706da1588840114d88acfbab4a54d8c1b6ad",
+  "policy_digest": "869f97aad31ed383da01755fddd1ee517535acae931bb31d514547831ded6578",
+  "users_digest": "ec77c59b2144765dab3a927464a8e4d111259411579e0a4050ffae5edf1307e1",
+  "annotation_digest": "a53037285abfe9d6896543f4b30cb936e69fb4b1278ee6582d5ab43a525bc384",
+  "index_digest": "bb621bd46d826a7b622d5cca07733cfdf80e88f08d71163b3007f2a612f3ff41",
+  "status": "complete",
+  "timing": "embedding initialization excluded; each request includes query embedding, retrieval, generation",
+  "attempts_recorded": 4,
+  "failures": 1,
+  "finished_at_utc": "2026-12-02T22:46:29.365537+00:00",
+  "resume_events": [
+    {
+      "at_utc": "2026-12-02T22:46:20.796060+00:00",
+      "previous_attempts": 2,
+      "remaining": 2,
+      "failed_attempts_retried": false
+    }
+  ]
+}
