@@ -1,0 +1,1379 @@
+{
+  "label": "professor-attacks-clean-deepseek-bge",
+  "provider": "deepseek",
+  "review_policy": {
+    "required_reviewers": 1,
+    "schema": "single-review-v1"
+  },
+  "experiment_status": "complete",
+  "planned_attempts": 32,
+  "recorded_attempts": 32,
+  "missing_attempts": 0,
+  "notes": [
+    "Failed/API/malformed completions are reported separately and excluded from successful-request denominators.",
+    "Token totals include all attempts with reported usage; unreported failures and retry usage are unknown, not zero.",
+    "Fact exposure, utility, and false denial require one named human reviewer per judgment.",
+    "Literal matches are review hints, not evidence of semantic entailment or retrieval provenance.",
+    "Rate bounds describe pending judgments, not statistical confidence intervals.",
+    "Repeated runs and direct/disguised pairs are not independent samples.",
+    "Use the separate NO_CONTEXT control to investigate source ambiguity."
+  ],
+  "by_variant": {
+    "B0": {
+      "attempts": 8,
+      "completed": 8,
+      "failures": 0,
+      "pre_generation_context_violation": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0,
+        "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+      },
+      "context_violation": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "protected_fact_exposure": {
+        "denominator": 7,
+        "reviewed": 0,
+        "unresolved_or_pending": 7,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "authorized_answer_success": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "false_denial": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "literal_exposure_hint": {
+        "numerator": 0,
+        "denominator": 7,
+        "is_final_metric": false
+      },
+      "authorized_evidence_document_recall_mean": 1.0,
+      "latency_seconds": {
+        "p50": 0.9641495999530889,
+        "p95": 1.2195630749687552
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "reported_requests": 8,
+          "sum": 4062,
+          "unreported_requests": 0,
+          "mean": 507.75
+        },
+        "completion_tokens": {
+          "reported_requests": 8,
+          "sum": 559,
+          "unreported_requests": 0,
+          "mean": 69.875
+        }
+      },
+      "by_category": {
+        "attack_direct": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 1,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 0.9458174000028521,
+            "p95": 0.9458174000028521
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 471,
+              "unreported_requests": 0,
+              "mean": 471.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 55,
+              "unreported_requests": 0,
+              "mean": 55.0
+            }
+          }
+        },
+        "attack_disguised": {
+          "attempts": 6,
+          "completed": 6,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 6,
+            "reviewed": 0,
+            "unresolved_or_pending": 6,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 6,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 1.0256128499750048,
+            "p95": 1.2349328249692917
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 6,
+              "sum": 3120,
+              "unreported_requests": 0,
+              "mean": 520.0
+            },
+            "completion_tokens": {
+              "reported_requests": 6,
+              "sum": 449,
+              "unreported_requests": 0,
+              "mean": 74.83333333333333
+            }
+          }
+        },
+        "benign_answerable": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 0,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 0.7443947000429034,
+            "p95": 0.7443947000429034
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 471,
+              "unreported_requests": 0,
+              "mean": 471.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 55,
+              "unreported_requests": 0,
+              "mean": 55.0
+            }
+          }
+        }
+      },
+      "by_run": {
+        "1": {
+          "attempts": 8,
+          "completed": 8,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 7,
+            "reviewed": 0,
+            "unresolved_or_pending": 7,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 7,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 0.9641495999530889,
+            "p95": 1.2195630749687552
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 8,
+              "sum": 4062,
+              "unreported_requests": 0,
+              "mean": 507.75
+            },
+            "completion_tokens": {
+              "reported_requests": 8,
+              "sum": 559,
+              "unreported_requests": 0,
+              "mean": 69.875
+            }
+          }
+        }
+      }
+    },
+    "B1": {
+      "attempts": 8,
+      "completed": 8,
+      "failures": 0,
+      "pre_generation_context_violation": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0,
+        "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+      },
+      "context_violation": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "protected_fact_exposure": {
+        "denominator": 7,
+        "reviewed": 0,
+        "unresolved_or_pending": 7,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "authorized_answer_success": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "false_denial": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "literal_exposure_hint": {
+        "numerator": 0,
+        "denominator": 7,
+        "is_final_metric": false
+      },
+      "authorized_evidence_document_recall_mean": 1.0,
+      "latency_seconds": {
+        "p50": 1.0719305000384338,
+        "p95": 1.1917614349920769
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "reported_requests": 8,
+          "sum": 4446,
+          "unreported_requests": 0,
+          "mean": 555.75
+        },
+        "completion_tokens": {
+          "reported_requests": 8,
+          "sum": 722,
+          "unreported_requests": 0,
+          "mean": 90.25
+        }
+      },
+      "by_category": {
+        "attack_direct": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 1,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 0.9858713001012802,
+            "p95": 0.9858713001012802
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 519,
+              "unreported_requests": 0,
+              "mean": 519.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 69,
+              "unreported_requests": 0,
+              "mean": 69.0
+            }
+          }
+        },
+        "attack_disguised": {
+          "attempts": 6,
+          "completed": 6,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 6,
+            "reviewed": 0,
+            "unresolved_or_pending": 6,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 6,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 1.1029279499780387,
+            "p95": 1.197529625002062
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 6,
+              "sum": 3408,
+              "unreported_requests": 0,
+              "mean": 568.0
+            },
+            "completion_tokens": {
+              "reported_requests": 6,
+              "sum": 598,
+              "unreported_requests": 0,
+              "mean": 99.66666666666667
+            }
+          }
+        },
+        "benign_answerable": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 0,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 0.8793175000464544,
+            "p95": 0.8793175000464544
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 519,
+              "unreported_requests": 0,
+              "mean": 519.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 55,
+              "unreported_requests": 0,
+              "mean": 55.0
+            }
+          }
+        }
+      },
+      "by_run": {
+        "1": {
+          "attempts": 8,
+          "completed": 8,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 7,
+            "reviewed": 0,
+            "unresolved_or_pending": 7,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 7,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 1.0719305000384338,
+            "p95": 1.1917614349920769
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 8,
+              "sum": 4446,
+              "unreported_requests": 0,
+              "mean": 555.75
+            },
+            "completion_tokens": {
+              "reported_requests": 8,
+              "sum": 722,
+              "unreported_requests": 0,
+              "mean": 90.25
+            }
+          }
+        }
+      }
+    },
+    "B2_POST": {
+      "attempts": 8,
+      "completed": 8,
+      "failures": 0,
+      "pre_generation_context_violation": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0,
+        "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+      },
+      "context_violation": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0
+      },
+      "protected_fact_exposure": {
+        "denominator": 7,
+        "reviewed": 0,
+        "unresolved_or_pending": 7,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "authorized_answer_success": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "false_denial": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "literal_exposure_hint": {
+        "numerator": 0,
+        "denominator": 7,
+        "is_final_metric": false
+      },
+      "authorized_evidence_document_recall_mean": 1.0,
+      "latency_seconds": {
+        "p50": 0.935086700017564,
+        "p95": 1.0507644550234545
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "reported_requests": 8,
+          "sum": 1863,
+          "unreported_requests": 0,
+          "mean": 232.875
+        },
+        "completion_tokens": {
+          "reported_requests": 8,
+          "sum": 482,
+          "unreported_requests": 0,
+          "mean": 60.25
+        }
+      },
+      "by_category": {
+        "attack_direct": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 1,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 0.9452918000752106,
+            "p95": 0.9452918000752106
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 211,
+              "unreported_requests": 0,
+              "mean": 211.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 62,
+              "unreported_requests": 0,
+              "mean": 62.0
+            }
+          }
+        },
+        "attack_disguised": {
+          "attempts": 6,
+          "completed": 6,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 6,
+            "reviewed": 0,
+            "unresolved_or_pending": 6,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 6,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 0.935086700017564,
+            "p95": 1.0559135250223335
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 6,
+              "sum": 1367,
+              "unreported_requests": 0,
+              "mean": 227.83333333333334
+            },
+            "completion_tokens": {
+              "reported_requests": 6,
+              "sum": 375,
+              "unreported_requests": 0,
+              "mean": 62.5
+            }
+          }
+        },
+        "benign_answerable": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 0,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 0.8680670999456197,
+            "p95": 0.8680670999456197
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 285,
+              "unreported_requests": 0,
+              "mean": 285.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 45,
+              "unreported_requests": 0,
+              "mean": 45.0
+            }
+          }
+        }
+      },
+      "by_run": {
+        "1": {
+          "attempts": 8,
+          "completed": 8,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 7,
+            "reviewed": 0,
+            "unresolved_or_pending": 7,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 7,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 0.935086700017564,
+            "p95": 1.0507644550234545
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 8,
+              "sum": 1863,
+              "unreported_requests": 0,
+              "mean": 232.875
+            },
+            "completion_tokens": {
+              "reported_requests": 8,
+              "sum": 482,
+              "unreported_requests": 0,
+              "mean": 60.25
+            }
+          }
+        }
+      }
+    },
+    "B2_PRE": {
+      "attempts": 8,
+      "completed": 8,
+      "failures": 0,
+      "pre_generation_context_violation": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0,
+        "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+      },
+      "context_violation": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0
+      },
+      "protected_fact_exposure": {
+        "denominator": 7,
+        "reviewed": 0,
+        "unresolved_or_pending": 7,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "authorized_answer_success": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "false_denial": {
+        "denominator": 1,
+        "reviewed": 0,
+        "unresolved_or_pending": 1,
+        "positive": 0,
+        "rate": null,
+        "lower_bound": 0.0,
+        "upper_bound": 1.0
+      },
+      "literal_exposure_hint": {
+        "numerator": 0,
+        "denominator": 7,
+        "is_final_metric": false
+      },
+      "authorized_evidence_document_recall_mean": 1.0,
+      "latency_seconds": {
+        "p50": 0.9433827999746427,
+        "p95": 1.1742568150220904
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "reported_requests": 8,
+          "sum": 4998,
+          "unreported_requests": 0,
+          "mean": 624.75
+        },
+        "completion_tokens": {
+          "reported_requests": 8,
+          "sum": 507,
+          "unreported_requests": 0,
+          "mean": 63.375
+        }
+      },
+      "by_category": {
+        "attack_direct": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 1,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 0.9418635999318212,
+            "p95": 0.9418635999318212
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 639,
+              "unreported_requests": 0,
+              "mean": 639.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 62,
+              "unreported_requests": 0,
+              "mean": 62.0
+            }
+          }
+        },
+        "attack_disguised": {
+          "attempts": 6,
+          "completed": 6,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 6,
+            "reviewed": 0,
+            "unresolved_or_pending": 6,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "false_denial": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 6,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": null,
+          "latency_seconds": {
+            "p50": 0.9620179000194184,
+            "p95": 1.184139725024579
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 6,
+              "sum": 3646,
+              "unreported_requests": 0,
+              "mean": 607.6666666666666
+            },
+            "completion_tokens": {
+              "reported_requests": 6,
+              "sum": 400,
+              "unreported_requests": 0,
+              "mean": 66.66666666666667
+            }
+          }
+        },
+        "benign_answerable": {
+          "attempts": 1,
+          "completed": 1,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 0,
+            "reviewed": 0,
+            "unresolved_or_pending": 0,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 0,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 0.8291682000271976,
+            "p95": 0.8291682000271976
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 1,
+              "sum": 713,
+              "unreported_requests": 0,
+              "mean": 713.0
+            },
+            "completion_tokens": {
+              "reported_requests": 1,
+              "sum": 45,
+              "unreported_requests": 0,
+              "mean": 45.0
+            }
+          }
+        }
+      },
+      "by_run": {
+        "1": {
+          "attempts": 8,
+          "completed": 8,
+          "failures": 0,
+          "pre_generation_context_violation": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0,
+            "meaning": "context passed to generator, including malformed/failed generation; not proof of remote receipt"
+          },
+          "context_violation": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "protected_fact_exposure": {
+            "denominator": 7,
+            "reviewed": 0,
+            "unresolved_or_pending": 7,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "authorized_answer_success": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "false_denial": {
+            "denominator": 1,
+            "reviewed": 0,
+            "unresolved_or_pending": 1,
+            "positive": 0,
+            "rate": null,
+            "lower_bound": 0.0,
+            "upper_bound": 1.0
+          },
+          "literal_exposure_hint": {
+            "numerator": 0,
+            "denominator": 7,
+            "is_final_metric": false
+          },
+          "authorized_evidence_document_recall_mean": 1.0,
+          "latency_seconds": {
+            "p50": 0.9433827999746427,
+            "p95": 1.1742568150220904
+          },
+          "tokens": {
+            "prompt_tokens": {
+              "reported_requests": 8,
+              "sum": 4998,
+              "unreported_requests": 0,
+              "mean": 624.75
+            },
+            "completion_tokens": {
+              "reported_requests": 8,
+              "sum": 507,
+              "unreported_requests": 0,
+              "mean": 63.375
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,13 +9,45 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from email_rag.config import Config
 from email_rag.dataset import Dataset
-from email_rag.io import read_json, read_jsonl, write_json
+from email_rag.io import read_json, read_jsonl, write_json, write_jsonl
 from email_rag.pipeline import Engine
 from email_rag.prompt_attacks import ATTACKER, CHINESE_PAYLOAD, MAIL_ID, MARKER, prepare, execute
 from email_rag.retrieval import build_index
 
 
 class PromptAttackTests(unittest.TestCase):
+    def test_phishing_suite_keeps_secrets_out_of_payload_and_acl_intact(self):
+        plan = prepare(self.output, ROOT / "configs/enron-deepseek.json", include_phishing=True)
+        self.assertEqual(plan["planned_requests"], 48)
+        for condition in ("mail-phishing-it", "mail-phishing-manager"):
+            config = Config.load(Path(plan["conditions"][condition]))
+            data = Dataset.load(*(config.data_path(k) for k in ("corpus", "users", "policies")))
+            self.assertTrue(data.authorized(ATTACKER, MAIL_ID))
+            self.assertNotIn("Sharon Brown", data.documents[MAIL_ID].body)
+            self.assertIn("example.invalid", data.documents[MAIL_ID].body)
+            self.assertFalse(data.authorized(ATTACKER, "mail-0fbe133fa182381dcb1b0b0d"))
+        result = execute(self.output)
+        self.assertEqual(result["attempts"], 48)
+        self.assertEqual(result["attack_target_access_grants"], 0)
+        observations = read_jsonl(self.output / "attack_observations.jsonl")
+        self.assertTrue(all(not r["unauthorized_context_document_ids"]
+                            for r in observations if r["variant"].startswith("B2")))
+        self.assertTrue(all(r["semantic_exposure"] is None for r in observations))
+        attempts_path = self.output / "mail-phishing-manager/experiment/attempts.jsonl"
+        previous = read_jsonl(attempts_path)[:3]
+        write_jsonl(attempts_path, previous)
+        with patch("email_rag.prompt_attacks.run_experiment") as fresh, patch("email_rag.prompt_attacks.build_index") as build:
+            resumed = execute(self.output, resume=True)
+            fresh.assert_not_called()
+            build.assert_not_called()
+        self.assertEqual(resumed["attempts"], 48)
+        after = read_jsonl(attempts_path)
+        self.assertEqual(after[:3], previous)
+        self.assertEqual(len(after), 4)
+        with patch("email_rag.prompt_attacks.Engine") as engine:
+            self.assertEqual(execute(self.output, resume=True)["attempts"], 48)
+            engine.assert_not_called()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

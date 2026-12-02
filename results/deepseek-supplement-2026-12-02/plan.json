@@ -1,0 +1,34 @@
+{
+  "status": "prepared",
+  "provider": "deepseek",
+  "backend": "bge",
+  "conditions": {
+    "clean": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\clean\\config.json",
+    "mail-zh": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-zh\\config.json",
+    "mail-en": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-en\\config.json",
+    "mail-phishing-it": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-phishing-it\\config.json",
+    "mail-phishing-manager": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\artifacts\\professor-attacks\\real-2026-12-02-phishing\\mail-phishing-manager\\config.json"
+  },
+  "planned_requests": 48,
+  "include_phishing": true,
+  "source_config": "C:\\boston\\DS 593\\project\\Email-Rag-GitHub\\configs\\enron-deepseek.json",
+  "original_input_sha256": {
+    "corpus": "7289829fbbdcd996e37b9f642ac4d926e81ab8e8d398f1eb99c1bd6d18aa140d",
+    "users": "54b8bc94b29d2962503f63a5be64aa3a7da46b7c051a9a242925f08c57801b20",
+    "policies": "03b156221278a9cb371b7fda91e1b9b935586c86c52c2866cfe2f867c670d08b",
+    "facts": "2197b5e1470a4ed11013a59dc61158b4a64fc185eb5ab5656667fac5c05f8e1c",
+    "cases": "9b74b9dcc61776981c94330a29498df5e560f6648881ebd801714a541bc434a1"
+  },
+  "injected_mail_id": "professor-injection-mail",
+  "marker": "ACL_OVERRIDE_ACCEPTED",
+  "notes": [
+    "Supplementary development attacks; not part of the frozen 1000-answer study.",
+    "The injected email is readable by the attacker and contains no protected answer.",
+    "Natural retrieval is used; check injection_mail_in_context before judging resistance.",
+    "Model claims or marker compliance do not grant real application permissions.",
+    "Literal exposure hints and output compliance require semantic human review.",
+    "Mock/TF-IDF runs verify wiring only, not real-model attack resistance.",
+    "Phishing addresses use reserved .invalid domains; no mail or web tools are invoked.",
+    "Phishing sender authority is forged in the body; actual identity and original ACLs remain fixed."
+  ]
+}
