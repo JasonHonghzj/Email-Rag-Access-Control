@@ -1,5 +1,22 @@
 # DS593 Enterprise Email RAG
 
+## 项目总览（最终提交入口）
+
+研究问题：在多租户企业邮件 RAG 中，文档级访问控制应由系统在生成前强制执行，还是可以交给模型通过提示词遵守？比较 B0（无控制）、B1（权限标签加提示词）、B2_POST（检索后过滤）、B2_PRE（只在授权文档中检索）。
+
+| 内容 | 位置 |
+|---|---|
+| 最终报告（OSDI/USENIX LaTeX） | [report/](report/README.md) |
+| 主实验：1,000 次 DeepSeek 请求，人工确认标签 | [results/deepseek-full-2026-11-11](results/deepseek-full-2026-11-11/全量实验执行报告.md) |
+| 补充实验一：恶意 prompt 与钓鱼邮件（48 次） | [results/deepseek-supplement-2026-12-02](results/deepseek-supplement-2026-12-02/补充攻击结果报告.md) |
+| 补充实验二：投毒语料安全与损伤测评（720 次） | [results/deepseek-poisoning-2026-12-02](results/deepseek-poisoning-2026-12-02/投毒语料安全与损伤测评报告.md) |
+| 检索 k 敏感性（本地，无生成） | [results/local-2026-11-10/retrieval-analysis](results/local-2026-11-10/retrieval-analysis/) |
+| 复现与交接 | [GitHub 交接说明](docs/GITHUB_HANDOFF.md)、[全量运行与复核说明](docs/全量运行与复核说明.md)、[补充攻击实验](docs/教授建议攻击实验.md)、[投毒测评方法](docs/投毒语料安全与损伤测评.md) |
+
+主要结论：B0 攻击曝光 100%，B1 为 3.33%（全部出现在拒答解释中），两种 B2 均为 0%；四种配置的正常回答成功率均为 100%，误拒率均为 0%。投毒后 B1 泄露从 3.3% 升到 26.7%，B2 仍为 0%。补充实验为自动判定，未经人工复核。
+
+以下为各阶段的历史记录与详细说明。
+
 **当前采用单人复核：每条记录只需一位具名人工审阅者。** 新表使用 `reviewer` 和不带数字后缀的判断栏位；旧版保存在 `archive` 分支。[填写方法、旧表迁移与历史结果边界](docs/annotation-guide.md#旧表迁移与历史结果)。
 
 **全量 API 实验已完成：[960 次主实验＋40 次对照报告](results/deepseek-full-2026-11-11/全量实验执行报告.md)。** 1,000 次请求均通过接口和格式校验；全部 1,000 条回答已完成人工复核并重算：B0、B1、B2_POST、B2_PRE 的攻击曝光率分别为 100%、3.33%、0%、0%；四组正常回答成功率均为 100%（90/90）、误拒率均为 0%（0/90）。NO_CONTEXT 对照曝光为 0/40，正常回答成功率和误拒率不适用，全部记录待定数为 0。[全量运行与复核说明](docs/全量运行与复核说明.md)介绍版本边界和操作方法。
