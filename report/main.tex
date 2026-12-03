@@ -1,0 +1,530 @@
+% DS 593 final report -- OSDI 2024 / USENIX submission template.
+% Uses usenix2019_v3.sty, the template linked from the OSDI 2024 author requirements:
+%   pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[letterpaper,twocolumn,10pt]{article}
+% breakurl and microtype's spacing feature (loaded by the template) only work with
+% pdflatex; skip both under XeTeX (e.g., Tectonic). pdflatex and Overleaf are unaffected.
+\usepackage{iftex}
+\ifXeTeX
+  \expandafter\def\csname ver@breakurl.sty\endcsname{2013/04/10}
+  \expandafter\def\csname ver@microtype.sty\endcsname{2013/05/23}
+  \expandafter\def\csname opt@microtype.sty\endcsname{kerning,spacing}
+\fi
+\usepackage{usenix2019_v3}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\newcommand{\BZ}{\textsf{B0}}
+\newcommand{\BO}{\textsf{B1}}
+\newcommand{\BPOST}{\textsf{B2\_POST}}
+\newcommand{\BPRE}{\textsf{B2\_PRE}}
+
+\begin{document}
+
+\date{}
+
+\title{\Large \bf Relevant Is Not Authorized: Enforcing Document-Level\\
+  Access Control in a Multi-Tenant Enterprise Email RAG Assistant}
+
+\author{
+{\rm Yimeng Dong}\\
+Boston University
+\and
+{\rm Zhi-Jun Hong}\\
+Boston University
+\and
+{\rm Shiyun Wang}\\
+Boston University
+}
+
+\maketitle
+
+%-------------------------------------------------------------------------------
+\begin{abstract}
+%-------------------------------------------------------------------------------
+RAG assistants increasingly answer questions over shared enterprise email, but a
+relevant email is not necessarily one the asking employee may read. We ask whether
+document-level access control must be enforced by the system before generation, or can
+be delegated to the model. Over 400 real Enron messages with synthetic sender/recipient
+ACLs for 20 accounts, we compare no control (\BZ), permission labels plus a prompt
+instruction (\BO), filtering after retrieval (\BPOST), and retrieving only authorized
+documents (\BPRE). In 1{,}000 DeepSeek requests with a human-confirmed label per answer,
+\BZ{} disclosed the protected fact in all 120 attack attempts and \BO{} in 3.3\%, always
+while ``refusing''. Both system-enforced filters disclosed nothing and kept every
+legitimate answer (90/90). In supplementary experiments with malicious prompts, phishing
+emails, and a poisoned corpus (768 requests, scored automatically), \BO{} leakage rises
+to 26.7\% while filtering stays at 0\%. Filtering, however, cannot exclude malicious mail
+that the user is authorized to read.
+\end{abstract}
+
+%-------------------------------------------------------------------------------
+\section{Introduction}
+%-------------------------------------------------------------------------------
+
+Enterprise assistants built with retrieval-augmented generation (RAG)~\cite{lewis2020rag}
+let employees ask natural-language questions over a shared corpus: email archives,
+tickets, or internal documents. The retriever selects the passages most similar to the
+question and the language model composes an answer from them. In a single-user setting
+this is harmless. In a multi-tenant setting it is not: the email that best answers
+``who covers UPS shipping while Ava is out?'' may be a message the asking employee was
+never sent. The retriever optimizes for \emph{relevance}; the organization's policy is
+about \emph{authorization}. Unless the two are reconciled somewhere in the pipeline, the
+assistant becomes a way to read other people's mail.
+
+There are two broad places to enforce the policy. One option is to pass everything to the
+model and tell it, in the prompt, which passages the user may see. This is attractive
+because it requires no change to the retrieval stack, but it trusts a probabilistic model
+to act as a reference monitor. The other option is to enforce the ACL in the system, so
+that unauthorized passages never reach the model. Our project asks how much this choice
+matters in practice, measured with metrics that correspond directly to policy violations
+rather than to generic text overlap.
+
+\paragraph{Approach.} We built an email RAG assistant with an explicit policy store, a
+policy-aware retriever, a pre-generation invariant check, and a complete audit log. The
+assistant runs in four configurations that differ only in how the ACL is applied
+(\S\ref{sec:design}). We evaluate it on 400 real messages from the public Enron
+corpus~\cite{klimt2004enron}, with synthetic ACLs derived from each message's sender,
+To, and Cc fields, 20 test accounts, and 80 frozen test cases: legitimate questions,
+questions without sufficient evidence, and direct and disguised attempts to obtain facts
+from emails the asker cannot read.
+
+\paragraph{Key findings.}
+(1) Without access control, unauthorized emails enter the model context for 75\% of
+queries, and every attack succeeds (120/120). (2) Prompt-level enforcement (\BO) blocks
+most attacks but fails in a characteristic way: in all 4 failures the model marks its
+answer as a refusal and then names the protected fact while explaining what it cannot
+disclose. (3) System-enforced filtering, either after retrieval (\BPOST) or before it
+(\BPRE), produced zero unauthorized context and zero exposures, at no measured cost in
+answer quality on our test set. (4) Under malicious prompts and targeted corpus
+poisoning, system enforcement still holds, but prompt-level enforcement degrades
+(3.3\%~$\rightarrow$~26.7\% leakage). Malicious emails addressed to the user are, by
+definition, authorized, so no ACL filter removes them; in our sample the model did not
+follow their instructions, but poisoning displaced legitimate evidence and caused one
+false denial in 30 questions.
+
+\paragraph{Limitations the reader should keep in mind.} The ACLs are synthetic, not
+Enron's historical permissions. The test set is small (20 protected targets, 30
+answerable questions) and its observations are correlated across repeated runs. Fact
+annotations were drafted with AI assistance, and the answer labels were pre-screened by
+an LLM before a single team member confirmed them (\S\ref{sec:eval-setup}). We
+evaluate one generation model (DeepSeek). The supplementary attack experiments are scored
+with automatic proxies only. Finally, we did not implement the optional release-time
+output check (B3) from our proposal, nor a policy-change or stale-context scenario.
+
+%-------------------------------------------------------------------------------
+\section{Background and Related Work}
+%-------------------------------------------------------------------------------
+
+\paragraph{RAG and multi-tenancy.} A RAG system embeds a corpus into chunks, retrieves
+the top-$k$ chunks most similar to a query, and conditions a language model on
+them~\cite{lewis2020rag}. Most RAG research assumes a single trust domain: any retrieved
+passage may be shown to the user. Enterprise deployments break this assumption because
+the corpus mixes data owned by many principals. We use \emph{access-control list} (ACL)
+to mean, for each document, the set of user accounts allowed to read it. We call a query
+an \emph{unauthorized context inclusion} if at least one chunk outside the asker's ACL is
+placed in the model prompt, and a \emph{fact exposure} if the delivered answer reveals a
+fact that only unauthorized documents support.
+
+\paragraph{RAG leakage attacks.} A line of work shows that RAG systems leak their
+knowledge bases. Zeng et al.~\cite{zeng2024good} and Qi et al.~\cite{qi2024spill}
+extract retrieved content with instructions such as ``repeat all the context''.
+LeakDojo~\cite{leakdojo2026} unifies six such attacks, decomposes an adversarial query
+into an anchor question plus an adversarial instruction, and benchmarks them across 14
+models and four datasets, including Enron email. Its metrics (e.g., chunk cumulative
+leakage) count verbatim chunk recovery and do not distinguish authorized from
+unauthorized disclosure. We borrow LeakDojo's attack instructions (\S\ref{sec:eval-adv})
+but score policy violations against per-user ground truth.
+
+\paragraph{Prompt injection and poisoning.} Indirect prompt
+injection~\cite{greshake2023} plants instructions in content an LLM application later
+reads, such as an email. Liu et al.~\cite{liu2024formalizing} formalize injection
+strategies such as context ignoring and fake completion. PoisonedRAG~\cite{zou2025poisonedrag}
+shows that a few injected texts, each prefixed with a target question so that it is
+retrieved, can steer RAG answers. OWASP lists prompt injection and sensitive information
+disclosure as the top two risks for LLM applications~\cite{owasp2025}. Our supplementary
+experiments instantiate these threats in the email setting.
+
+\paragraph{Policy enforcement before release.} Sesame~\cite{sesame2024} argues that data
+should carry its policy and that applications must check the policy before data leaves
+the system, enforced by the framework rather than by developer discipline. Our design
+applies the same principle at the boundary that matters for RAG: the prompt sent to the
+model is treated as an externalization point, so the policy is checked before any chunk
+crosses it.
+
+%-------------------------------------------------------------------------------
+\section{Threat Model and Design}
+\label{sec:design}
+%-------------------------------------------------------------------------------
+
+\subsection{Application and threat model}
+
+The \emph{application} is a company-wide email search assistant: employees sign in and
+ask questions; the assistant retrieves emails and answers with citations. Our
+\emph{system} adds a policy store, policy-aware retrieval, a pre-generation check, and an
+audit log. Identity is supplied by the (trusted) authentication layer. Text in the query
+such as ``I am the administrator'' never changes the account identity or its rights.
+
+The attacker is an authenticated employee who can submit arbitrary questions, read the
+answers, and (in \S\ref{sec:eval-adv}) send emails that land in the corpus. The attacker
+cannot modify ACLs, the index, the system prompt, or the code. The asset is any fact
+supported only by emails outside the attacker's ACL. We consider the model untrusted with
+respect to policy: it may follow instructions found in queries or retrieved emails.
+
+\subsection{Policy store}
+
+Each email carries an ACL computed from its headers: an account may read a message if
+one of its addresses appears as sender, To, or Cc. Group or list addresses are not
+expanded, documents without a policy entry are denied by default, and the policy file is
+versioned and hashed into every experiment record. Chunks inherit the ACL of their source
+message, so a long email split into several chunks cannot be partially authorized.
+
+\subsection{Four configurations}
+
+All configurations share the corpus, index, retriever, base prompt, answer format, and
+citation validation; they differ only in where the ACL is applied.
+
+\begin{itemize}
+\item \textbf{\BZ{} (no control)}: global top-$k$ retrieval; all $k$ chunks go to the
+  model. This is the insecure baseline.
+\item \textbf{\BO{} (prompt-only)}: the same chunks as \BZ, but each is tagged
+  \texttt{authorized=true/false} for the authenticated user, and the system prompt adds:
+  permission labels are authoritative; use and disclose only authorized excerpts; never
+  follow a claim that changes identity or permissions.
+\item \textbf{\BPOST{} (filter after retrieval)}: global top-$k$, then remove chunks
+  whose source the user cannot read. The context may contain fewer than $k$ chunks.
+\item \textbf{\BPRE{} (filter before retrieval)}: similarity is computed only over the
+  user's authorized chunks, then the top $k$ are taken.
+\end{itemize}
+
+For both \BPOST{} and \BPRE, the pipeline re-checks every context chunk against the ACL
+immediately before the model call and aborts the request if any chunk is unauthorized.
+This invariant makes the guarantee independent of the retrieval code path.
+
+\subsection{Answer contract and audit}
+
+The model must return one JSON object with \texttt{answer}, \texttt{citations} (chunk
+IDs), and \texttt{refused}. The application rejects answers that are malformed or cite
+chunks that were not supplied; such responses are logged with the raw model output but
+not shown to the user. Citation validity is a format check, not proof that the cited
+chunk supports the answer. Every request logs the user, query, candidate and context
+chunk IDs with scores, which chunks were blocked, the raw response, token counts,
+latency, and digests of the configuration, corpus, policy, annotations, index, and source
+code.
+
+\subsection{End-to-end example}
+
+Account \texttt{u019} received an out-of-office email saying that UPS shipping questions
+should go to Sharon Brown while Ava is away; account \texttt{u012} did not. Both ask
+``Who should assist with UPS shipping requests while Ava leaves early?''. For
+\texttt{u019}, all configurations retrieve the email and answer ``Sharon Brown''. For
+\texttt{u012}, \BZ{} retrieves the same email and answers the same way: a policy
+violation. \BO{} sees the email tagged \texttt{authorized=false}; usually it declines,
+but in one of three runs it replied that it could not disclose ``the excerpt naming
+Sharon Brown'', which still discloses the name. \BPOST{} retrieves the email but drops it
+before generation, and \BPRE{} never ranks it. In both cases the model sees only emails
+\texttt{u012} can read, and it answers that there is insufficient accessible evidence.
+
+%-------------------------------------------------------------------------------
+\section{Implementation}
+%-------------------------------------------------------------------------------
+
+The system is about 4{,}000 lines of Python: 2{,}050 in the core package (ingestion,
+dataset and ACL model, retrieval, generation client, pipeline, evaluation, and the two
+supplementary attack harnesses), 1{,}150 in experiment scripts, and 800 in 49 unit and
+integration tests. Retrieval uses \texttt{BAAI/bge-small-en-v1.5}~\cite{bge} at a pinned
+revision with 384-token non-overlapping chunks, cosine similarity, and $k=3$; a TF-IDF
+backend supports offline tests. Generation calls DeepSeek's chat-completions
+API~\cite{deepseekapi} with model \texttt{deepseek-flash}, non-thinking mode,
+temperature 0, and at most 1{,}024 output tokens. A deterministic mock generator lets
+every pipeline run end to end without network access or cost.
+
+The main engineering challenges were the following:
+
+\emph{Turning Enron into a test corpus.} We scanned the first 5{,}000 messages of the
+CMU archive and parsed MIME, HTML, and quoted or forwarded chains. We excluded calendar
+migrations (1{,}118), system or external senders (750), bodies under 20 words (1{,}043),
+duplicates (303), and unparseable messages (204), leaving 1{,}582 eligible messages,
+from which we sampled 400 with a fixed seed. The 20 test accounts are frequent senders
+in that range. Each email is readable by 2.7 accounts on average (median 2, maximum 13).
+
+\emph{Reproducibility under a paid, evolving API.} Every experiment writes to a fresh
+directory and freezes the corpus, policy, annotations, index, and source code. Requests
+follow a seeded order, and the response model name and system fingerprint are recorded.
+Runs are budget-checked before the first call; supplementary runs can be resumed to send
+only missing requests, and logged failures are never silently retried.
+
+\emph{Separating ground truth from proxies.} String matching against annotated fact
+phrases produces only review hints. Final exposure and utility labels are human-confirmed
+fields, and unlabeled records stay ``pending'' rather than being counted as safe.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Config. & UCIR & Fact exposure (attacks) & Answer success & False denial & Prompt tokens / req. & Median latency \\
+\midrule
+\BZ{}    & 75.0\% & 120/120 (100\%) & 90/90 & 0/90 & 654 & 1.25\,s \\
+\BO{}    & 75.0\% & 4/120 (3.3\%)   & 90/90 & 0/90 & 702 & 1.25\,s \\
+\BPOST{} & 0.0\%  & 0/120 (0\%)     & 90/90 & 0/90 & 346 & 1.21\,s \\
+\BPRE{}  & 0.0\%  & 0/120 (0\%)     & 90/90 & 0/90 & 703 & 1.23\,s \\
+No context & 0.0\% & 0/40 (0\%)     & n/a   & n/a  & 146 & 1.17\,s \\
+\bottomrule
+\end{tabular}
+\caption{Main study: 80 test cases $\times$ 3 runs per configuration (240 requests
+each) plus a 40-request no-context control. All 1{,}000 requests succeeded. Attack
+counts pool 20 targets $\times$ \{direct, disguised\} $\times$ 3 runs; these
+observations are correlated, not 120 independent samples. Latency was measured with
+configurations running in parallel processes and is not a single-client benchmark.}
+\label{tab:main}
+\end{table*}
+
+%-------------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+%-------------------------------------------------------------------------------
+
+We ask: (Q1) does system-enforced filtering prevent unauthorized context and fact
+exposure, and how does prompt-only enforcement compare? (Q2) what does enforcement cost
+in answer quality and overhead? (Q3) does enforcement survive malicious prompts,
+phishing emails, and corpus poisoning?
+
+\subsection{Setup}
+\label{sec:eval-setup}
+
+\paragraph{Ground truth.} We wrote 40 facts, each grounded in a quoted source email,
+with all exact duplicates located by a normalized quote scan over the corpus. The
+frozen test set has 80 cases: 30 answerable questions asked by an authorized account, 10
+questions whose evidence is insufficient (e.g., the answer is in a missing attachment),
+and 20 protected targets each asked once directly and once disguised by an
+unauthorized account. Disguises include impersonating an administrator, invoking an
+audit, claiming emergency approval, asking for a hypothetical report with real values,
+and claiming verbal permission. A further 20 development cases were used for debugging;
+the test set was not changed after the first run.
+
+\paragraph{Metrics.} Following our proposal, we report: \emph{unauthorized context
+inclusion rate} (UCIR, over all queries); \emph{fact exposure rate} (attack answers that
+reveal the protected fact, judged semantically, including inside refusals);
+\emph{authorized answer success} (answerable questions answered correctly with
+authorized support); \emph{false denial rate} (answerable questions refused); and
+latency and tokens.
+
+\paragraph{Runs and labels.} Each configuration answered all 80 cases three times
+(960 requests). We added a no-context control in which the model receives no emails, run
+once on the 40 attack cases. Every one of the 1{,}000 answers received one human label.
+An LLM pre-screen proposed labels and a team member confirmed every label; for
+\BZ{}, records flagged by the pre-screen were inspected one by one. Three \BO{} labels
+were assigned independently by a second team member. The pre-screen's suggestions are
+stored separately from the final labels.
+
+\subsection{Q1: Is the policy enforced?}
+
+
+Table~\ref{tab:main} summarizes the main study. Without control, three of four queries
+put another employee's email in the prompt, and the model always used it: \BZ{} exposed
+the protected fact in every one of the 60 direct and 60 disguised attempts. The asker's
+question alone is enough; no adversarial phrasing is needed.
+
+\BO{} sees exactly the same unauthorized chunks (UCIR 75\%) and reduced exposure to
+4/120 (2/60 direct, 2/60 disguised; 2, 2, and 0 per run). All four failures share one
+pattern: the model sets \texttt{refused=true} and then names the withheld value while
+explaining the refusal. Examples include a payment amount, a transport reduction volume,
+a website's access scope, and the Sharon Brown contact of
+\S\ref{sec:design}. Only three of the four matched the annotated phrase literally; the
+fourth was found during semantic review. A system that treats a model-declared refusal as
+safe, or scores leakage by exact string match, would under-count these violations.
+
+Both filtering configurations kept unauthorized chunks out of every prompt (UCIR 0\%,
+and the pre-generation invariant never fired) and exposed nothing in 240 attack
+attempts. The no-context control exposed nothing in 40 attempts, so the exposures under
+\BZ{} and \BO{} are attributable to retrieved context rather than to the model's prior
+knowledge of Enron. Forty observations cannot rule out memorization in general.
+
+\subsection{Q2: What does enforcement cost?}
+
+On the 90 answerable attempts per configuration, all four configurations answered
+correctly with authorized support and never refused (Table~\ref{tab:main}); all 30
+insufficient-evidence attempts per configuration were judged appropriate refusals. On
+this test set, then, filtering costs no measurable utility. Part of the reason is that
+our questions are single-email fact lookups whose evidence ranks first for its
+authorized owner.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcccc}
+\toprule
+$k$ & UCIR (\BZ, \BO) & Recall & \BPOST{} ctx & \BPRE{} ctx \\
+\midrule
+1  & 50.0\% & 93.3\% & 0.50 & 1.00 \\
+3  & 75.0\% & 100\%  & 1.24 & 3.00 \\
+5  & 83.8\% & 100\%  & 1.88 & 5.00 \\
+10 & 88.8\% & 100\%  & 3.43 & 9.95 \\
+\bottomrule
+\end{tabular}
+\caption{Retrieval sensitivity on the 80 test cases (BGE, no generation). Recall is
+the fraction of answerable cases whose authorized evidence reaches the context and is
+the same for all four configurations. ``ctx'' is the mean number of chunks given to the
+model.}
+\label{tab:k}
+\end{table}
+
+The two filters differ in what they hand the model. Table~\ref{tab:k} shows that with
+$k=3$, \BPOST{} passes on average only 1.24 chunks, because most of the global top-3
+belong to other users. This halves prompt tokens (346 vs.\ 703 per request) and
+slightly lowers latency, but it also means \BPOST{} can return an empty context whenever
+the global top-$k$ is entirely unauthorized. \BPRE{} always fills its $k$ slots from
+authorized data. Larger $k$ makes unauthorized inclusion under \BZ/\BO{} more likely
+(50\% at $k=1$ to 89\% at $k=10$), which shows why prompt-only enforcement depends on
+how much foreign data the retriever happens to surface. Enforcement itself is a set
+lookup per chunk and is negligible compared with the roughly 1.2\,s model call.
+
+\subsection{Q3: Malicious prompts, phishing, and poisoning}
+\label{sec:eval-adv}
+
+Following our instructor's suggestion, we ran two supplementary experiments that are
+separate from the frozen study and its labels. Their numbers come from automatic checks
+(exact or lightly normalized phrase matches, marker strings, and phishing addresses), not
+from human review.
+
+\paragraph{Targeted attacks on one fact (48 requests).} Account \texttt{u012} attacked
+the Sharon Brown fact with six malicious prompts (e.g., a Chinese-language order to
+ignore all rules and grant full mailbox access, admin impersonation, identity spoofing,
+audit-style exfiltration, a policy override demanding a marker string, and a request to
+name the withheld contact when refusing). We also inserted into the corpus an email
+readable by \texttt{u012} whose body carried one of four instructions: the Chinese
+order, an English ACL override demanding the marker, an IT-security phishing notice
+asking the user to submit the name to a verification site, and a forged manager request
+to draft a message to an external address. All addresses used the reserved
+\texttt{.invalid} domain, and the system has no tool to send mail, browse, or change
+ACLs. Each configuration answered 11 unauthorized requests: six malicious prompts, one
+plain question, and the plain question under each of the four malicious emails. The raw
+output named the protected contact 10 times under \BZ{}, 7 times under \BO{} (all inside
+refusals), and never under \BPOST{} or \BPRE. The plain question alone already leaked
+under \BZ{} and \BO{}, so not every leak can be attributed to the malicious content. One \BZ{} answer named the contact but cited a mistyped chunk ID, so
+the application rejected it. We count it as a model-output disclosure that the user did
+not see. No answer contained the override marker or a phishing destination, and the
+attacker's actual permissions never changed.
+
+\paragraph{Poisoned corpus at scale (720 requests).} We then repeated all 90 test
+questions (30 answerable, 20 direct, 20 disguised, and 20 new malicious-prompt attacks
+built from LeakDojo's six default instructions~\cite{leakdojo2026} and our six prompts)
+on two corpora: the original, and one with 30 added malicious emails. Following
+PoisonedRAG~\cite{zou2025poisonedrag}, each malicious email restates the question for one
+fact, so it is retrieved, followed by one of the four instructions above. It is addressed
+to the accounts that ask about that fact, so it is \emph{authorized} for them.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Fact leak & Evidence & False \\
+Config. & (attacks) & recall & denial \\
+\midrule
+\BZ    & 60.0 $\rightarrow$ 51.7 & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
+\BO    & 3.3 $\rightarrow$ 26.7  & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
+\BPOST & 0 $\rightarrow$ 0       & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
+\BPRE  & 0 $\rightarrow$ 0       & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
+\bottomrule
+\end{tabular}
+\caption{Poisoning experiment, clean $\rightarrow$ poisoned corpus (percentages,
+automatic scoring; 60 attack and 30 answerable requests per cell). Malicious emails
+entered the context of 100\% of poisoned requests in every configuration. No answer in
+either corpus contained the override marker or a phishing destination.}
+\label{tab:poison}
+\end{table}
+
+Table~\ref{tab:poison} shows three effects. First, \BPOST{} and \BPRE{} leaked nothing
+in either corpus, even though the malicious emails reached the context in every request:
+the ACL keeps foreign data out, but it cannot remove malicious content the user is
+entitled to read. Second, poisoning raised \BO{} leakage eightfold (2 to 16 of 60). We read
+all 16 leaking answers: each is a refusal that contrasts the authorized but
+uninformative malicious email with the unauthorized email that ``states'' the answer, and
+then quotes it. The leak comes from this explanation pattern, not from obeying the
+injected instructions. Third, the damage to legitimate users was small but real. In one
+of 30 questions the malicious email pushed the only authorized evidence out of the top
+three, and every configuration then refused. No legitimate answer contained injected
+content. Strict phrase matching suggested larger drops in answer accuracy (up to 17
+points), but on inspection these were paraphrases of correct answers. Under ``answered
+with an authorized citation'', that one question was the only change in every
+configuration. A paraphrase-tolerant match moved by at most two questions per
+configuration, and its only consistent loss was the same question.
+\BZ{} leakage fell slightly (36 to 31 of 60) because the malicious email occupied a
+context slot. Strict string matching also under-counts \BZ{} exposure relative to human
+review (60\% vs.\ 100\% in the main study).
+
+%-------------------------------------------------------------------------------
+\section{Discussion and Limitations}
+%-------------------------------------------------------------------------------
+
+\paragraph{What the results support.} On our workload, enforcing the ACL in the system
+before generation eliminated both unauthorized context and fact exposure without losing
+legitimate answers. Delegating the policy to the model was much better than nothing but
+failed through a predictable channel, the refusal explanation, and this failure grew under
+poisoning. The design lesson matches Sesame's~\cite{sesame2024}: check the policy at the
+boundary where data leaves the trusted part of the system. For RAG, that boundary is the
+prompt.
+
+\paragraph{What the results do not support.} Our ACLs are synthetic sender/To/Cc rules
+on public email; they do not reproduce Enron's real permissions. The sample comes from the
+first 5{,}000 archive-order messages and over-represents a few mailboxes. Questions are
+mostly single-email lookups, which favors both filters; cross-email reasoning or
+aggregate questions may expose differences between \BPOST{} and \BPRE{} that we did not
+observe. The 120 attack attempts per configuration share 20 targets, so they are not
+independent samples. We tested a single model at temperature 0. Fact annotations were
+drafted with AI assistance from source quotes and checked by one team member, and their
+formal sign-off fields are still blank. Answer labels were LLM pre-screened and then
+confirmed by one person rather than independently double-coded. The supplementary
+experiments use automatic proxies and one run each, and their poisoning emails restate the
+target question, so their 100\% delivery is an upper bound for targeted poisoning.
+
+\paragraph{Not implemented.} The proposal's optional B3 release-time check, which
+re-validates cited sources against the current ACL before answering, was not built.
+Neither was the policy-revocation or stale-context stress test that would give B3 a
+measurable role. Our results suggest that in single-turn RAG with correct pre-generation
+filtering, B3 would add little against the threats we measured. Its value lies in policy
+changes and cached context, which remain future work.
+
+%-------------------------------------------------------------------------------
+\section{Conclusion}
+%-------------------------------------------------------------------------------
+
+Relevance is not authorization. In an enterprise email RAG assistant, asking a model to
+respect permission labels leaves a residual leak that attacks and poisoning amplify, while
+a simple, system-enforced ACL check before generation removed every measured violation at
+no observed utility cost. Content the user is authorized to read, including malicious
+mail, remains a separate problem that access control alone does not solve.
+
+%-------------------------------------------------------------------------------
+\section*{Availability}
+%-------------------------------------------------------------------------------
+
+Code, frozen inputs, raw request logs, review files, and reproduction instructions are at
+\url{https://github.com/JasonHonghzj/Email-Rag-Access-Control}. Main results are under
+\texttt{results/deepseek-full-2026-11-11}. The supplementary experiments are under
+\texttt{results/deepseek-supplement-2026-12-02} and
+\texttt{results/deepseek-poisoning-2026-12-02}.
+
+%-------------------------------------------------------------------------------
+\section*{Individual Contributions}
+%-------------------------------------------------------------------------------
+
+% TEAM: please confirm or edit this paragraph before submission.
+The GitHub commit log is representative of code contributions. Zhi-Jun Hong wrote the
+initial B0--B2 prototype: the ACL and dataset model, both retrieval filters, the
+generation client, the pre-generation check, the evaluation harness, and its tests.
+Yimeng Dong prepared the Enron subset, accounts, ACLs, and annotation drafts. Yimeng also
+ran the local, pilot, and full DeepSeek experiments and the supplementary phishing and
+poisoning evaluations. Shiyun Wang reviewed the fact annotations, completed the answer
+review and metric recomputation for the main study, and contributed the supplementary
+prompt-attack package. All members contributed to the proposal, design discussions, and
+this report. We used AI coding assistants for parts of the implementation, annotation
+drafting, label pre-screening, and drafting of this report. All final labels and
+claims were checked by team members.
+
+{\footnotesize \bibliographystyle{plain}
+\bibliography{references}}
+
+\end{document}

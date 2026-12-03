@@ -1,3 +1,4 @@
 # Exported experiment files are hashed in provenance.json; keep bytes exact (incl. CRLF).
 results/deepseek-supplement-2026-12-02/** -text -whitespace
 results/deepseek-poisoning-2026-12-02/** -text -whitespace
+report/usenix2019_v3.sty -whitespace
