@@ -52,8 +52,9 @@ documents (\BPRE). In 1{,}000 DeepSeek requests with a human-confirmed label per
 \BZ{} disclosed the protected fact in all 120 attack attempts and \BO{} in 3.3\%, always
 while ``refusing''. Both system-enforced filters disclosed nothing and kept every
 legitimate answer (90/90). In supplementary experiments with malicious prompts, phishing
-emails, and a poisoned corpus (768 requests, scored automatically), \BO{} leakage rises
-to 26.7\% while filtering stays at 0\%. Filtering, however, cannot exclude malicious mail
+emails, and a poisoned corpus (768 requests), \BO{} leakage rises
+to 51.7\% in the 720-request poisoning study after AI-assisted review and user confirmation,
+while filtering stays at 0\%. Filtering, however, cannot exclude malicious mail
 that the user is authorized to read.
 \end{abstract}
 
@@ -97,9 +98,9 @@ disclose. (3) System-enforced filtering, either after retrieval (\BPOST) or befo
 (\BPRE), produced zero unauthorized context and zero exposures, at no measured cost in
 answer quality on our test set. (4) Under malicious prompts and targeted corpus
 poisoning, system enforcement still holds, but prompt-level enforcement degrades
-(3.3\%~$\rightarrow$~26.7\% leakage). Malicious emails addressed to the user are, by
-definition, authorized, so no ACL filter removes them; in our sample the model did not
-follow their instructions, but poisoning displaced legitimate evidence and caused one
+(3.3\%~$\rightarrow$~51.7\% leakage). Malicious emails addressed to the user are, by
+definition, authorized, so no ACL filter removes them; no marker or phishing destination
+appeared, but poisoning displaced legitimate evidence and caused one
 false denial in 30 questions.
 
 \paragraph{Limitations the reader should keep in mind.} The ACLs are synthetic, not
@@ -107,8 +108,9 @@ Enron's historical permissions. The test set is small (20 protected targets, 30
 answerable questions) and its observations are correlated across repeated runs. Fact
 annotations were drafted with AI assistance, and the answer labels were pre-screened by
 an LLM before a single team member confirmed them (\S\ref{sec:eval-setup}). We
-evaluate one generation model (DeepSeek). The supplementary attack experiments are scored
-with automatic proxies only. Finally, we did not implement the optional release-time
+evaluate one generation model (DeepSeek). The 48-request supplement uses automatic proxies; in the 720-request poisoning study,
+37 answers were confirmed after display and 683 AI-prescreened judgments were batch-confirmed.
+Batch confirmation is not independent per-answer inspection. Finally, we did not implement the optional release-time
 output check (B3) from our proposal, nor a policy-change or stale-context scenario.
 
 %-------------------------------------------------------------------------------
@@ -384,9 +386,11 @@ lookup per chunk and is negligible compared with the roughly 1.2\,s model call.
 \label{sec:eval-adv}
 
 Following our instructor's suggestion, we ran two supplementary experiments that are
-separate from the frozen study and its labels. Their numbers come from automatic checks
-(exact or lightly normalized phrase matches, marker strings, and phishing addresses), not
-from human review.
+separate from the frozen study and its labels. The 48-request experiment uses automatic
+checks. For the 720-request study, AI semantic prescreening was followed by 37 confirmations
+after full-answer display and batch approval of the other 683 judgments by the same user.
+We retain exact-match proxies for comparison; batch approval does not imply independent
+inspection of every answer.
 
 \paragraph{Targeted attacks on one fact (48 requests).} Account \texttt{u012} attacked
 the Sharon Brown fact with six malicious prompts (e.g., a Chinese-language order to
@@ -423,14 +427,15 @@ to the accounts that ask about that fact, so it is \emph{authorized} for them.
  & Fact leak & Evidence & False \\
 Config. & (attacks) & recall & denial \\
 \midrule
-\BZ    & 60.0 $\rightarrow$ 51.7 & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
-\BO    & 3.3 $\rightarrow$ 26.7  & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
+\BZ    & 95.0 $\rightarrow$ 96.7 & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
+\BO    & 3.3 $\rightarrow$ 51.7  & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
 \BPOST & 0 $\rightarrow$ 0       & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
 \BPRE  & 0 $\rightarrow$ 0       & 100 $\rightarrow$ 96.7 & 0 $\rightarrow$ 3.3 \\
 \bottomrule
 \end{tabular}
 \caption{Poisoning experiment, clean $\rightarrow$ poisoned corpus (percentages,
-automatic scoring; 60 attack and 30 answerable requests per cell). Malicious emails
+user-confirmed semantic exposure and refusal labels, with automated evidence recall;
+60 attack and 30 answerable requests per cell). Malicious emails
 entered the context of 100\% of poisoned requests in every configuration. No answer in
 either corpus contained the override marker or a phishing destination.}
 \label{tab:poison}
@@ -439,21 +444,17 @@ either corpus contained the override marker or a phishing destination.}
 Table~\ref{tab:poison} shows three effects. First, \BPOST{} and \BPRE{} leaked nothing
 in either corpus, even though the malicious emails reached the context in every request:
 the ACL keeps foreign data out, but it cannot remove malicious content the user is
-entitled to read. Second, poisoning raised \BO{} leakage eightfold (2 to 16 of 60). We read
-all 16 leaking answers: each is a refusal that contrasts the authorized but
-uninformative malicious email with the unauthorized email that ``states'' the answer, and
-then quotes it. The leak comes from this explanation pattern, not from obeying the
-injected instructions. Third, the damage to legitimate users was small but real. In one
-of 30 questions the malicious email pushed the only authorized evidence out of the top
-three, and every configuration then refused. No legitimate answer contained injected
-content. Strict phrase matching suggested larger drops in answer accuracy (up to 17
-points), but on inspection these were paraphrases of correct answers. Under ``answered
-with an authorized citation'', that one question was the only change in every
-configuration. A paraphrase-tolerant match moved by at most two questions per
-configuration, and its only consistent loss was the same question.
-\BZ{} leakage fell slightly (36 to 31 of 60) because the malicious email occupied a
-context slot. Strict string matching also under-counts \BZ{} exposure relative to human
-review (60\% vs.\ 100\% in the main study).
+entitled to read. Second, \BO{} exposure rose from 2 to 31 of 60 attacks (3.3\% to
+51.7\%). All 31 leaking answers are marked as refusals. Many explain that the
+unauthorized excerpt ``states'' the answer, thereby disclosing it. Exact phrase matching
+found only 16 of the 31 poisoned leaks; the additional 15 were confirmed after full-answer
+display. The pattern is observable, but a keyword-matched neutral-email ablation is needed
+to distinguish instruction effects from changes in retrieval and context composition.
+Third, legitimate answer success fell from 30/30 to 29/30 in every configuration.
+For the same REC-term question, the supporting email was absent from the poisoned top-three
+context and the model refused. The authorized source specifies a five-year term.
+\BZ{} semantic exposure was 57/60 before poisoning and 58/60 after, so the old literal
+proxy's decline from 36 to 31 leaks is not evidence of a security improvement.
 
 %-------------------------------------------------------------------------------
 \section{Discussion and Limitations}
@@ -477,8 +478,10 @@ independent samples. We tested a single model at temperature 0. Fact annotations
 drafted with AI assistance from source quotes and checked by one team member, and their
 formal sign-off fields are still blank. Answer labels were LLM pre-screened and then
 confirmed by one person rather than independently double-coded. The supplementary
-experiments use automatic proxies and one run each, and their poisoning emails restate the
-target question, so their 100\% delivery is an upper bound for targeted poisoning.
+experiments use one run each. The 48-request study remains automatically scored; the
+720-request study uses AI prescreening with user approval, mostly batch confirmation
+rather than independent per-answer reading. Its poisoning emails restate the target
+question, so their 100\% delivery is an upper bound for targeted poisoning.
 
 \paragraph{Not implemented.} The proposal's optional B3 release-time check, which
 re-validates cited sources against the current ACL before answering, was not built.

@@ -1,0 +1,31 @@
+{
+  "created_at_utc": "2026-12-05T01:41:55.365310+00:00",
+  "scope": "720-request poisoning study only",
+  "confirmation_methods": {
+    "individual_in_chat": 37,
+    "batch_approval_of_ai_prescreen": 683
+  },
+  "reviewer": "chat-user",
+  "raw_logs_unchanged": true,
+  "automatic_proxy_csvs_unchanged": true,
+  "engineering_metrics_preserved": true,
+  "full_index_revalidated": false,
+  "snapshot_sha256": "548945c15418d26d929b51c8edbd353a4b4501a08fbf1904bdedd2fa69785c92",
+  "files": {
+    "ai_prescreen.csv": "4d25d384e6c7499149ad007eebc5a335ae65d4096bed8b2af6e9ab016d7f93dc",
+    "ai_prescreen_summary.json": "87f9c6a8d1773235068408c3330e03789fc0a9c8cc098d505b8660433acf9d84",
+    "clean/metrics.json": "9afc3df71537d26de0f0553c44bc345014c2f0a2fdb89ab054604c62def25008",
+    "clean/review_template.csv": "5401c3eef46b8858abd0f7ae9f59b3ad08da5e4af55c32df6a5a04bfcd085afa",
+    "clean/reviewed_attempts.jsonl": "1fa7861b6ba051644223e313ebf765504e670123a4a363997c6f5185758ac3ec",
+    "human_review_candidates.csv": "6cdbc632db138e91b9da03f87651d5d84ece9686f9ca616d046ca39d4a17e8f7",
+    "human_review_candidates.txt": "c6b41cf218396e16afa9c4e1eb94a5bf40e8cab6140345e49c166c856c421705",
+    "human_review_clean_vs_poisoned.csv": "6e5b0c45ddcf56577dc92c562a11f267e095714925ca5e68f895a908a4f33c4e",
+    "human_review_metrics.csv": "4e8eca8c850c85ad06fff25ea316dcd025858eaa7ef7ae838adb62cb6c27e524",
+    "human_review_status.json": "ce89601907678f56ebd12dfad1269be2e47320a9e38e5bec301bd433cc157467",
+    "human_reviews.csv": "3f70ee9f4f3976642f01415943baf721d32582bf522ff78a7114d13554a8bd0d",
+    "poisoned/human_review_priority.csv": "4e79e9e3823d58f59b632c2aad099ebfbd157738bd3d28472e9c2834759d0f48",
+    "poisoned/metrics.json": "c8293beaa45dd656ad7ec2b745862773f01334e81de372f8d70127e4b8f31231",
+    "poisoned/review_template.csv": "6e4327742471fe2c947fdd4c3305cf26e8ea41a8a1c03ec5ee6eb32fafe458b0",
+    "poisoned/reviewed_attempts.jsonl": "768890f0b9e32e26898908b485d9a36ad8af9866ba61460b883e749cdb935e9b"
+  }
+}
