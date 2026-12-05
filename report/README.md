@@ -27,3 +27,5 @@ pdflatex main
 - Submit the PDF on Gradescope by Friday, December 11, 2026, 11:59 pm.
 
 All numbers come from `results/deepseek-full-2026-11-11`, `results/deepseek-supplement-2026-12-02`, `results/deepseek-poisoning-2026-12-02`, and `results/local-2026-11-10/retrieval-analysis`.
+
+The poisoning results now use user-confirmed semantic labels: 37 confirmations after full-answer display and 683 batch confirmations of AI prescreening. The separate 48-request supplement remains automatically scored. The PDF has been rebuilt from the updated source.
