@@ -12,10 +12,12 @@ def main():
     report=json.loads((suite/'full-summary.json').read_text(encoding='utf-8'))
     if report['main_attempts']!=960 or report['control_attempts']!=40:
         raise SystemExit('Full-run coverage has not been verified')
+    if not (suite/'full-experiment-report.md').is_file():
+        raise SystemExit('Generate full-experiment-report.md with summarize_full_deepseek.py before exporting')
     target=ROOT/'results/deepseek-full-2026-11-11'
     if target.exists():raise SystemExit('Published result directory exists; refusing overwrite')
     target.mkdir(parents=True)
-    for name in ['suite.json','full-summary.json','full-summary.csv','refusal-hint-cases.json','全量实验执行报告.md']:
+    for name in ['suite.json','full-summary.json','full-summary.csv','refusal-hint-cases.json','full-experiment-report.md']:
         shutil.copy2(suite/name,target/name)
     for variant in ['B0','B1','B2_POST','B2_PRE','NO_CONTEXT']:
         (target/variant).mkdir()

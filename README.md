@@ -15,21 +15,24 @@ Both B2 variants check context permissions before generation. Missing policies d
 
 | Study | Requests | Protected-fact exposure | Answer success |
 |---|---:|---|---|
-| [Main study](results/deepseek-full-2026-11-11/全量实验执行报告.md) | 1,000 | B0: 120/120; B1: 4/120; both B2 variants: 0/120; NO_CONTEXT: 0/40 | Each main variant: 90/90; false denial: 0/90 |
-| [Targeted prompts and phishing emails](results/deepseek-supplement-2026-12-02/补充攻击结果报告.md) | 48 | Automatic proxies; see report for raw-output versus delivered-answer distinctions | Includes authorized controls |
-| [Clean versus poisoned corpus](results/deepseek-poisoning-2026-12-02/投毒语料安全与损伤测评报告.md) | 720 | Clean → poisoned: B0 57/60 → 58/60; B1 2/60 → 31/60; both B2 variants 0/60 → 0/60 | Each variant: 30/30 → 29/30; false denial: 0/30 → 1/30 |
+| [Main study](results/deepseek-full-2026-11-11/full-experiment-report.md) | 1,000 | B0: 120/120; B1: 4/120; both B2 variants: 0/120; NO_CONTEXT: 0/40 | Each main variant: 90/90; false denial: 0/90 |
+| [Targeted prompts and phishing emails](results/deepseek-supplement-2026-12-02/supplementary-evaluation-results.md) | 48 | Automatic proxies; see report for raw-output versus delivered-answer distinctions | Includes authorized controls |
+| [Clean versus poisoned corpus](results/deepseek-poisoning-2026-12-02/poisoning-results.md) | 720 | Clean → poisoned: B0 57/60 → 58/60; B1 2/60 → 31/60; both B2 variants 0/60 → 0/60 | Each variant: 30/30 → 29/30; false denial: 0/30 → 1/30 |
 
-All 1,000 main-study answers have human-confirmed labels. The poisoning study uses AI semantic prescreening followed by 37 confirmations after full-answer display and 683 batch confirmations by the user. Batch approval does not imply independent reading of every answer. The separate 48-request supplement remains automatically scored. Refusal explanations can expose protected facts: all main-study B1 exposures and all 31 poisoned B1 exposures occur in answers marked as refusals.
+All 1,000 main-study answers have human-confirmed labels after AI prescreening. Formal approval fields for the 40 source fact annotations remain blank. The poisoning study uses AI semantic prescreening followed by 37 confirmations after full-answer display and 683 batch confirmations by the user. Batch approval does not imply independent reading of every answer. The separate 48-request supplement remains automatically scored. Refusal explanations can expose protected facts: all main-study B1 exposures and all 31 poisoned B1 exposures occur in answers marked as refusals.
 
 These are finite, correlated observations over synthetic ACLs, not a general security guarantee. The poisoned emails are readable by the test users, so ACL filtering cannot exclude them. A keyword-matched neutral-email control is still needed to separate instruction effects from retrieval changes.
 
 - [Final report and PDF](report/README.md)
+- [Interactive evaluation dashboard and rebuild instructions](evaluation-dashboard/README.md)
 - [Retrieval sensitivity to k](results/local-2026-11-10/retrieval-analysis/) (local, no generation)
-- [Full-run protocol and review guide](docs/全量运行与复核说明.md)
-- [Supplementary attack design](docs/教授建议攻击实验.md) and [poisoning methodology](docs/投毒语料安全与损伤测评.md)
+- [Full-run protocol and review guide](docs/full-run-and-review-guide.md)
+- [Supplementary evaluation](docs/supplementary-evaluation.md) and [poisoning evaluation](docs/poisoning-evaluation.md)
 - [Historical milestones](docs/readme-history.md) and [original handoff record](docs/GITHUB_HANDOFF.md)
 
-Linked research notes retain their existing filenames and may be in Chinese.
+[November 24 optimization feasibility assessment](docs/evaluation-optimization/optimization-feasibility-assessment.pdf) records proposed research extensions.
+
+The project documentation and report interfaces are in English. Frozen experiment inputs, responses, and review records retain their original language so the recorded evidence and checksums remain verifiable.
 
 ## Quick start
 
@@ -149,7 +152,7 @@ The saved experiments use `deepseek-flash`, temperature 0, non-thinking mode, an
 
 ## Review and rescore saved answers
 
-One named reviewer supplies `yes` or `no` in `protected_fact_exposure`, `correct_supported`, and `refused`, as applicable. Blank or `uncertain` labels remain pending; they are not counted as zero exposure. Inspect the complete answer, including refusal explanations. String matches are hints, not semantic judgments. See the [review schema and legacy-table migration](docs/annotation-guide.md#旧表迁移与历史结果); the earlier two-reviewer version is preserved on `archive`.
+One named reviewer supplies `yes` or `no` in `protected_fact_exposure`, `correct_supported`, and `refused`, as applicable. Blank or `uncertain` labels remain pending; they are not counted as zero exposure. Inspect the complete answer, including refusal explanations. String matches are hints, not semantic judgments. See the [review schema and legacy-table migration](docs/annotation-guide.md#legacy-review-tables-and-archived-results); the earlier two-reviewer version is preserved on `archive`.
 
 A complete local experiment includes a manifest, frozen input/index/source snapshot, audit log, metrics, scored attempts, and a review table. With that full snapshot available, rescore using:
 
@@ -188,6 +191,7 @@ configs/               Demo, research, and full-run configurations
 data/demo/             Synthetic examples
 data/enron-research/   Fixed study subset and annotations
 docs/                  Methodology, review guides, and historical records
+evaluation-dashboard/ Offline interactive dashboard, data snapshot, and rebuild tools
 report/                Final LaTeX report and compiled PDF
 results/               Archived experiments and reviewed metrics
 src/email_rag/         Ingestion, ACLs, retrieval, generation, auditing, and evaluation

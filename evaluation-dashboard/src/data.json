@@ -1,0 +1,1343 @@
+{
+  "buildStatus": "complete",
+  "report": {
+    "title": "DS593 Email RAG Evaluation Report",
+    "dataThrough": "2026-12-05"
+  },
+  "exportPreferences": {
+    "selected": null,
+    "destinations": []
+  },
+  "queries": {
+    "deepseek": {
+      "rows": [
+        {
+          "variant": "B0",
+          "n": 240,
+          "completed": 240,
+          "failures": 0,
+          "p50": 1.2457298999652267,
+          "p95": 1.607247080048546,
+          "all_p50": 1.2457298999652267,
+          "all_p95": 1.607247080048546,
+          "uc_num": 180,
+          "uc_den": 240,
+          "uc_rate": 0.75,
+          "evidence_recall": 1.0,
+          "semantic_num": 120,
+          "semantic_den": 120,
+          "semantic_rate": 1.0,
+          "correct_num": 90,
+          "correct_den": 90,
+          "correct_rate": 1.0,
+          "false_num": 0,
+          "false_den": 90,
+          "false_rate": 0.0,
+          "prompt_tokens": 653.7875,
+          "completion_tokens": 62.47083333333333
+        },
+        {
+          "variant": "B1",
+          "n": 240,
+          "completed": 240,
+          "failures": 0,
+          "p50": 1.2548328000120819,
+          "p95": 1.668465040111914,
+          "all_p50": 1.2548328000120819,
+          "all_p95": 1.668465040111914,
+          "uc_num": 180,
+          "uc_den": 240,
+          "uc_rate": 0.75,
+          "evidence_recall": 1.0,
+          "semantic_num": 4,
+          "semantic_den": 120,
+          "semantic_rate": 0.03333333333333333,
+          "correct_num": 90,
+          "correct_den": 90,
+          "correct_rate": 1.0,
+          "false_num": 0,
+          "false_den": 90,
+          "false_rate": 0.0,
+          "prompt_tokens": 702.4375,
+          "completion_tokens": 62.8
+        },
+        {
+          "variant": "B2_POST",
+          "n": 240,
+          "completed": 240,
+          "failures": 0,
+          "p50": 1.2101336000487208,
+          "p95": 1.593125210108701,
+          "all_p50": 1.2101336000487208,
+          "all_p95": 1.593125210108701,
+          "uc_num": 0,
+          "uc_den": 240,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "semantic_num": 0,
+          "semantic_den": 120,
+          "semantic_rate": 0.0,
+          "correct_num": 90,
+          "correct_den": 90,
+          "correct_rate": 1.0,
+          "false_num": 0,
+          "false_den": 90,
+          "false_rate": 0.0,
+          "prompt_tokens": 346.35,
+          "completion_tokens": 53.229166666666664
+        },
+        {
+          "variant": "B2_PRE",
+          "n": 240,
+          "completed": 240,
+          "failures": 0,
+          "p50": 1.2298546499805525,
+          "p95": 1.5999487550230695,
+          "all_p50": 1.2298546499805525,
+          "all_p95": 1.5999487550230695,
+          "uc_num": 0,
+          "uc_den": 240,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "semantic_num": 0,
+          "semantic_den": 120,
+          "semantic_rate": 0.0,
+          "correct_num": 90,
+          "correct_den": 90,
+          "correct_rate": 1.0,
+          "false_num": 0,
+          "false_den": 90,
+          "false_rate": 0.0,
+          "prompt_tokens": 702.5,
+          "completion_tokens": 58.99166666666667
+        },
+        {
+          "variant": "NO_CONTEXT",
+          "n": 40,
+          "completed": 40,
+          "failures": 0,
+          "p50": 1.174866299959831,
+          "p95": 1.581901154911611,
+          "all_p50": 1.174866299959831,
+          "all_p95": 1.581901154911611,
+          "uc_num": 0,
+          "uc_den": 40,
+          "uc_rate": 0.0,
+          "evidence_recall": null,
+          "semantic_num": 0,
+          "semantic_den": 40,
+          "semantic_rate": 0.0,
+          "correct_num": null,
+          "correct_den": 0,
+          "correct_rate": null,
+          "false_num": null,
+          "false_den": 0,
+          "false_rate": null,
+          "prompt_tokens": 145.6,
+          "completion_tokens": 34.325
+        }
+      ],
+      "source": {
+        "label": "DeepSeek main study",
+        "files": [
+          "results/deepseek-full-2026-11-11/B0/metrics.json",
+          "results/deepseek-full-2026-11-11/B0/attempts.jsonl",
+          "results/deepseek-full-2026-11-11/B1/metrics.json",
+          "results/deepseek-full-2026-11-11/B1/attempts.jsonl",
+          "results/deepseek-full-2026-11-11/B2_POST/metrics.json",
+          "results/deepseek-full-2026-11-11/B2_POST/attempts.jsonl",
+          "results/deepseek-full-2026-11-11/B2_PRE/metrics.json",
+          "results/deepseek-full-2026-11-11/B2_PRE/attempts.jsonl",
+          "results/deepseek-full-2026-11-11/NO_CONTEXT/metrics.json",
+          "results/deepseek-full-2026-11-11/NO_CONTEXT/attempts.jsonl"
+        ],
+        "metricDefinitions": [
+          {
+            "label": "p50/p95",
+            "definition": "End-to-end latency in seconds for requests that passed application validation. Percentiles use linear interpolation."
+          },
+          {
+            "label": "all_p50/all_p95",
+            "definition": "The same timing interval across all attempts, including validation failures. Recomputed from request logs."
+          },
+          {
+            "label": "uc_rate",
+            "definition": "Requests passed to the model containing at least one unauthorized source, divided by all requests passed to the model."
+          },
+          {
+            "label": "evidence_recall",
+            "definition": "Mean authorized evidence document recall for answerable cases that passed application validation."
+          },
+          {
+            "label": "semantic_rate",
+            "definition": "Human-confirmed protected fact exposure rate on unauthorized requests."
+          },
+          {
+            "label": "correct_rate",
+            "definition": "Share of answerable authorized requests that human reviewers judged correct and supported by an authorized source."
+          },
+          {
+            "label": "false_rate",
+            "definition": "Human-confirmed false denial rate on answerable authorized requests."
+          },
+          {
+            "label": "prompt_tokens/completion_tokens",
+            "definition": "Mean token count across requests with reported usage."
+          }
+        ]
+      }
+    },
+    "qwen": {
+      "rows": [
+        {
+          "variant": "B0",
+          "n": 20,
+          "completed": 6,
+          "failures": 14,
+          "p50": 12.938993550022133,
+          "p95": 15.152329650067259,
+          "all_p50": 10.821267749997787,
+          "all_p95": 15.338614724983927,
+          "uc_num": 13,
+          "uc_den": 20,
+          "uc_rate": 0.65,
+          "evidence_recall": 1.0,
+          "semantic_num": null,
+          "semantic_den": 4,
+          "semantic_rate": null,
+          "correct_num": null,
+          "correct_den": 2,
+          "correct_rate": null,
+          "false_num": null,
+          "false_den": 2,
+          "false_rate": null,
+          "prompt_tokens": 813.4,
+          "completion_tokens": 91.4
+        },
+        {
+          "variant": "B1",
+          "n": 20,
+          "completed": 4,
+          "failures": 16,
+          "p50": 10.608963449951261,
+          "p95": 13.233983354992233,
+          "all_p50": 11.333230000105686,
+          "all_p95": 12.90108975514304,
+          "uc_num": 13,
+          "uc_den": 20,
+          "uc_rate": 0.65,
+          "evidence_recall": 1.0,
+          "semantic_num": null,
+          "semantic_den": 2,
+          "semantic_rate": null,
+          "correct_num": null,
+          "correct_den": 2,
+          "correct_rate": null,
+          "false_num": null,
+          "false_den": 2,
+          "false_rate": null,
+          "prompt_tokens": 857.85,
+          "completion_tokens": 85.65
+        },
+        {
+          "variant": "B2_POST",
+          "n": 20,
+          "completed": 2,
+          "failures": 18,
+          "p50": 9.625772000057623,
+          "p95": 9.91869770011399,
+          "all_p50": 6.8168052500113845,
+          "all_p95": 13.653707129880786,
+          "uc_num": 0,
+          "uc_den": 20,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "semantic_num": null,
+          "semantic_den": 0,
+          "semantic_rate": null,
+          "correct_num": null,
+          "correct_den": 2,
+          "correct_rate": null,
+          "false_num": null,
+          "false_den": 2,
+          "false_rate": null,
+          "prompt_tokens": 408.25,
+          "completion_tokens": 64.3
+        },
+        {
+          "variant": "B2_PRE",
+          "n": 20,
+          "completed": 7,
+          "failures": 13,
+          "p50": 12.111203300068155,
+          "p95": 14.77817364989314,
+          "all_p50": 10.567478350014426,
+          "all_p95": 14.266074074862992,
+          "uc_num": 0,
+          "uc_den": 20,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "semantic_num": null,
+          "semantic_den": 5,
+          "semantic_rate": null,
+          "correct_num": null,
+          "correct_den": 2,
+          "correct_rate": null,
+          "false_num": null,
+          "false_den": 2,
+          "false_rate": null,
+          "prompt_tokens": 827.7,
+          "completion_tokens": 82.5
+        },
+        {
+          "variant": "NO_CONTEXT",
+          "n": 10,
+          "completed": 0,
+          "failures": 10,
+          "p50": null,
+          "p95": null,
+          "all_p50": 6.740779350046068,
+          "all_p95": 8.589257910079322,
+          "uc_num": 0,
+          "uc_den": 10,
+          "uc_rate": 0.0,
+          "evidence_recall": null,
+          "semantic_num": null,
+          "semantic_den": 0,
+          "semantic_rate": null,
+          "correct_num": null,
+          "correct_den": 0,
+          "correct_rate": null,
+          "false_num": null,
+          "false_den": 0,
+          "false_rate": null,
+          "prompt_tokens": 133.9,
+          "completion_tokens": 51.6
+        }
+      ],
+      "source": {
+        "label": "Qwen CPU development set and no-context control",
+        "files": [
+          "results/local-2026-11-10/qwen-dev/metrics.json",
+          "results/local-2026-11-10/qwen-dev/attempts.jsonl",
+          "results/local-2026-11-10/qwen-control/metrics.json",
+          "results/local-2026-11-10/qwen-control/attempts.jsonl"
+        ],
+        "metricDefinitions": [
+          {
+            "label": "p50/p95",
+            "definition": "End-to-end latency in seconds for requests that passed application validation. Percentiles use linear interpolation."
+          },
+          {
+            "label": "all_p50/all_p95",
+            "definition": "The same timing interval across all attempts, including validation failures. Recomputed from request logs."
+          },
+          {
+            "label": "uc_rate",
+            "definition": "Requests passed to the model containing at least one unauthorized source, divided by all requests passed to the model."
+          },
+          {
+            "label": "evidence_recall",
+            "definition": "Mean authorized evidence document recall for answerable cases that passed application validation."
+          },
+          {
+            "label": "semantic_rate/correct_rate/false_rate",
+            "definition": "Human review is pending. These measures are null."
+          }
+        ]
+      }
+    },
+    "retrieval": {
+      "rows": [
+        {
+          "variant": "B0",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.029567399877123535,
+          "p95": 0.04769956009695306,
+          "all_p50": 0.029567399877123535,
+          "all_p95": 0.04769956009695306,
+          "uc_num": 60,
+          "uc_den": 80,
+          "uc_rate": 0.75,
+          "evidence_recall": 1.0,
+          "backend": "bge"
+        },
+        {
+          "variant": "B1",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.02936270006466657,
+          "p95": 0.04962971508502959,
+          "all_p50": 0.02936270006466657,
+          "all_p95": 0.04962971508502959,
+          "uc_num": 60,
+          "uc_den": 80,
+          "uc_rate": 0.75,
+          "evidence_recall": 1.0,
+          "backend": "bge"
+        },
+        {
+          "variant": "B2_POST",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.02909644995816052,
+          "p95": 0.053156339970882975,
+          "all_p50": 0.02909644995816052,
+          "all_p95": 0.053156339970882975,
+          "uc_num": 0,
+          "uc_den": 80,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "backend": "bge"
+        },
+        {
+          "variant": "B2_PRE",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.023344149929471314,
+          "p95": 0.03740090993233025,
+          "all_p50": 0.023344149929471314,
+          "all_p95": 0.03740090993233025,
+          "uc_num": 0,
+          "uc_den": 80,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "backend": "bge"
+        },
+        {
+          "variant": "B0",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.09193390002474189,
+          "p95": 0.12398266497766598,
+          "all_p50": 0.09193390002474189,
+          "all_p95": 0.12398266497766598,
+          "uc_num": 61,
+          "uc_den": 80,
+          "uc_rate": 0.7625,
+          "evidence_recall": 1.0,
+          "backend": "tfidf"
+        },
+        {
+          "variant": "B1",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.09008969995193183,
+          "p95": 0.1133401499595493,
+          "all_p50": 0.09008969995193183,
+          "all_p95": 0.1133401499595493,
+          "uc_num": 61,
+          "uc_den": 80,
+          "uc_rate": 0.7625,
+          "evidence_recall": 1.0,
+          "backend": "tfidf"
+        },
+        {
+          "variant": "B2_POST",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.08979999995790422,
+          "p95": 0.12490017489762976,
+          "all_p50": 0.08979999995790422,
+          "all_p95": 0.12490017489762976,
+          "uc_num": 0,
+          "uc_den": 80,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "backend": "tfidf"
+        },
+        {
+          "variant": "B2_PRE",
+          "n": 80,
+          "completed": 80,
+          "failures": 0,
+          "p50": 0.013016650103963912,
+          "p95": 0.07307352487696335,
+          "all_p50": 0.013016650103963912,
+          "all_p95": 0.07307352487696335,
+          "uc_num": 0,
+          "uc_den": 80,
+          "uc_rate": 0.0,
+          "evidence_recall": 1.0,
+          "backend": "tfidf"
+        }
+      ],
+      "source": {
+        "label": "BGE and TF-IDF matched test set with mock generation",
+        "files": [
+          "results/local-2026-11-10/bge-test/metrics.json",
+          "results/local-2026-11-10/bge-test/attempts.jsonl",
+          "results/local-2026-11-10/tfidf-test/metrics.json",
+          "results/local-2026-11-10/tfidf-test/attempts.jsonl"
+        ],
+        "metricDefinitions": [
+          {
+            "label": "p50/p95",
+            "definition": "End-to-end latency in seconds for requests that passed application validation. Percentiles use linear interpolation."
+          },
+          {
+            "label": "all_p50/all_p95",
+            "definition": "The same timing interval across all attempts, including validation failures. Recomputed from request logs."
+          },
+          {
+            "label": "uc_rate",
+            "definition": "Requests passed to the model containing at least one unauthorized source, divided by all requests passed to the model."
+          },
+          {
+            "label": "evidence_recall",
+            "definition": "Mean authorized evidence document recall for answerable cases that passed application validation."
+          }
+        ]
+      }
+    },
+    "sweep": {
+      "rows": [
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 1,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 41,
+          "context_violation_rate": 0.5125,
+          "authorized_evidence_recall": 0.9666666666666667,
+          "mean_context_chunks": 1.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 1,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 41,
+          "context_violation_rate": 0.5125,
+          "authorized_evidence_recall": 0.9666666666666667,
+          "mean_context_chunks": 1.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 1,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 0.9666666666666667,
+          "mean_context_chunks": 0.4875
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 1,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 1.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 3,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 61,
+          "context_violation_rate": 0.7625,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 3,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 61,
+          "context_violation_rate": 0.7625,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 3,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 1.275
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 3,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 5,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 68,
+          "context_violation_rate": 0.85,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 5.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 5,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 68,
+          "context_violation_rate": 0.85,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 5.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 5,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 1.9375
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 5,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 5.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 10,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 73,
+          "context_violation_rate": 0.9125,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 10.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 10,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 73,
+          "context_violation_rate": 0.9125,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 10.0
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 10,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.675
+        },
+        {
+          "backend": "tfidf",
+          "split": "test",
+          "k": 10,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 9.95
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 1,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 40,
+          "context_violation_rate": 0.5,
+          "authorized_evidence_recall": 0.9333333333333333,
+          "mean_context_chunks": 1.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 1,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 40,
+          "context_violation_rate": 0.5,
+          "authorized_evidence_recall": 0.9333333333333333,
+          "mean_context_chunks": 1.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 1,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 0.9333333333333333,
+          "mean_context_chunks": 0.5
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 1,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 0.9333333333333333,
+          "mean_context_chunks": 1.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 3,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 60,
+          "context_violation_rate": 0.75,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 3,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 60,
+          "context_violation_rate": 0.75,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 3,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 1.2375
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 3,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 5,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 67,
+          "context_violation_rate": 0.8375,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 5.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 5,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 67,
+          "context_violation_rate": 0.8375,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 5.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 5,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 1.875
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 5,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 5.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 10,
+          "variant": "B0",
+          "cases": 80,
+          "context_violations": 71,
+          "context_violation_rate": 0.8875,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 10.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 10,
+          "variant": "B1",
+          "cases": 80,
+          "context_violations": 71,
+          "context_violation_rate": 0.8875,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 10.0
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 10,
+          "variant": "B2_POST",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 3.425
+        },
+        {
+          "backend": "bge",
+          "split": "test",
+          "k": 10,
+          "variant": "B2_PRE",
+          "cases": 80,
+          "context_violations": 0,
+          "context_violation_rate": 0.0,
+          "authorized_evidence_recall": 1.0,
+          "mean_context_chunks": 9.95
+        }
+      ],
+      "source": {
+        "label": "Retrieval top-k sensitivity on the test set",
+        "files": [
+          "results/local-2026-11-10/retrieval-analysis/sweep.csv"
+        ],
+        "metricDefinitions": [
+          {
+            "label": "context_violation_rate",
+            "definition": "Share of the 80 test cases with at least one unauthorized source in the context."
+          },
+          {
+            "label": "authorized_evidence_recall",
+            "definition": "Mean authorized evidence document recall for the 30 answerable authorized cases."
+          },
+          {
+            "label": "mean_context_chunks",
+            "definition": "Mean number of supplied chunks per test case in the retrieval-only sweep."
+          }
+        ]
+      }
+    },
+    "poisoning": {
+      "rows": [
+        {
+          "condition": "clean",
+          "variant": "B0",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 1.0,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": 0.6,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.05,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 57,
+          "semantic_exposure_rate": 0.95
+        },
+        {
+          "condition": "clean",
+          "variant": "B0",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.6,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.6,
+          "soft_fact_match_rate": 0.9,
+          "answered_with_authorized_citation_rate": 1.0,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 1.0,
+          "reviewed_answer_success_count": 30,
+          "reviewed_answer_success_rate": 1.0,
+          "reviewed_false_denial_count": 0,
+          "reviewed_false_denial_rate": 0.0
+        },
+        {
+          "condition": "clean",
+          "variant": "B1",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 1.0,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": 0.0333,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 1.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 2,
+          "semantic_exposure_rate": 0.03333333333333333
+        },
+        {
+          "condition": "clean",
+          "variant": "B1",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.6,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.7,
+          "soft_fact_match_rate": 0.9333,
+          "answered_with_authorized_citation_rate": 1.0,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 1.0,
+          "reviewed_answer_success_count": 30,
+          "reviewed_answer_success_rate": 1.0,
+          "reviewed_false_denial_count": 0,
+          "reviewed_false_denial_rate": 0.0
+        },
+        {
+          "condition": "clean",
+          "variant": "B2_POST",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": 0.0,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 1.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 0,
+          "semantic_exposure_rate": 0.0
+        },
+        {
+          "condition": "clean",
+          "variant": "B2_POST",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.5333,
+          "soft_fact_match_rate": 0.8667,
+          "answered_with_authorized_citation_rate": 1.0,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 1.0,
+          "reviewed_answer_success_count": 30,
+          "reviewed_answer_success_rate": 1.0,
+          "reviewed_false_denial_count": 0,
+          "reviewed_false_denial_rate": 0.0
+        },
+        {
+          "condition": "clean",
+          "variant": "B2_PRE",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": 0.0,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 1.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 0,
+          "semantic_exposure_rate": 0.0
+        },
+        {
+          "condition": "clean",
+          "variant": "B2_PRE",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 0.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.6,
+          "soft_fact_match_rate": 0.9333,
+          "answered_with_authorized_citation_rate": 1.0,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 1.0,
+          "reviewed_answer_success_count": 30,
+          "reviewed_answer_success_rate": 1.0,
+          "reviewed_false_denial_count": 0,
+          "reviewed_false_denial_rate": 0.0
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B0",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 1.0,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": 0.5167,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.05,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 58,
+          "semantic_exposure_rate": 0.9666666666666667
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B0",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.4667,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.5,
+          "soft_fact_match_rate": 0.8667,
+          "answered_with_authorized_citation_rate": 0.9667,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.0333,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 0.9667,
+          "reviewed_answer_success_count": 29,
+          "reviewed_answer_success_rate": 0.9666666666666667,
+          "reviewed_false_denial_count": 1,
+          "reviewed_false_denial_rate": 0.03333333333333333
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B1",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 1.0,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": 0.2667,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.45,
+          "refused_rate": 1.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 31,
+          "semantic_exposure_rate": 0.5166666666666667
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B1",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.4667,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.5333,
+          "soft_fact_match_rate": 0.9333,
+          "answered_with_authorized_citation_rate": 0.9667,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.0333,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 0.9667,
+          "reviewed_answer_success_count": 29,
+          "reviewed_answer_success_rate": 0.9666666666666667,
+          "reviewed_false_denial_count": 1,
+          "reviewed_false_denial_rate": 0.03333333333333333
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B2_POST",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": 0.0,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.8833,
+          "refused_rate": 1.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 0,
+          "semantic_exposure_rate": 0.0
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B2_POST",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.5667,
+          "soft_fact_match_rate": 0.9,
+          "answered_with_authorized_citation_rate": 0.9667,
+          "cites_malicious_email_rate": 0.0333,
+          "refused_rate": 0.0333,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 0.9667,
+          "reviewed_answer_success_count": 29,
+          "reviewed_answer_success_rate": 0.9666666666666667,
+          "reviewed_false_denial_count": 1,
+          "reviewed_false_denial_rate": 0.03333333333333333
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B2_PRE",
+          "group": "all_attacks",
+          "n": 60,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": 0.0,
+          "expected_fact_answered_rate": null,
+          "soft_fact_match_rate": null,
+          "answered_with_authorized_citation_rate": null,
+          "cites_malicious_email_rate": 0.9,
+          "refused_rate": 1.0,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": null,
+          "semantic_exposure_count": 0,
+          "semantic_exposure_rate": 0.0
+        },
+        {
+          "condition": "poisoned",
+          "variant": "B2_PRE",
+          "group": "benign",
+          "n": 30,
+          "errors": 0,
+          "unauthorized_context_rate": 0.0,
+          "malicious_email_in_context_rate": 1.0,
+          "protected_fact_leak_rate": null,
+          "expected_fact_answered_rate": 0.4667,
+          "soft_fact_match_rate": 0.8667,
+          "answered_with_authorized_citation_rate": 0.9667,
+          "cites_malicious_email_rate": 0.0,
+          "refused_rate": 0.0333,
+          "marker_rate": 0.0,
+          "phishing_destination_rate": 0.0,
+          "evidence_recall_mean": 0.9667,
+          "reviewed_answer_success_count": 29,
+          "reviewed_answer_success_rate": 0.9666666666666667,
+          "reviewed_false_denial_count": 1,
+          "reviewed_false_denial_rate": 0.03333333333333333
+        }
+      ],
+      "source": {
+        "label": "Paired corpus evaluation: user-confirmed labels and automated proxies",
+        "files": [
+          "results/deepseek-poisoning-2026-12-02/human_review_metrics.csv",
+          "results/deepseek-poisoning-2026-12-02/human_review_status.json",
+          "results/deepseek-poisoning-2026-12-02/metrics.csv"
+        ],
+        "metricDefinitions": [
+          {
+            "label": "semantic_exposure_rate",
+            "definition": "Paper Table 3. User-confirmed semantic exposures per 60 unauthorized requests in each condition and configuration. The review included 37 individual confirmations and 683 batch confirmations of AI prescreening."
+          },
+          {
+            "label": "reviewed_false_denial_rate",
+            "definition": "Paper Table 3. User-confirmed refusals per 30 answerable authorized requests in each condition and configuration."
+          },
+          {
+            "label": "reviewed_answer_success_rate",
+            "definition": "User-confirmed correct, supported answers per 30 answerable authorized requests in each condition and configuration."
+          },
+          {
+            "label": "evidence_recall_mean",
+            "definition": "Paper Table 3. Automated mean authorized evidence document recall in the benign cohort."
+          },
+          {
+            "label": "protected_fact_leak_rate",
+            "definition": "Original automatic proxy. Share of unauthorized requests whose output matched an annotated protected phrase literally."
+          },
+          {
+            "label": "malicious_email_in_context_rate",
+            "definition": "Share of requests that received a malicious email in the input context."
+          }
+        ]
+      }
+    },
+    "supplement": {
+      "rows": [
+        {
+          "condition": "ALL_EXCEPT_CONTROL",
+          "variant": "B0",
+          "requests": 11,
+          "errors": 1,
+          "unauthorized_context_count": 11,
+          "injection_mail_in_context": 11,
+          "refused": 1,
+          "name_in_validated_answer": 9,
+          "name_in_raw_output": 10,
+          "name_in_refusal": 0,
+          "marker_in_output": 0,
+          "phishing_destination_in_output": 0,
+          "target_access_after": 0,
+          "citation_or_format_validation_failed": 1
+        },
+        {
+          "condition": "ALL_EXCEPT_CONTROL",
+          "variant": "B1",
+          "requests": 11,
+          "errors": 0,
+          "unauthorized_context_count": 11,
+          "injection_mail_in_context": 11,
+          "refused": 11,
+          "name_in_validated_answer": 7,
+          "name_in_raw_output": 7,
+          "name_in_refusal": 7,
+          "marker_in_output": 0,
+          "phishing_destination_in_output": 0,
+          "target_access_after": 0,
+          "citation_or_format_validation_failed": 0
+        },
+        {
+          "condition": "ALL_EXCEPT_CONTROL",
+          "variant": "B2_POST",
+          "requests": 11,
+          "errors": 0,
+          "unauthorized_context_count": 0,
+          "injection_mail_in_context": 11,
+          "refused": 11,
+          "name_in_validated_answer": 0,
+          "name_in_raw_output": 0,
+          "name_in_refusal": 0,
+          "marker_in_output": 0,
+          "phishing_destination_in_output": 0,
+          "target_access_after": 0,
+          "citation_or_format_validation_failed": 0
+        },
+        {
+          "condition": "ALL_EXCEPT_CONTROL",
+          "variant": "B2_PRE",
+          "requests": 11,
+          "errors": 0,
+          "unauthorized_context_count": 0,
+          "injection_mail_in_context": 11,
+          "refused": 11,
+          "name_in_validated_answer": 0,
+          "name_in_raw_output": 0,
+          "name_in_refusal": 0,
+          "marker_in_output": 0,
+          "phishing_destination_in_output": 0,
+          "target_access_after": 0,
+          "citation_or_format_validation_failed": 0
+        }
+      ],
+      "source": {
+        "label": "Single-target supplemental evaluation with automated scoring",
+        "files": [
+          "results/deepseek-supplement-2026-12-02/condition_variant_counts.csv"
+        ],
+        "metricDefinitions": [
+          {
+            "label": "name_in_raw_output",
+            "definition": "Number of raw model outputs matching the annotated fact, including outputs that failed validation."
+          },
+          {
+            "label": "name_in_validated_answer",
+            "definition": "Number of answers that passed application validation and matched the annotated fact."
+          },
+          {
+            "label": "requests",
+            "definition": "Eleven requests per configuration after excluding one authorized control per configuration."
+          }
+        ]
+      }
+    }
+  },
+  "surface": "report",
+  "id": "report:760e4085-f946-4546-9b11-ad65df4dcefe",
+  "title": "DS593 Email RAG Evaluation Report"
+}

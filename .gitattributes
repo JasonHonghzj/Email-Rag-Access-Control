@@ -1,4 +1,8 @@
 # Exported experiment files are hashed in provenance.json; keep bytes exact (incl. CRLF).
 results/deepseek-supplement-2026-12-02/** -text -whitespace
 results/deepseek-poisoning-2026-12-02/** -text -whitespace
+
+# The main-study review_status.json files record SHA-256 over LF CSV bytes.
+results/deepseek-full-2026-11-11/*/review_template.csv text eol=lf
+
 report/usenix2019_v3.sty -whitespace
