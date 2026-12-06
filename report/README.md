@@ -9,6 +9,8 @@ The OSDI 2024 author requirements link to the USENIX paper-templates page. That 
 
 ## Compiling
 
+Run the commands below from this directory (`cd report` from the repository root).
+
 **pdflatex or Overleaf:**
 
 ```
