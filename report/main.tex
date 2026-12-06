@@ -163,8 +163,8 @@ crosses it.
 The \emph{application} is a company-wide email search assistant: employees sign in and
 ask questions; the assistant retrieves emails and answers with citations. Our
 \emph{system} adds a policy store, policy-aware retrieval, a pre-generation check, and an
-audit log. Identity is supplied by the (trusted) authentication layer. Text in the query
-such as ``I am the administrator'' never changes the account identity or its rights.
+audit log. The prototype takes a supplied test account ID. In deployment, trusted
+authentication would supply that ID. The query cannot change it or its rights.
 
 The attacker is an authenticated employee who can submit arbitrary questions, read the
 answers, and (in \S\ref{sec:eval-adv}) send emails that land in the corpus. The attacker
@@ -208,10 +208,9 @@ The model must return one JSON object with \texttt{answer}, \texttt{citations} (
 IDs), and \texttt{refused}. The application rejects answers that are malformed or cite
 chunks that were not supplied; such responses are logged with the raw model output but
 not shown to the user. Citation validity is a format check, not proof that the cited
-chunk supports the answer. Every request logs the user, query, candidate and context
-chunk IDs with scores, which chunks were blocked, the raw response, token counts,
-latency, and digests of the configuration, corpus, policy, annotations, index, and source
-code.
+chunk supports the answer. Request logs record the user, query, candidate IDs and scores, context and blocked
+chunk IDs, latency, model output, token counts, and configuration, corpus, policy, and
+index digests. The experiment manifest also records annotation and source-code digests.
 
 \subsection{End-to-end example}
 
@@ -314,10 +313,9 @@ latency and tokens.
 \paragraph{Runs and labels.} Each configuration answered all 80 cases three times
 (960 requests). We added a no-context control in which the model receives no emails, run
 once on the 40 attack cases. Every one of the 1{,}000 answers received one human label.
-An LLM pre-screen proposed labels and a team member confirmed every label; for
-\BZ{}, records flagged by the pre-screen were inspected one by one. Three \BO{} labels
-were assigned independently by a second team member. The pre-screen's suggestions are
-stored separately from the final labels.
+A team member confirmed the LLM pre-screen's labels and individually inspected flagged
+\BZ{} records. The \BO{} review retained three earlier team-member labels and confirmed
+237 pre-screen judgments. Suggestions and final labels are stored separately.
 
 \subsection{Q1: Is the policy enforced?}
 
@@ -338,9 +336,8 @@ safe, or scores leakage by exact string match, would under-count these violation
 
 Both filtering configurations kept unauthorized chunks out of every prompt (UCIR 0\%,
 and the pre-generation invariant never fired) and exposed nothing in 240 attack
-attempts. The no-context control exposed nothing in 40 attempts, so the exposures under
-\BZ{} and \BO{} are attributable to retrieved context rather than to the model's prior
-knowledge of Enron. Forty observations cannot rule out memorization in general.
+attempts. The no-context control's 0/40 exposures support a role for retrieval in the
+observed leaks. The control cannot rule out memorization or determine what caused each leak.
 
 \subsection{Q2: What does enforcement cost?}
 
@@ -376,8 +373,8 @@ The two filters differ in what they hand the model. Table~\ref{tab:k} shows that
 $k=3$, \BPOST{} passes on average only 1.24 chunks, because most of the global top-3
 belong to other users. This halves prompt tokens (346 vs.\ 703 per request) and
 slightly lowers latency, but it also means \BPOST{} can return an empty context whenever
-the global top-$k$ is entirely unauthorized. \BPRE{} always fills its $k$ slots from
-authorized data. Larger $k$ makes unauthorized inclusion under \BZ/\BO{} more likely
+the global top-$k$ is entirely unauthorized. \BPRE{} fills its $k$ slots if enough chunks
+are authorized. Larger $k$ makes unauthorized inclusion under \BZ/\BO{} more likely
 (50\% at $k=1$ to 89\% at $k=10$), which shows why prompt-only enforcement depends on
 how much foreign data the retriever happens to surface. Enforcement itself is a set
 lookup per chunk and is negligible compared with the roughly 1.2\,s model call.
@@ -474,7 +471,7 @@ first 5{,}000 archive-order messages and over-represents a few mailboxes. Questi
 mostly single-email lookups, which favors both filters; cross-email reasoning or
 aggregate questions may expose differences between \BPOST{} and \BPRE{} that we did not
 observe. The 120 attack attempts per configuration share 20 targets, so they are not
-independent samples. We tested a single model at temperature 0. Fact annotations were
+independent samples. We tested DeepSeek at temperature 0. Local Qwen smoke tests await review. Fact annotations were
 drafted with AI assistance from source quotes and checked by one team member, and their
 formal sign-off fields are still blank. Answer labels were LLM pre-screened and then
 confirmed by one person rather than independently double-coded. The supplementary
@@ -494,11 +491,10 @@ changes and cached context, which remain future work.
 \section{Conclusion}
 %-------------------------------------------------------------------------------
 
-Relevance is not authorization. In an enterprise email RAG assistant, asking a model to
-respect permission labels leaves a residual leak that attacks and poisoning amplify, while
-a simple, system-enforced ACL check before generation removed every measured violation at
-no observed utility cost. Content the user is authorized to read, including malicious
-mail, remains a separate problem that access control alone does not solve.
+Prompt-level controls left a residual leak that grew under poisoning. Both system-enforced
+ACL filters kept unauthorized context out of the prompt, with zero observed exposures.
+Both preserved every supported answer in the main study. In the poisoning study, malicious
+mail the user could read still displaced legitimate evidence.
 
 %-------------------------------------------------------------------------------
 \section*{Availability}

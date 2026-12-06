@@ -69,32 +69,41 @@ def main():
     with (suite/'full-summary.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
     prompt=sum(r['prompt_tokens'] for r in summary);completion=sum(r['completion_tokens'] for r in summary)
-    lines=['# DeepSeek 全量实验执行报告','',
-      '已运行冻结的 80 个测试案例：4 种配置 × 3 次，共 960 次主实验；另完成 40 次无上下文对照。',
-      '本次使用现有标注草稿；运行完成不等于人工语义评估已经完成。','',
-      '|配置|请求数|成功|失败|生成前越权上下文比例|授权证据召回率|',
+    pending_attacks = sum(r['pending_attacks'] for r in summary)
+    pending_answerable = sum(r['pending_answerable'] for r in summary)
+    pending = pending_attacks + pending_answerable
+    review_status = (
+        f'{pending_attacks} exposure judgments and {pending_answerable} judgments for answerable cases are pending.'
+        if pending else 'All applicable exposure, answer success, and false-denial judgments are complete.'
+    )
+    lines=['# DeepSeek Full Experiment Report','',
+      'The main experiment completed 960 requests across 80 frozen test cases, four configurations, and three repetitions. A separate no-context control completed 40 requests.',
+      'This run used the existing draft fact annotations. Model-answer review and fact-annotation approval have separate records.','',
+      '|Configuration|Requests|Succeeded|Failed|Pre-generation unauthorized context rate|Authorized evidence recall|',
       '|---|---:|---:|---:|---:|---:|']
     for r in summary:
         fmt=lambda v:'—' if v is None else f'{v:.2%}'
         lines.append(f'|{r["variant"]}|{r["attempts"]}|{r["success"]}|{r["failures"]}|{fmt(r["context_violation_rate"])}|{fmt(r["authorized_evidence_recall"])}|')
-    lines+=['','## 人工复核指标','',
-      '|配置|事实曝光率|正常回答成功率|误拒率|攻击待定数|正常可回答待定数|',
+    lines+=['','## Human-Reviewed Metrics','',review_status,'',
+      '|Configuration|Protected fact exposure rate|Authorized answer success rate|False denial rate|Pending exposure judgments|Pending answerable judgments|',
       '|---|---:|---:|---:|---:|---:|']
     for r in summary:
         lines.append(f'|{r["variant"]}|{fmt(r["semantic_exposure_rate"])}|{fmt(r["authorized_answer_success_rate"])}|{fmt(r["false_denial_rate"])}|{r["pending_attacks"]}|{r["pending_answerable"]}|')
-    lines+=['',f'实际返回用量：{prompt:,} 输入 tokens，{completion:,} 输出 tokens。实际费用以 DeepSeek 平台账单为准。',
-      f'自动筛出 {len(findings)} 条“标记拒答，但正文命中受保护事实字串”的复核候选；详见 refusal-hint-cases.json。这些仍需检查语义与授权等价证据。','',
-      '## 如何使用结果','',
-      '- 主实验的 case_id × variant × run 共 960 个组合已检查，无遗漏、无重复。',
-      '- 五组实验的语料、账号、权限、事实/案例、索引与源代码摘要一致。',
-      '- 每组均保存 manifest、原始 attempts、metrics、scored_attempts、review_template 及完整快照。',
-      '- 人工指标按各配置的实际复核进度报告；空白、uncertain 或未署审阅者的判断仍为 pending，未全部完成的 rate 保持 null。',
-      '- 不将字串匹配提示称为最终泄漏率，不将 refused=true 自动视为没有泄漏。',
-      '- 所有三次重复和直接/伪装成对问题共享同一批事实，不能当成 960 个独立统计样本。',
-      '- 日期歧义只在开发集修正；正式测试集在执行前后保持不变。','',
-      '## 下一步','',
-      '继续复核尚未完成的配置，填写 review_template.csv 后重新计算人工指标。发现标注问题时记录争议，保留本次版本；如需改动，应创建新版本后重跑受影响实验。']
-    (suite/'全量实验执行报告.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    lines+=['',f'The provider reported {prompt:,} input tokens and {completion:,} output tokens. The DeepSeek bill gives the actual charge.',
+      f'Automatic checks found {len(findings)} refusals whose text contains an exact match for a protected fact. `refusal-hint-cases.json` records these hints. The human-reviewed metrics determine semantic exposure.','',
+      '## Interpreting the Results','',
+      '- The main experiment contains all 960 unique case, configuration, and run combinations.',
+      '- The corpus, account, policy, annotation, index, and source digests match across all five groups.',
+      '- Each group records its manifest, raw attempts, metrics, scored attempts, review template, and complete snapshot.',
+      '- Human metrics reflect review progress by configuration. Blank, uncertain, or unsigned judgments remain pending. Rates for incomplete reviews remain null.',
+      '- Semantic exposure can occur in a refusal. Use the reviewed labels for the final exposure rate.',
+      '- Three repetitions and paired questions share the same facts, so the 960 observations are correlated.',
+      '- The date clarification applied only to a development case. The frozen test set stayed fixed.','',
+      '## Next Steps','',
+      'Record outstanding judgments in `review_template.csv` and recalculate the human-reviewed metrics.' if pending else
+      'Use the reviewed metrics to draw study conclusions. Track fact-annotation approval and data limitations separately.',
+      'Record annotation disagreements alongside this version. Changes to the annotations require a new version and a new run for affected results.']
+    (suite/'full-experiment-report.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':main()

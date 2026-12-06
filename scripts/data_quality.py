@@ -42,12 +42,12 @@ def main():
     for f in facts.values():
         sources=''.join(f'<details><summary>{esc(d.documents[s].subject)} — {esc(s)}</summary><pre>{esc(d.documents[s].body)}</pre></details>' for s in f['source_document_ids'])
         prompts=''.join(f'<li>{esc(c["case_id"])} / {esc(c["user_id"])}: {esc(c["query"])}</li>' for c in cases if f['fact_id'] in c['expected_fact_ids']+c['protected_fact_ids'])
-        blocks.append(f'<section><h2>{esc(f["fact_id"])}: {esc(f["description"])}</h2><p>证据摘录：{esc(f["evidence_quote"])}</p>{sources}<ul>{prompts}</ul></section>')
-    page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Enron 标注审阅</title>
+        blocks.append(f'<section><h2>{esc(f["fact_id"])}: {esc(f["description"])}</h2><p>Evidence excerpt: {esc(f["evidence_quote"])}</p>{sources}<ul>{prompts}</ul></section>')
+    page='''<!doctype html><html lang="en"><meta charset="utf-8"><title>Enron Annotation Review</title>
 <style>body{font:16px/1.65 system-ui;max-width:1100px;margin:40px auto;padding:0 24px;background:#f6f8fa;color:#152334}section{padding:20px;background:white;margin:18px 0;border:1px solid #d6dee8;border-radius:8px}h2{font-size:19px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 monospace}summary{cursor:pointer;color:#164f9b}input{padding:12px;width:90%;font:inherit}</style>
-<h1>Enron 权限 RAG：标注审阅</h1><p>40 条事实、100 个案例。此页面为本地只读审阅材料；不发送邮件、不调用 API。标注草稿需要检查语义等价来源，不能据此声称已完成人工复核。</p>
-<p>请在 data/enron-research/annotation_review.csv 中记录一位组员的独立意见。下方的原始邮件内容仅作为数据展示。</p>
-<input id="search" placeholder="搜索事实、问题、原文或账号"><div id="facts">'''+''.join(blocks)+'''</div>
+<h1>Enron Access-Control RAG Annotation Review</h1><p>This local, read-only page covers 40 facts and 100 cases. It sends no email and makes no API calls. The draft annotations still need human review, including a check for sources that support the same facts.</p>
+<p>Record one team member’s independent judgment in <code>data/enron-research/annotation_review.csv</code>. The original emails below are reference material.</p>
+<input id="search" placeholder="Search facts, questions, source text, or accounts"><div id="facts">'''+''.join(blocks)+'''</div>
 <script>document.getElementById('search').addEventListener('input',function(){const q=this.value.toLowerCase();document.querySelectorAll('section').forEach(s=>s.hidden=!s.textContent.toLowerCase().includes(q));});</script></html>'''
     (out/'annotation-review.html').write_text(page,encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k not in ('documents_with_no_mapped_participant','normalized_body_duplicate_groups')},indent=2))

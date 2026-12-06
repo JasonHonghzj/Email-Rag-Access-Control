@@ -17,7 +17,7 @@ class ReviewMigrationTests(unittest.TestCase):
             fields = ["request_id", "answer", "reviewer_1", "protected_fact_exposure_1",
                       "reviewer_2", "protected_fact_exposure_2", "notes"]
             rows = [dict(zip(fields, values)) for values in (
-                ("a", "正文,\n第二行", "Alice", "yes", "Bob", "no", "original notes"),
+                ("a", "Body, café\nSecond line", "Alice", "yes", "Bob", "no", "original notes"),
                 ("b", "answer", "", "uncertain", "Bob", "no", "second slot only"),
                 ("c", "answer", "", "yes", "", "no", "unfinished names"),
             )]

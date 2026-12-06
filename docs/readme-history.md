@@ -14,10 +14,10 @@ By the local research milestone, the project had prepared 400 real Enron emails,
 
 The first 14-request DeepSeek pilot was a single-fact development experiment, separate from the formal study. Its own semantic review status should not be confused with the completed 1,000-answer review.
 
-- [Local run guide](本地运行指南.md)
-- [Local completion notes](本地工作完成说明.md)
-- [Initial DeepSeek pilot](DeepSeek首次试跑.md)
+- [Local run guide](local-run-guide.md)
+- [Local completion notes](local-work-and-results.md)
+- [Initial DeepSeek pilot](deepseek-pilot.md)
 - [Historical local results](../results/local-2026-11-10/)
 - [Pilot logs](../results/deepseek-pilot-2026-11-10/)
 
-The historical notes retain their original wording and filenames. Statements about work pending at those stages do not supersede the current README or the confirmed result archives.
+Historical notes report the status at each milestone. See the current README and confirmed result archives for work completed since then.

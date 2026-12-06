@@ -1,0 +1,158 @@
+.report-page:has(.eval-report) {
+  --data-app-layout-intent: authored-report;
+  --data-app-content-width: 1050px;
+}
+
+.eval-report {
+  display: grid;
+  gap: 1rem;
+}
+
+.eval-section {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border, #d8e0e4);
+  scroll-margin-top: 5rem;
+}
+
+.eval-controls,
+.eval-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.15rem;
+}
+
+.eval-nav {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border, #d8e0e4);
+  font-size: 0.92rem;
+}
+
+.eval-nav a,
+.eval-table a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.eval-nav .eval-download {
+  margin-inline-start: auto;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border, #a8b4bd);
+  border-radius: 0.4rem;
+  color: inherit;
+  background: var(--background, Canvas);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.eval-nav .eval-download:hover {
+  background: var(--muted, ButtonFace);
+}
+
+.eval-download-error {
+  width: 100%;
+}
+
+.eval-select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.eval-select select {
+  min-height: 2.35rem;
+  padding: 0.35rem 0.6rem;
+  max-width: 100%;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: var(--background, Canvas);
+  border: 1px solid var(--border, #a8b4bd);
+  border-radius: 0.4rem;
+}
+
+.eval-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted-foreground, inherit);
+}
+
+.eval-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-table th,
+.eval-table td {
+  border-bottom: 1px solid var(--border, #d8e0e4);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.eval-table thead th {
+  border-bottom-width: 2px;
+}
+
+.eval-table tbody th {
+  font-weight: 550;
+}
+
+.eval-table thead th:first-child,
+.eval-table tbody th {
+  padding-left: 0;
+}
+
+.eval-scroll:not(.eval-wide) .eval-table th,
+.eval-scroll:not(.eval-wide) .eval-table td {
+  white-space: nowrap;
+}
+
+.eval-wide .eval-table {
+  min-width: 640px;
+}
+
+.eval-wide .eval-table th:first-child {
+  min-width: 9rem;
+}
+
+.eval-details summary {
+  font-weight: 600;
+  margin-block: 0.25rem 0.7rem;
+}
+
+.eval-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .eval-section { margin-top: 1rem; padding-top: 1rem; }
+  .eval-nav { gap: 0.5rem 0.9rem; }
+  .eval-select label, .eval-select select { min-height: 2.65rem; }
+  .eval-wide .eval-table { min-width: 560px; }
+}
