@@ -21,6 +21,7 @@ def parser() -> argparse.ArgumentParser:
     commands = root.add_subparsers(dest="command", required=True)
     for name, help_text in (("build-index", "Chunk and embed the configured corpus"),
                             ("validate", "Validate corpus, ACLs and annotations"),
+                            ("browse", "Search and inspect local corpus messages"),
                             ("ask", "One authenticated test-account question"),
                             ("evaluate", "Run a reproducible experiment"),
                             ("demo", "Build and run the offline synthetic pilot")):
@@ -31,6 +32,12 @@ def parser() -> argparse.ArgumentParser:
             sub.add_argument("--query", required=True)
             sub.add_argument("--variant", choices=VARIANTS, default="B2_PRE")
             sub.add_argument("--audit", type=Path)
+        if name == "browse":
+            sub.add_argument("--query", help="Case-insensitive text to find in sender, recipients, subject or body")
+            sub.add_argument("--user", help="Only show messages this configured user may access")
+            sub.add_argument("--document-id", help="Show one exact document ID")
+            sub.add_argument("--limit", type=int, default=10, help="Maximum messages to show (default: 10)")
+            sub.add_argument("--full", action="store_true", help="Show full message bodies instead of 500-character previews")
         if name in ("evaluate", "demo"):
             sub.add_argument("--output", type=Path)
             sub.add_argument("--runs", type=int)
@@ -76,6 +83,40 @@ def main(argv=None) -> int:
                   "users": len(dataset.users), "facts": len(facts), "cases": len(cases),
                   "cases_by_split": {s: sum(c["split"] == s for c in cases) for s in ("dev", "pilot", "test")},
                   "missing_policy_ids_default_deny": sorted(set(dataset.documents) - set(dataset.allowed))})
+        elif args.command == "browse":
+            if args.limit < 1:
+                raise ValueError("--limit must be a positive integer")
+            dataset = load_dataset(config)
+            if args.user is not None:
+                dataset.require_user(args.user)
+            needle = args.query.casefold().strip() if args.query else None
+            matches = []
+            for document_id, doc in dataset.documents.items():
+                if args.document_id and document_id != args.document_id:
+                    continue
+                if args.user and not dataset.authorized(args.user, document_id):
+                    continue
+                searchable = "\n".join((doc.sender, *doc.recipients, *doc.cc, doc.subject, doc.body)).casefold()
+                if needle and needle not in searchable:
+                    continue
+                matches.append((document_id, doc))
+            if not matches:
+                print("No matching messages.")
+            else:
+                print(f"Showing {min(len(matches), args.limit)} of {len(matches)} matching messages.")
+                for document_id, doc in matches[:args.limit]:
+                    allowed = ", ".join(sorted(dataset.allowed.get(document_id, ()))) or "(none)"
+                    print(f"\n[{document_id}]  {doc.date}")
+                    print(f"Subject: {doc.subject}")
+                    print(f"From: {doc.sender}")
+                    print(f"To: {', '.join(doc.recipients) or '(none)'}")
+                    if doc.cc:
+                        print(f"Cc: {', '.join(doc.cc)}")
+                    print(f"Accessible to: {allowed}")
+                    body = doc.body if args.full else doc.body[:500]
+                    print(f"Body:\n{body}")
+                    if not args.full and len(doc.body) > 500:
+                        print("[preview truncated; add --full to show the complete body]")
         elif args.command == "build-index":
             emit(build_index(config))
         elif args.command == "ask":
