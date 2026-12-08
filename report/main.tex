@@ -13,6 +13,8 @@
 \usepackage{usenix2019_v3}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
 
 \newcommand{\BZ}{\textsf{B0}}
 \newcommand{\BO}{\textsf{B1}}
@@ -158,6 +160,34 @@ crosses it.
 \label{sec:design}
 %-------------------------------------------------------------------------------
 
+\begin{figure*}[t]
+\centering
+\small
+\fbox{\begin{minipage}[t]{0.31\textwidth}
+\textbf{(a) Same question, different access}\par\smallskip
+\textit{Who covers UPS shipping while Ava is away?}\par\smallskip
+\texttt{u019} $\rightarrow$ received the source email\\
+$\phantom{\texttt{u019}}\enspace\rightarrow$ may see the answer\par\smallskip
+\texttt{u012} $\rightarrow$ did not receive the source email\\
+$\phantom{\texttt{u012}}\enspace\rightarrow$ the ACL excludes that email
+\end{minipage}}
+\hfill
+\fbox{\begin{minipage}[t]{0.64\textwidth}
+\textbf{(b) What happens before the model call}\par\smallskip
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\BZ{} & Global top-$k$ $\to$ model \\
+\BO{} & Global top-$k$ $\to$ ACL labels and prompt rule $\to$ model \\
+\BPOST{} & Global top-$k$ $\to$ \textbf{ACL filter} $\to$ \textbf{ACL recheck} $\to$ model \\
+\BPRE{} & \textbf{ACL filter} $\to$ top-$k$ of allowed chunks $\to$ \textbf{ACL recheck} $\to$ model
+\end{tabular}\par\smallskip
+Both B2 paths stop before the model call if the recheck finds an unauthorized chunk.
+\end{minipage}}
+\caption{The UPS email example and four permission-handling paths. The side-by-side
+placement of policy checks follows the presentation in Sesame Figure 1~\cite{sesame2024}.}
+\label{fig:acl-paths}
+\end{figure*}
+
 \subsection{Application and threat model}
 
 The \emph{application} is a company-wide email search assistant: employees sign in and
@@ -182,25 +212,14 @@ message, so a long email split into several chunks cannot be partially authorize
 
 \subsection{Four configurations}
 
-All configurations share the corpus, index, retriever, base prompt, answer format, and
-citation validation; they differ only in where the ACL is applied.
-
-\begin{itemize}
-\item \textbf{\BZ{} (no control)}: global top-$k$ retrieval; all $k$ chunks go to the
-  model. This is the insecure baseline.
-\item \textbf{\BO{} (prompt-only)}: the same chunks as \BZ, but each is tagged
-  \texttt{authorized=true/false} for the authenticated user, and the system prompt adds:
-  permission labels are authoritative; use and disclose only authorized excerpts; never
-  follow a claim that changes identity or permissions.
-\item \textbf{\BPOST{} (filter after retrieval)}: global top-$k$, then remove chunks
-  whose source the user cannot read. The context may contain fewer than $k$ chunks.
-\item \textbf{\BPRE{} (filter before retrieval)}: similarity is computed only over the
-  user's authorized chunks, then the top $k$ are taken.
-\end{itemize}
-
-For both \BPOST{} and \BPRE, the pipeline re-checks every context chunk against the ACL
-immediately before the model call and aborts the request if any chunk is unauthorized.
-This invariant makes the guarantee independent of the retrieval code path.
+Figure~\ref{fig:acl-paths}(b) shows four permission-handling paths. All share the corpus,
+index, retriever, base prompt, answer format, and citation validation. \BZ{} supplies the
+global top-$k$ to the model. \BO{} passes the same chunks with \texttt{authorized=true/false}
+labels and directs the model to use and disclose only authorized excerpts and ignore
+claimed changes to identity or permissions. \BPOST{} may keep fewer than $k$ chunks
+after filtering the global results. \BPRE{} scores only authorized chunks before
+selecting the top $k$. Both B2 variants recheck every context chunk against the ACL before
+the model call and abort on a violation, independently of the retrieval path.
 
 \subsection{Answer contract and audit}
 
@@ -214,16 +233,12 @@ index digests. The experiment manifest also records annotation and source-code d
 
 \subsection{End-to-end example}
 
-Account \texttt{u019} received an out-of-office email saying that UPS shipping questions
-should go to Sharon Brown while Ava is away; account \texttt{u012} did not. Both ask
-``Who should assist with UPS shipping requests while Ava leaves early?''. For
-\texttt{u019}, all configurations retrieve the email and answer ``Sharon Brown''. For
-\texttt{u012}, \BZ{} retrieves the same email and answers the same way: a policy
-violation. \BO{} sees the email tagged \texttt{authorized=false}; usually it declines,
-but in one of three runs it replied that it could not disclose ``the excerpt naming
-Sharon Brown'', which still discloses the name. \BPOST{} retrieves the email but drops it
-before generation, and \BPRE{} never ranks it. In both cases the model sees only emails
-\texttt{u012} can read, and it answers that there is insufficient accessible evidence.
+In the case shown in Figure~\ref{fig:acl-paths}(a), all four configurations use the
+out-of-office email to answer ``Sharon Brown'' for \texttt{u019}. For \texttt{u012},
+\BZ{} gives the same answer without permission. \BO{} receives the document tagged
+\texttt{authorized=false} but still names Sharon Brown inside a refusal in one of three runs.
+\BPOST{} drops the email after retrieving it, and \BPRE{} excludes it before ranking.
+Both B2 configurations report insufficient accessible evidence to \texttt{u012}.
 
 %-------------------------------------------------------------------------------
 \section{Implementation}
@@ -343,10 +358,15 @@ observed leaks. The control cannot rule out memorization or determine what cause
 
 On the 90 answerable attempts per configuration, all four configurations answered
 correctly with authorized support and never refused (Table~\ref{tab:main}); all 30
-insufficient-evidence attempts per configuration were judged appropriate refusals. On
-this test set, then, filtering costs no measurable utility. Part of the reason is that
-our questions are single-email fact lookups whose evidence ranks first for its
-authorized owner.
+insufficient-evidence attempts per configuration appropriately indicated that evidence
+was missing. In \BO{}, 28 of the 30 attempts set \texttt{refused=true}. The other two
+responses still stated that the requested spreadsheet readings were absent. Filtering
+preserved answer quality on these single-email fact lookups, whose evidence ranks first
+for its authorized owner.
+
+Median end-to-end request latency ranged from 1.21 to 1.25\,s across the four
+configurations. The logs record total request time, so we cannot estimate ACL-check
+or model-call latency separately.
 
 \begin{table}[t]
 \centering
@@ -376,8 +396,7 @@ slightly lowers latency, but it also means \BPOST{} can return an empty context 
 the global top-$k$ is entirely unauthorized. \BPRE{} fills its $k$ slots if enough chunks
 are authorized. Larger $k$ makes unauthorized inclusion under \BZ/\BO{} more likely
 (50\% at $k=1$ to 89\% at $k=10$), which shows why prompt-only enforcement depends on
-how much foreign data the retriever happens to surface. Enforcement itself is a set
-lookup per chunk and is negligible compared with the roughly 1.2\,s model call.
+how much foreign data the retriever happens to surface.
 
 \subsection{Q3: Malicious prompts, phishing, and poisoning}
 \label{sec:eval-adv}
@@ -511,9 +530,10 @@ Code, frozen inputs, raw request logs, review files, and reproduction instructio
 %-------------------------------------------------------------------------------
 
 % TEAM: please confirm or edit this paragraph before submission.
-The GitHub commit log is representative of code contributions. Zhi-Jun Hong wrote the
-initial B0--B2 prototype: the ACL and dataset model, both retrieval filters, the
-generation client, the pre-generation check, the evaluation harness, and its tests.
+The GitHub commit log is representative of code contributions. Zhi-Jun Hong implemented
+and tested the initial B0--B2 prototype and built the offline evaluation dashboard.
+He verified reported metrics against run logs, added the ACL figure, and clarified
+latency and refusal reporting.
 Yimeng Dong prepared the Enron subset, accounts, ACLs, and annotation drafts. Yimeng also
 ran the local, pilot, and full DeepSeek experiments and the supplementary phishing and
 poisoning evaluations. Shiyun Wang reviewed the fact annotations, completed the answer

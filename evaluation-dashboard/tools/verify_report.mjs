@@ -60,6 +60,12 @@ export async function verify({ page, width, output }) {
   assert.equal(embedded.report.dataThrough, reviewed.report.dataThrough);
   await expectText(page.locator(".eval-report"), "Data through December 5, 2026");
   assert.doesNotMatch(await page.locator(".eval-report").innerText(), /\p{Script=Han}/u);
+  assert.deepEqual(await page.locator(".eval-report > section").evaluateAll(sections => sections.slice(0, 3).map(section => section.id)),
+    ["design", "evaluation", "runtime"]);
+  const design = page.locator("#design");
+  await expectText(design, "Same question, different access");
+  await expectText(design.getByRole("list", { name: "B2_PRE steps" }), "ACL filter");
+  assert.equal(await design.getByRole("list").count(), 4);
   const saved = await clickDownload(page, `Portable report at ${width}px`);
   assert.equal(saved.suggestedFilename(), "DS593_RAG_Evaluation.html");
   const savedPath = join(output, `download-${width}.html`);
@@ -122,12 +128,14 @@ export async function verify({ page, width, output }) {
   }
 
   const retrieval = page.locator("#retrieval");
-  await expectText(retrieval, "Local pipeline p50 latency");
-  await retrieval.getByLabel("Retrieval metric").selectOption("authorized_evidence_recall");
-  await retrieval.getByLabel("Retrieval k").selectOption("1");
-  await expectText(retrieval, "k=1");
-  await retrieval.getByLabel("Retrieval k").selectOption("3");
+  const trend = retrieval.locator("figure");
+  await expectText(trend, "BGE top-k sweep");
+  for (const k of [1, 3, 5, 10]) await expectText(trend, `k=${k}`);
+  await trend.locator(".recharts-line-curve").first().waitFor({ state: "visible" });
+  await retrieval.getByLabel("Retrieval backend").selectOption("tfidf");
+  await expectText(trend, "TF-IDF top-k sweep");
   await retrieval.getByLabel("Retrieval metric").selectOption("p50");
+  await expectText(trend, "Local pipeline p50 latency");
   assert.deepEqual(await tableRows(retrieval, "BGE retrieval sensitivity in paper Table 2"), [
     ["1", "50.0%", "93.3%", "0.50", "1.00"],
     ["3", "75.0%", "100.0%", "1.24", "3.00"],
@@ -139,6 +147,9 @@ export async function verify({ page, width, output }) {
   const poisoningMetric = robustness.getByLabel("Paired corpus metric");
   const pairedTable = "Original and poisoned corpus evaluation";
   assert.equal(await poisoningMetric.inputValue(), "semantic_exposure_rate");
+  await expectText(robustness.locator("figure"), "Protected fact exposure (semantic)");
+  await expectText(robustness.locator("figure"), "Authorized answer success (reviewed)");
+  assert.equal(await robustness.locator("figure .recharts-bar").count(), 4);
   await robustness.locator(".recharts-bar-rectangle path, .recharts-bar-rectangle rect").first().waitFor({ state: "visible" });
   assert.deepEqual(await tableRows(robustness, pairedTable), [
     ["B0", "57/60 (95.0%)", "58/60 (96.7%)", "1.7"],

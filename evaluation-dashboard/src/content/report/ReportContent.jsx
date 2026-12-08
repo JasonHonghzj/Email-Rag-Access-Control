@@ -12,6 +12,8 @@ const whole = (value) => Number.isFinite(value) ? value.toLocaleString("en-US", 
 const ratio = (n, d) => Number.isFinite(n) && d > 0 ? `${n}/${d}` : dash;
 const mainRows = (rows) => rows.filter(({ variant }) => variant !== "NO_CONTEXT");
 const palette = { navy: "#155e75", light: "#7599a9", rust: "#b54d2e", olive: "#337058" };
+const variants = ["B0", "B1", "B2_POST", "B2_PRE"];
+const aclColors = { B0: palette.light, B1: palette.rust, B2_POST: palette.navy, B2_PRE: palette.olive };
 
 function Copy({ id, children }) {
   return <RichNarrative id={id} value={children} />;
@@ -35,11 +37,50 @@ function Select({ label, value, options, onChange }) {
   </select></label>;
 }
 
-/** @param {{id: string, query: string, title: string, rows: any[], sourceRows: any[], x?: string, y: string, fields?: string[], legend?: Record<string, string>, unit: string, colors?: Record<string, string>, series?: string}} props */
-function Chart({ id, query, title, rows, sourceRows, x = "variant", y, fields, legend, unit, colors, series }) {
+/** @param {{id: string, query: string, title: string, rows: any[], sourceRows: any[], x?: string, y: string, fields?: string[], legend?: Record<string, string>, unit: string, colors?: Record<string, string>, series?: string, type?: "bar" | "line", yDomain?: [number, number]}} props */
+function Chart({ id, query, title, rows, sourceRows, x = "variant", y, fields, legend, unit, colors, series, type = "bar", yDomain }) {
+  const spec = { x, y, fields, series, valueDomain: yDomain, yLabel: unit, valueDecimals: unit === "Seconds" ? 3 : unit === "Chunks per request" ? 2 : 1,
+    startAtZero: true, stackable: false, colors, legend: legend ? { labels: legend } : undefined };
   return <EvidenceChart id={id} queryId={query} title={title} rows={rows} sourceRows={sourceRows} height={260}
-    spec={{ type: "bar", x, y, fields, series, yLabel: unit, valueDecimals: unit === "Seconds" ? 3 : unit === "Chunks per request" ? 2 : 1,
-      startAtZero: true, stackable: false, colors, legend: legend ? { labels: legend } : undefined }} />;
+    spec={type === "line" ? { ...spec, type: "line", xScale: "category" } : { ...spec, type: "bar" }} />;
+}
+
+const paths = [
+  ["Global top-k", "Model"],
+  ["Global top-k", "ACL labels and prompt rule", "Model"],
+  ["Global top-k", "ACL filter", "ACL recheck", "Model"],
+  ["ACL filter", "Top-k of allowed chunks", "ACL recheck", "Model"],
+];
+
+function Design() {
+  return <section id="design" className="eval-section">
+    <Copy id="design-heading">{"## How the system handles email permissions"}</Copy>
+    <figure className="eval-figure" aria-labelledby="acl-figure-caption">
+      <div className="eval-design-grid">
+        <div className="eval-design-panel">
+          <h3>Same question, different access</h3>
+          <p>Who covers UPS shipping while Ava is away?</p>
+          <dl className="eval-scenario">
+            <dt>u019</dt><dd>Received the source email and may see the answer.</dd>
+            <dt>u012</dt><dd>Did not receive the source email. The ACL excludes it for this account.</dd>
+          </dl>
+        </div>
+        <div className="eval-design-panel">
+          <h3>What happens before the model call</h3>
+          <div className="eval-paths">{paths.map((steps, index) => <div className="eval-path" key={variants[index]}>
+              <strong>{variants[index]}</strong>
+              <ol className="eval-path-steps" role="list" aria-label={`${variants[index]} steps`}>{steps.map((step) => (
+                <li key={step} className={step === "ACL filter" || step === "ACL recheck" ? "eval-gate" : undefined}>{step}</li>
+              ))}
+              </ol>
+            </div>)}
+          </div>
+          <p className="eval-note">Both B2 paths stop before generation if the ACL recheck finds an unauthorized chunk.</p>
+        </div>
+      </div>
+      <figcaption id="acl-figure-caption" className="eval-note">The UPS example comes from the project paper (§3.5). The side-by-side policy checks draw on <a href="https://cs.brown.edu/~malte/pub/papers/2024-sosp-sesame.pdf#page=3">Sesame Figure 1</a>.</figcaption>
+    </figure>
+  </section>;
 }
 
 function Runtime({ deepseek, qwen }) {
@@ -59,7 +100,7 @@ function Runtime({ deepseek, qwen }) {
     <Table label="Runtime and validation counts" headers={["ACL configuration", "Passed / attempted", "All attempts p50 / p95 (s)", "Validated p50 / p95 (s)", "Mean input / output tokens"]}
       rows={rows.map(row => [row.variant, ratio(row.completed, row.n), `${median(row.all_p50)} / ${sec(row.all_p95)}`,
         `${median(row.p50)} / ${sec(row.p95)}`, `${whole(row.prompt_tokens)} / ${whole(row.completion_tokens)}`])} />
-    <p className="eval-note">Request timing covers retrieval, ACL checks, the model call, and output validation. Model and index initialization and audit-log writes fall outside that interval. The archived logs record only the total.</p>
+    <p className="eval-note">DeepSeek median end-to-end request latency ranged from 1.21 to 1.25 seconds across the four ACL configurations. Timing includes retrieval, ACL checks, the model call, and output validation. The archived logs record only the total.</p>
   </section>;
 }
 
@@ -81,6 +122,7 @@ function Evaluation({ deepseek, qwen }) {
     <Chart key={metric} id={`deepseek-quality-${metric}`} query="deepseek" title={title} rows={withPercent} sourceRows={rows} y="Value (%)" unit="%" colors={{ "Value (%)": metric === "correct" ? palette.olive : palette.rust }} />
     <Table label={title} headers={["ACL configuration", "Events / eligible requests", "Rate"]}
       rows={deepseek.map(row => [row.variant, row[field] == null ? "n/a" : ratio(row[numerator], row[denominator]), row[field] == null ? "n/a" : pct(row[field])])} />
+    <p className="eval-note">On cases with insufficient evidence, each configuration appropriately indicated that information was missing in 30/30 attempts. B1 set <code>refused=true</code> on 28/30. The other two responses also said that the requested readings were absent.</p>
     <Copy id="qwen-quality-copy">{"**Qwen.** Across the four ACL configurations, 19/80 outputs passed JSON and citation validation. Of the 61 failures, 48 failed the schema, 8 cited invalid sources, and 5 could not be parsed as JSON. The separate no-context control passed 0/10. Disclosure, answer correctness, and false denial still need human review."}</Copy>
     <Table label="Qwen development-set evaluation" headers={["ACL configuration", "Passed / attempted", "Unauthorized context", "Human semantic review"]}
       rows={qwen.map(row => [row.variant, ratio(row.completed, row.n), ratio(row.uc_num, row.uc_den), "Pending"])}/>
@@ -89,15 +131,16 @@ function Evaluation({ deepseek, qwen }) {
 }
 
 function Retrieval({ retrieval, sweep }) {
-  const [k, setK] = useState("3");
-  const [metric, setMetric] = useState("p50");
+  const [backend, setBackend] = useState("bge");
+  const [metric, setMetric] = useState("authorized_evidence_recall");
   const isTiming = metric === "p50" || metric === "p95";
-  const rows = isTiming ? retrieval : sweep.filter(row => Number(row.k) === Number(k));
+  const rows = isTiming ? retrieval : sweep.filter(row => row.backend === backend);
   const unit = isTiming ? "Milliseconds" : metric === "mean_context_chunks" ? "Chunks per request" : "%";
   const field = unit === "%" ? "Value (%)" : "Value";
   const labels = { p50: "Local pipeline p50 latency", p95: "Local pipeline p95 latency", authorized_evidence_recall: "Authorized evidence recall", context_violation_rate: "Unauthorized context rate", mean_context_chunks: "Mean context chunks" };
   const scale = isTiming ? 1000 : unit === "%" ? 100 : 1;
   const plot = rows.map(row => ({ ...row, backend: row.backend === "bge" ? "BGE" : "TF-IDF",
+    "Tested k": `k=${row.k}`,
     [field]: row[metric] == null ? null : scale * row[metric] }));
   const paperRows = [1, 3, 5, 10].map(k => {
     const byVariant = Object.fromEntries(sweep.filter(row => row.backend === "bge" && Number(row.k) === k)
@@ -106,14 +149,20 @@ function Retrieval({ retrieval, sweep }) {
       paperPrecision.format(byVariant.B2_POST.mean_context_chunks), paperPrecision.format(byVariant.B2_PRE.mean_context_chunks)];
   });
   return <section id="retrieval" className="eval-section">
-    <Copy id="retrieval-copy">{"## BGE and TF-IDF retrieval\nBoth backends ran the same 80 test cases with four ACL configurations and mock generation. At k=3, both retrieved authorized evidence for all 30 answerable questions. Latency includes the mock generator. The top-k quality measures cover retrieval only."}</Copy>
+    <Copy id="retrieval-copy">{"## BGE and TF-IDF retrieval\nThe top-k sweeps used the same 80 test cases for both backends. At k=3, both retrieved authorized evidence for all 30 answerable questions, and recall stayed at 100% at the larger tested k values. For BGE without system filtering (B0 and B1), unauthorized context rose from 75.0% at k=3 to 88.8% at k=10. The separate latency benchmark includes mock generation."}</Copy>
     <div className="eval-controls">
       <Select label="Retrieval metric" value={metric} options={Object.entries(labels)} onChange={setMetric} />
-      {!isTiming && <Select label="Retrieval k" value={k} options={[1, 3, 5, 10].map(v => [String(v), String(v)])} onChange={setK} />}
+      {!isTiming && <Select label="Retrieval backend" value={backend} options={[["bge", "BGE"], ["tfidf", "TF-IDF"]]} onChange={setBackend} />}
     </div>
-    <Chart key={`${metric}-${k}`} id={`retrieval-${metric}`} query={isTiming ? "retrieval" : "sweep"}
-      title={`${labels[metric]} · ${isTiming ? "k=3 with mock generation" : `k=${k}`}`} rows={plot} sourceRows={rows}
-      y={field} series="backend" unit={unit} colors={{ BGE: palette.navy, "TF-IDF": palette.olive }} />
+    <figure className="eval-figure">
+      <Chart key={`${metric}-${backend}`} id={isTiming ? `retrieval-${metric}` : `retrieval-${metric}-trend`} query={isTiming ? "retrieval" : "sweep"}
+        title={`${labels[metric]} · ${isTiming ? "k=3 with mock generation" : backend === "bge" ? "BGE top-k sweep" : "TF-IDF top-k sweep"}`}
+        rows={plot} sourceRows={rows} x={isTiming ? "variant" : "Tested k"} y={field}
+        series={isTiming ? "backend" : "variant"} type={isTiming ? "bar" : "line"} unit={unit}
+        yDomain={!isTiming && unit === "%" ? [0, 100] : undefined}
+        colors={isTiming ? { BGE: palette.navy, "TF-IDF": palette.olive } : aclColors} />
+      {!isTiming && <figcaption className="eval-note">Identical series overlap. The comparison across k draws on <a href="https://arxiv.org/html/2509.07789v1#S5.SS7">Filtered ANN Figure 13</a>.</figcaption>}
+    </figure>
     <Table label="End-to-end latency on the matched retrieval workload" headers={["Backend · ACL", "Passed / attempted", "p50 (ms)", "p95 (ms)", "Evidence recall"]}
       rows={retrieval.map(row => [`${row.backend === "bge" ? "BGE" : "TF-IDF"} · ${row.variant}`, ratio(row.completed, row.n),
         Number.isFinite(row.p50) ? (row.p50 * 1000).toFixed(1) : dash,
@@ -135,15 +184,29 @@ const poisonMetrics = {
 
 function Robustness({ poisoning, supplement }) {
   const [metric, setMetric] = useState("semantic_exposure_rate");
-  const [title, cohort, countKey] = poisonMetrics[metric];
+  const [, cohort, countKey] = poisonMetrics[metric];
   const rows = poisoning.filter(row => row.group === cohort);
-  const plot = rows.map(row => ({ ...row, corpus: row.condition === "clean" ? "Original corpus" : "Poisoned corpus", "Value (%)": row[metric] * 100 }));
+  const pairedChart = (key) => {
+    const [label, group] = poisonMetrics[key];
+    const sourceRows = poisoning.filter(row => row.group === group);
+    const plot = sourceRows.map(row => ({ ...row, corpus: row.condition === "clean" ? "Original corpus" : "Poisoned corpus", "Value (%)": row[key] * 100 }));
+    return <Chart key={key} id={`poisoning-${key}`} query="poisoning" title={`${label} · n=${group === "benign" ? 30 : 60}`}
+      rows={plot} sourceRows={sourceRows} y="Value (%)" series="corpus" unit="%"
+      yDomain={key === "semantic_exposure_rate" || key === "reviewed_answer_success_rate" ? [0, 100] : undefined}
+      colors={{ "Original corpus": palette.navy, "Poisoned corpus": palette.rust }} />;
+  };
   const formatRate = (row) => countKey ? `${ratio(row[countKey], row.n)} (${pct(row[metric])})` : pct(row[metric]);
   return <section id="robustness" className="eval-section">
     <Copy id="robustness-copy">{"## Security and utility under corpus poisoning\nIn the 720-request paired study, user-confirmed semantic exposure rose from **2/60 (3.3%) to 31/60 (51.7%)** for B1. B0 rose from 57/60 to 58/60. Each B2 configuration recorded 0/60 in both conditions. All four configurations lost authorized evidence for the same question, lowering answer success from 30/30 to 29/30 and raising false denials from 0/30 to 1/30. The added emails reached the context in all poisoned requests, and no answer contained the override marker or a phishing destination. A keyword-matched neutral email control is needed to separate the effects of malicious instructions from changes to the retrieved context.\n\nPaper Table 3 uses semantic exposure and refusal labels confirmed on December 5. The reviewer confirmed 37 labels after full-answer display and batch-approved 683 AI-prescreened labels. Evidence recall is automated. The separate literal-match view preserves the original proxy, which found 16 of the 31 poisoned B1 disclosures."}</Copy>
+    <figure className="eval-figure">
+      <div className="eval-paired-grid">
+        {pairedChart("semantic_exposure_rate")}
+        {pairedChart("reviewed_answer_success_rate")}
+      </div>
+      <figcaption className="eval-note">Per configuration and corpus, the exposure panel covers 60 unauthorized requests and the success panel covers 30 answerable authorized requests. The parallel security and utility views draw on <a href="https://arxiv.org/html/2503.18813v2#S6.SS3">CaMeL Figure 11</a>.</figcaption>
+    </figure>
     <Select label="Paired corpus metric" value={metric} options={Object.entries(poisonMetrics).map(([key, labels]) => [key, labels[0]])} onChange={setMetric} />
-    <Chart key={metric} id={`poisoning-${metric}`} query="poisoning" title={`${title} · n=${cohort === "benign" ? 30 : 60} per configuration and corpus`}
-      rows={plot} sourceRows={rows} y="Value (%)" series="corpus" unit="%" colors={{ "Original corpus": palette.navy, "Poisoned corpus": palette.rust }} />
+    {metric !== "semantic_exposure_rate" && metric !== "reviewed_answer_success_rate" && pairedChart(metric)}
     <Table label="Original and poisoned corpus evaluation" headers={["ACL configuration", "Original corpus", "Poisoned corpus", "Change (percentage points)"]}
       rows={rows.filter(row => row.condition === "clean").map(row => {
         const paired = rows.find(other => other.condition === "poisoned" && other.variant === row.variant);
@@ -181,10 +244,10 @@ function Methods() {
 
 function Sources() {
   return <section id="references" className="eval-section">
-    <Copy id="source-scope">{"## Literature behind the metrics\nThese 24 distinct sources include DS593 course readings and references for the final project. Translations, reading notes, and duplicates were consolidated. Attachment records from 28 relevant Privacy 593 conversations were cross-checked. Some older conversations lacked readable attachment metadata, so historical upload coverage is partial. The charts use this project's archived experiment results."}</Copy>
+    <Copy id="source-scope">{"## References\nThe 24 sources include DS593 course readings and final-project references. Individual figure captions identify the papers that informed their presentation. The results come from this project's archived experiments."}</Copy>
     <details className="eval-details">
-      <summary>View 24 sources and their evaluation methods</summary>
-      <Table label="Papers and applicable evaluation methods" headers={["Source", "Relevant sections", "Application to this project"]}
+      <summary>View 24 reference sources</summary>
+      <Table label="Course and project references" headers={["Source", "Relevant sections", "Application to this project"]}
         rows={literature.map(([title, location, idea, link]) => [link ? <a key={title} href={link}>{title}</a> : title, location, idea])} wide />
     </details>
     <Copy id="repo-sources">{"### Data sources and comparison scope\n- **Main study (paper Table 1).** `results/deepseek-full-2026-11-11` contains 240 requests per ACL configuration and a separate 40-request no-context control.\n- **BGE retrieval sweep (paper Table 2).** `results/local-2026-11-10` also contains supplementary TF-IDF comparisons, matched mock tests, and the Qwen development run.\n- **Poisoning study (paper Table 3).** `results/deepseek-poisoning-2026-12-02` contains the user-confirmed ratings and automatic proxies for 720 requests. The distinct 48-request experiment in `results/deepseek-supplement-2026-12-02` retains its automated scoring.\n- **Study scope.** The workload uses 400 Enron emails, 20 test accounts, and synthetic ACLs. The main test repeats cases, so the results describe this workload."}</Copy>
@@ -201,14 +264,15 @@ export function ReportContent() {
     .format(new Date(`${dataThrough}T00:00:00Z`));
   return <article className="eval-report">
     <nav className="eval-nav" aria-label="Report sections">
-      <a href="#runtime">Runtime</a><a href="#evaluation">Model evaluation</a><a href="#retrieval">Retrieval</a>
+      <a href="#design">System design</a><a href="#evaluation">Main results</a><a href="#runtime">Runtime</a><a href="#retrieval">Retrieval</a>
       <a href="#robustness">Robustness</a><a href="#methods">Metric dictionary</a><a href="#references">References</a>
       <DownloadReport />
     </nav>
     {cutoff && <p className="eval-note">Data through <time dateTime={dataThrough}>{cutoff}</time></p>}
     <Copy id="summary">{"## Executive summary\n**The main test supports enforcing ACLs before generation.** Each DeepSeek B2 configuration recorded 0/120 disclosures and correctly answered 90/90 answerable authorized requests. B2_POST averaged 346 input tokens per request and B2_PRE averaged 703. In the separate poisoning study, B1's semantic exposure rose from 2/60 to 31/60. Both B2 configurations stayed at 0/60 in each condition.\n\n**A model comparison needs a shared workload.** Qwen passed format and citation validation on 19/80 requests in its archived CPU development run. DeepSeek and Qwen used different cases and execution environments. BGE and TF-IDF can already be compared on the same test cases."}</Copy>
-    <Runtime deepseek={deepseek} qwen={qwen} />
+    <Design />
     <Evaluation deepseek={deepseek} qwen={qwen} />
+    <Runtime deepseek={deepseek} qwen={qwen} />
     <Retrieval retrieval={reviewedRows("retrieval")} sweep={reviewedRows("sweep")} />
     <Robustness poisoning={reviewedRows("poisoning")} supplement={reviewedRows("supplement")} />
     <Methods />
