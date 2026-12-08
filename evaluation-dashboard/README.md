@@ -6,7 +6,7 @@ Open [DS593_RAG_Evaluation.html](DS593_RAG_Evaluation.html) in Chrome or Edge. T
 
 The archived results are in [`results/`](../results/). The reviewed report data is in [`src/data.json`](src/data.json). For a rebuild, use Python, Node.js, and the Codex Data Analytics plugin (the report was built with `1.2.3-winfix.1`). The rebuild script verifies the reviewed data against the archived results before replacing the offline HTML.
 
-The poisoning chart opens with the user-confirmed semantic exposure used in Table 3 of the [final report](../report/main.pdf). Select the automated literal-match metric to view the original proxy scores.
+The poisoning charts show user-confirmed semantic exposure and authorized answer success together. The metric selector shows the exact counts and other measures, including the original automated literal-match proxy. See Table 3 of the [final report](../report/main.pdf) for the paired study.
 
 ```powershell
 python evaluation-dashboard/tools/rebuild.py
