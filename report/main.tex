@@ -105,15 +105,9 @@ definition, authorized, so no ACL filter removes them; no marker or phishing des
 appeared, but poisoning displaced legitimate evidence and caused one
 false denial in 30 questions.
 
-\paragraph{Limitations the reader should keep in mind.} The ACLs are synthetic, not
-Enron's historical permissions. The test set is small (20 protected targets, 30
-answerable questions) and its observations are correlated across repeated runs. Fact
-annotations were drafted with AI assistance, and the answer labels were pre-screened by
-an LLM before a single team member confirmed them (\S\ref{sec:eval-setup}). We
-evaluate one generation model (DeepSeek). The 48-request supplement uses automatic proxies; in the 720-request poisoning study,
-37 answers were confirmed after display and 683 AI-prescreened judgments were batch-confirmed.
-Batch confirmation is not independent per-answer inspection. Finally, we did not implement the optional release-time
-output check (B3) from our proposal, nor a policy-change or stale-context scenario.
+\paragraph{Limitations.} The ACLs are synthetic, the test set is small, and we evaluate
+one generation model; we did not implement the optional release-time check (B3). Section 6
+discusses these limits.
 
 %-------------------------------------------------------------------------------
 \section{Background and Related Work}
@@ -247,9 +241,13 @@ Both B2 configurations report insufficient accessible evidence to \texttt{u012}.
 The system is about 4{,}000 lines of Python: 2{,}050 in the core package (ingestion,
 dataset and ACL model, retrieval, generation client, pipeline, evaluation, and the two
 supplementary attack harnesses), 1{,}150 in experiment scripts, and 800 in 49 unit and
-integration tests. Retrieval uses \texttt{BAAI/bge-small-en-v1.5}~\cite{bge} at a pinned
-revision with 384-token non-overlapping chunks, cosine similarity, and $k=3$; a TF-IDF
-backend supports offline tests. Generation calls DeepSeek's chat-completions
+integration tests. Retrieval embeds the 400 emails as 462 non-overlapping chunks of at
+most 384 tokens with \texttt{BAAI/bge-small-en-v1.5}~\cite{bge} at a pinned revision on
+CPU (CLS pooling, L2-normalized 384-dimensional vectors, and BGE's query-only retrieval
+prefix), and returns the top $k=3$ by cosine similarity. The vectors carry no
+permissions: each chunk keeps its source email ID, and the ACL is looked up in the
+separate policy store. A TF-IDF backend serves as a model-free baseline and gives
+almost the same unauthorized context rate under \BZ/\BO{} (76\% vs.\ 75\%). Generation calls DeepSeek's chat-completions
 API~\cite{deepseekapi} with model \texttt{deepseek-flash}, non-thinking mode,
 temperature 0, and at most 1{,}024 output tokens. A deterministic mock generator lets
 every pipeline run end to end without network access or cost.
