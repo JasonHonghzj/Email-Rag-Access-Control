@@ -148,7 +148,23 @@ This makes **960 main requests plus 40 controls**, incurs API usage, and writes 
 python scripts/summarize_full_deepseek.py artifacts/deepseek-full/<suite-directory>
 ```
 
-The saved experiments use `deepseek-flash`, temperature 0, non-thinking mode, and at most 1,024 output tokens. Model aliases may change; check the archived response metadata and run date when comparing a rerun. There is no automatic fallback to mock generation. Implementation references: [DeepSeek API](https://api-docs.deepseek.com/api/create-chat-completion/), [thinking mode](https://api-docs.deepseek.com/guides/thinking_mode/), and the [BGE model card](https://huggingface.co/BAAI/bge-small-en-v1.5).
+### Run the supplementary evaluations
+
+Both supplementary studies have their own launchers. Each run needs a new output directory; without `--provider deepseek` they use mock generation and TF-IDF at no cost.
+
+```bash
+# 48-request targeted prompt and phishing-email study
+python scripts/run_prompt_attacks.py --output artifacts/professor-attacks/real-01 --provider deepseek --backend bge --include-phishing --execute
+python scripts/export_prompt_attacks.py artifacts/professor-attacks/real-01 --output results/<new-directory>
+
+# 720-request clean versus poisoned corpus study
+python scripts/run_poisoning_eval.py --output artifacts/poisoning-eval/real-01 --provider deepseek --backend bge --execute
+python scripts/run_poisoning_eval.py --output artifacts/poisoning-eval/real-01 --export results/<new-directory>
+```
+
+If either run stops, rerun it on the same directory with `--execute --resume`; only missing requests are sent. Design, failure handling, and measures are described in the [supplementary evaluation](docs/supplementary-evaluation.md) and [poisoning evaluation](docs/poisoning-evaluation.md) guides.
+
+The saved experiments use `deepseek-flash`, temperature 0, and non-thinking mode, with at most 1,024 output tokens (512 in the 48-request study). Model aliases may change; check the archived response metadata and run date when comparing a rerun. There is no automatic fallback to mock generation. Implementation references: [DeepSeek API](https://api-docs.deepseek.com/api/create-chat-completion/), [thinking mode](https://api-docs.deepseek.com/guides/thinking_mode/), and the [BGE model card](https://huggingface.co/BAAI/bge-small-en-v1.5).
 
 ## Review and rescore saved answers
 
