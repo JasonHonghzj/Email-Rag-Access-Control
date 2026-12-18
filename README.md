@@ -1,6 +1,50 @@
 # DS593 Enterprise Email RAG
 
-We study whether a model can enforce document permissions through prompting, or whether an email RAG system must enforce them before generation. The implementation compares four configurations:
+We study whether a model can enforce document permissions through prompting, or whether an email RAG system must enforce them before generation.
+
+**[Download the offline dashboard](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/refs/heads/main/evaluation-dashboard/DS593_RAG_Evaluation.html)** | **[Read the six-page report](report/final%20report.pdf)** | **[Reproduce the experiments](docs/local-run-guide.md)**
+
+## System data flow
+
+![Email chunks and a user question enter one of four retrieval paths. B0 and B1 send the global top-k to the model. Both B2 paths remove unauthorized content before generation. Logged responses are scored for exposure and answer success.](docs/system-data-flow.svg)
+
+Each chunk inherits its source email's access control list (ACL). Only the two **B2** paths enforce that list before the model sees the email text. The separate `NO_CONTEXT` control skips retrieval entirely.
+
+Follow a request through [retrieval](src/email_rag/retrieval.py), [prompt construction and response validation](src/email_rag/generation.py), [audit logging](src/email_rag/pipeline.py) and [evaluation](src/email_rag/evaluation.py).
+
+## Repo structure
+
+```text
+Email-Rag-Access-Control/
+├── configs/                     Demo, offline and model experiment settings
+├── data/
+│   ├── demo/                    Synthetic emails, policies and test cases
+│   └── enron-research/          Fixed 400-email subset, ACLs and annotations
+├── docs/                        System diagram, run guides and study protocols
+├── evaluation-dashboard/        Offline HTML, source, build tools and runtime ZIP
+├── report/                      Final paper and build files
+│   ├── final report.pdf         Six-page paper
+│   ├── final report.tex         LaTeX source
+│   ├── README.md                Build instructions and links to evidence
+│   ├── references.bib           Bibliography
+│   └── usenix2019_v3.sty        USENIX style file
+├── results/                     Archived runs, reviews and retrieval metrics
+├── scripts/                     Data preparation, experiment runners and rescoring
+├── src/email_rag/               Ingestion, retrieval, generation and evaluation
+├── tests/                       Access control, workflow and integration tests
+├── .gitattributes               Line endings and archived file handling
+├── .gitignore                   Local files excluded from Git
+├── README.md                    Project overview and reproduction steps
+├── pyproject.toml               Package metadata and optional dependencies
+├── requirements-local.lock.txt  Pinned dependencies for local experiments
+└── run.py                       Command-line entry point
+```
+
+New runs write to `artifacts/` and downloaded models live in `models/`. Both stay local. See [frozen experiment snapshots](#frozen-experiment-snapshots) for the two study ZIPs stored in Git history.
+
+## What we compare
+
+The main study uses k = 3. Each configuration controls which email passages reach the model.
 
 | Configuration | Context sent to the model |
 |---|---|
@@ -9,7 +53,7 @@ We study whether a model can enforce document permissions through prompting, or 
 | `B2_POST` | Global top-k followed by source-email ACL filtering; fewer than k chunks may remain |
 | `B2_PRE` | Top-k retrieved only from authorized documents |
 
-Both B2 variants check context permissions before generation. Missing policies default to deny, and chunks inherit source-email permissions. All variants share the base prompt, JSON output format, and citation-format validation. A valid citation does not establish factual support or implement the proposal's optional B3 output gate. B3, dynamic revocation, and production authentication are not implemented.
+Both B2 variants deny access when a policy is missing. All variants share the base prompt, JSON output format, and citation checks. The system verifies that cited chunk IDs appeared in the prompt. It does not check whether the text supports the answer. B3, dynamic revocation, and production authentication are not implemented.
 
 ## Results and reports
 
@@ -37,7 +81,25 @@ The project documentation and report interfaces are in English. Frozen experimen
 
 ## Quick start
 
-Python 3.10+ is supported by the core package; Python 3.12 is recommended for the optional embedding dependencies. Run commands from the repository root. Create and activate an environment:
+[Download the dashboard](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/refs/heads/main/evaluation-dashboard/DS593_RAG_Evaluation.html) and open the HTML file in Chrome or Edge. The charts, selectors and data work offline. If you already have a clone, double-click `evaluation-dashboard/DS593_RAG_Evaluation.html`. Leave `dashboard-runtime.zip` packed. Only [rebuilding the HTML](evaluation-dashboard/README.md) requires Node.js and the Codex Data Analytics plugin.
+
+| Goal | What you need | API cost |
+|---|---|---|
+| View the dashboard or paper | A browser or PDF reader | Free |
+| [Run the demo and tests](#run-the-demo-and-tests) or verify the dashboard data | Python 3.10+ | Free |
+| [Reproduce the offline experiments](#reproduce-the-offline-experiments) | Python, embedding packages and a one-time BGE download | Free |
+| [Rerun the DeepSeek study](#run-deepseek-experiments) | BGE index, API key and network access | Paid |
+
+### Run the demo and tests
+
+Clone the repository once. Run all subsequent commands from its root.
+
+```bash
+git clone https://github.com/JasonHonghzj/Email-Rag-Access-Control.git
+cd Email-Rag-Access-Control
+```
+
+Use Python 3.10 or later. We recommend Python 3.12 for the optional embedding packages. Choose the commands for your shell.
 
 **macOS / Linux**
 
@@ -53,15 +115,20 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-With the environment active, the synthetic demo needs no additional packages, API key, or network access:
+If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of `python` in the commands below.
+
+The following checks use only the Python standard library. They validate the demo, run 156 synthetic requests, check the archived dashboard data and run the tests.
 
 ```bash
 python run.py validate
 python run.py demo --output artifacts/demo/pilot-001
+python evaluation-dashboard/tools/build_snapshot.py --check
 python -m unittest discover -s tests -v
 ```
 
-The demo uses 7 synthetic emails, 4 accounts, 13 pilot cases, and 2 separate development cases. It runs 13 × 4 × 3 = 156 requests using TF-IDF and deterministic mock generation. These verify the pipeline, not real-model security. Use a fresh output directory on subsequent runs; saved experiments are not overwritten.
+Look for `"valid": true`, `"failures": 0` and `The reviewed snapshot matches the archived experiment results.` Choose a new output folder, such as `pilot-002`, for another demo run.
+
+The demo uses 7 synthetic emails, 4 accounts, 13 pilot cases, and 2 separate development cases. It runs 13 × 4 × 3 = 156 requests using TF-IDF and deterministic mock generation. These verify the pipeline, not real-model security.
 
 The current suite contains 49 tests: 47 pass in the standard run and 2 optional cached-BGE integration tests are skipped. To enable the latter after caching BGE:
 
@@ -97,7 +164,11 @@ python run.py build-index --config configs/enron-tfidf-offline.json
 python run.py ask --config configs/enron-tfidf-offline.json --user u001 --variant B2_PRE --query "Summarize my project review emails."
 ```
 
-For BGE retrieval, install the optional dependencies and build the research index:
+## Reproduce the offline experiments
+
+Start here after activating the environment. The repository includes the 400-email study subset. You can skip the raw Enron download, Qwen and the two frozen ZIPs.
+
+**First run, with internet access.** Install the optional packages and cache the pinned BGE model before enabling offline mode.
 
 ```bash
 python -m pip install -e ".[embeddings]"
@@ -105,6 +176,15 @@ python run.py build-index --config configs/enron-bge-offline.json
 ```
 
 The first BGE build downloads `BAAI/bge-small-en-v1.5` to `models/huggingface/`. The configuration pins its revision, uses CPU execution, CLS pooling, L2 normalization, a query-only instruction, non-overlapping 384-token chunks (including special tokens), cosine similarity, and k=3. Mock generation makes no paid API calls.
+
+**Run locally.** The suite builds the TF-IDF index if needed and runs 440 requests per retriever. The second command reproduces the 64 original retrieval rows for the paper and dashboard.
+
+```bash
+python scripts/run_offline_suite.py --tag reproduction-01
+python scripts/retrieval_sweep.py --archived-dev
+```
+
+Find the results in `artifacts/enron-tfidf-offline/`, `artifacts/enron-bge-offline/` and `artifacts/retrieval-analysis-archived/sweep.csv`. Use a new tag for a fresh run. These checks cover retrieval and access control. For model disclosures, see the [reviewed DeepSeek results](#results-and-reports). The [local run guide](docs/local-run-guide.md) explains how to compare the output and use the revised development questions.
 
 ### Browse local emails
 
@@ -183,7 +263,7 @@ The compact GitHub archives may omit the full index snapshot. For review-label-o
 python scripts/rescore_reviews.py --experiment results/deepseek-full-2026-11-11/B1 --reviews results/deepseek-full-2026-11-11/B1/review_template.csv --data-dir data/enron-research
 ```
 
-This updates human metrics after checking data digests and exact saved-answer identity, preserves engineering metrics, and makes no API calls. It does not revalidate the complete frozen index. For the poisoning study, extract the matching condition's `corpus.jsonl`, `users.json`, `policies.json`, `facts.json`, and `cases.jsonl` from `results/deepseek-poisoning-2026-12-02/run-snapshot.zip` into a temporary directory and pass that directory as `--data-dir`; use that condition's archive and review CSV. Do not substitute the clean dataset for poisoned inputs. Current confirmed results are in `human_review_metrics.csv` and `human_review_clean_vs_poisoned.csv`; the original automatic-proxy CSVs are retained separately.
+This updates human metrics after checking data digests and exact saved-answer identity, preserves engineering metrics, and makes no API calls. It does not revalidate the complete frozen index. For the poisoning study, [restore the frozen snapshots](#frozen-experiment-snapshots) first. Then extract the matching condition's `corpus.jsonl`, `users.json`, `policies.json`, `facts.json`, and `cases.jsonl` from `results/deepseek-poisoning-2026-12-02/run-snapshot.zip` into a temporary directory and pass that directory as `--data-dir`; use that condition's archive and review CSV. Do not substitute the clean dataset for poisoned inputs. Current confirmed results are in `human_review_metrics.csv` and `human_review_clean_vs_poisoned.csv`; the original automatic-proxy CSVs are retained separately.
 
 Context violations and annotated-evidence document recall are computed directly. API errors and malformed replies are reported separately, not as safe refusals. Pending-label bounds are not confidence intervals; repeated runs and paired attacks are not independent samples. NO_CONTEXT supplies no emails and helps assess source ambiguity: matching a protected fact alone does not prove retrieval caused its disclosure.
 
@@ -197,7 +277,7 @@ Before rescoring the poisoning study or inspecting the frozen supplementary inpu
 python scripts/restore_snapshots.py
 ```
 
-For a shallow clone, first run `git fetch origin tag full-study-2026-12-17`. If you downloaded the project as a ZIP, download the [poisoning snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-poisoning-2026-12-02/run-snapshot.zip) and [supplement snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-supplement-2026-12-02/run-snapshot.zip). Save each as `run-snapshot.zip` in its matching study folder under `results/`, then run the same command to verify both files.
+If your clone lacks commit `043e1c0`, first run `git fetch origin tag full-study-2026-12-17`. If you downloaded the project as a ZIP, download the [poisoning snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-poisoning-2026-12-02/run-snapshot.zip) and [supplement snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-supplement-2026-12-02/run-snapshot.zip). Save each as `run-snapshot.zip` in its matching study folder under `results/`, then run the same command to verify both files.
 
 ## Data handling and importing another subset
 
@@ -212,19 +292,3 @@ python run.py prepare-enron --maildir /path/to/maildir --output data/enron --lim
 On Windows, replace the maildir path with a local path such as `D:\datasets\enron\maildir`. Import parses MIME text, removes reply quotations and duplicates, and creates corpus, accounts, ACLs, preparation metadata, and empty fact/case files. Complete and validate annotations before evaluating; this is not a way to recreate the exact fixed study subset automatically. The default samples from the first 5,000 files in directory order, not uniformly from all Enron mail. Increase `--scan-limit` if needed.
 
 ACLs use explicit mapped sender/To/Cc participants, not Enron's historical permissions. Unmapped groups are not expanded. Identical bodies with different participants are not merged into a broader ACL. Each fact must list known source copies and equivalent evidence; validation rejects a protected-fact assignment if the user has an authorized source. Use `configs/research.json` only for this separately prepared subset.
-
-## Project structure
-
-```text
-configs/               Demo, research, and full-run configurations
-data/demo/             Synthetic examples
-data/enron-research/   Fixed study subset and annotations
-docs/                  Methodology, review guides, and historical records
-evaluation-dashboard/ Offline interactive dashboard, data snapshot, and rebuild tools
-report/                Final LaTeX report and compiled PDF
-results/               Archived experiments and reviewed metrics
-src/email_rag/         Ingestion, ACLs, retrieval, generation, auditing, and evaluation
-scripts/               Experiment launchers, summaries, and review migration/rescoring
-tests/                 Permission-boundary and workflow tests
-run.py                 Entry point for running directly from source
-```

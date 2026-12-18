@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="522" viewBox="0 0 1080 522" role="img" aria-labelledby="title desc">
+  <title id="title">DS593 Enterprise Email RAG | System data flow</title>
+  <desc id="desc">Email chunks retain their source IDs. A user ID and question select context via one of four retrieval variants. B0 sends global results, B1 adds access labels, B2_POST filters after ranking, and B2_PRE filters before ranking. The generator returns an answer or refusal with citation IDs. Researchers evaluate the logged context and responses.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 9 4.5 0 9Z" fill="#526a83"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #142e49; }
+      .stage { font-size: 16px; font-weight: bold; letter-spacing: 1.5px; fill: #406080; }
+      .name { font-size: 22px; font-weight: bold; }
+      .note { font-size: 18px; fill: #415a74; }
+      .variant { font: bold 20px Consolas, 'Courier New', monospace; text-anchor: middle; fill: white; }
+      .box { fill: white; stroke: #c7d6e4; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #526a83; stroke-width: 2.4; marker-end: url(#arrow); }
+      .icon { fill: none; stroke: #285a9e; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="1080" height="522" rx="16" fill="#f4f7fb"/>
+  <text class="stage" x="24" y="37">01  INPUTS</text>
+  <text class="stage" x="300" y="37">02  RETRIEVAL · ONE VARIANT PER REQUEST</text>
+  <text class="stage" x="822" y="37">03  GENERATION</text>
+
+  <!-- Index construction and request inputs -->
+  <rect class="box" x="24" y="58" width="224" height="98" rx="12"/>
+  <g class="icon" transform="translate(44 81)">
+    <rect width="26" height="19" rx="3"/>
+    <path d="m1 2 12 9L25 2"/>
+  </g>
+  <text class="name" x="81" y="98">Email corpus</text>
+  <text class="note" x="44" y="131">Messages + ACLs</text>
+  <path class="flow" d="M136 156v25"/>
+  <rect class="box" x="24" y="184" width="224" height="106" rx="12"/>
+  <g class="icon" transform="translate(44 205)">
+    <ellipse cx="13" cy="4" rx="12" ry="4"/>
+    <path d="M1 4v15c0 6 24 6 24 0V4M1 11c0 6 24 6 24 0"/>
+  </g>
+  <text class="name" x="81" y="225">Chunk index</text>
+  <text class="note" x="44" y="253">TF-IDF or BGE</text>
+  <text class="note" x="44" y="276">Source IDs retained</text>
+  <rect x="24" y="312" width="224" height="84" rx="12" fill="#e2edff" stroke="#abc7ed"/>
+  <g class="icon" transform="translate(44 330)">
+    <circle cx="13" cy="5" r="5"/>
+    <path d="M2 21c0-12 22-12 22 0Z"/>
+  </g>
+  <text class="name" x="81" y="349">Request</text>
+  <text class="note" x="44" y="377">User ID + question</text>
+  <path d="M248 354h14q10 0 10-10V227" fill="none" stroke="#526a83" stroke-width="2.4"/>
+  <path class="flow" d="M248 227h48"/>
+  <circle cx="272" cy="227" r="4" fill="#526a83"/>
+
+  <!-- Each row describes an alternative path through the retriever. -->
+  <rect class="box" x="300" y="58" width="468" height="338" rx="12"/>
+  <path fill="#ddf4ef" d="M301 227h466v157q0 11-11 11H312q-11 0-11-11Z"/>
+  <path stroke="#c7d6e4" d="M317 142h434M301 227h466M317 311h434"/>
+  <rect x="316" y="81" width="117" height="38" rx="7" fill="#375983"/>
+  <rect x="316" y="166" width="117" height="38" rx="7" fill="#375983"/>
+  <rect x="316" y="250" width="117" height="38" rx="7" fill="#08685f"/>
+  <rect x="316" y="335" width="117" height="38" rx="7" fill="#08685f"/>
+  <g class="variant">
+    <text class="variant" x="374" y="107">B0</text>
+    <text class="variant" x="374" y="192">B1</text>
+    <text class="variant" x="374" y="276">B2_POST</text>
+    <text class="variant" x="374" y="361">B2_PRE</text>
+  </g>
+  <text class="name" x="451" y="95">Global top-k</text>
+  <text class="note" x="451" y="122">Send all selected chunks.</text>
+  <text class="name" x="451" y="180">Prompt only</text>
+  <text class="note" x="451" y="207">Label access on the global top-k.</text>
+  <text class="name" x="451" y="264">Rank, then filter</text>
+  <text class="note" x="451" y="291">Drop denied chunks from top-k.</text>
+  <text class="name" x="451" y="349">Filter, then rank</text>
+  <text class="note" x="451" y="376">Rank only authorized chunks.</text>
+
+  <!-- Model input and validated response -->
+  <path class="flow" d="M768 154h50"/>
+  <rect x="822" y="58" width="234" height="182" rx="12" fill="#173753"/>
+  <text x="842" y="93" style="font-size:16px;letter-spacing:1.5px;font-weight:bold;fill:#94e4d9">PROMPT</text>
+  <text x="842" y="124" style="font-size:19px;fill:white">Question + selected</text>
+  <text x="842" y="149" style="font-size:19px;fill:white">email chunks</text>
+  <path d="M842 170h194" stroke="#58748d"/>
+  <text class="name" x="842" y="210" style="fill:white">Generate reply</text>
+  <path class="flow" d="M939 240v32"/>
+  <rect class="box" x="822" y="276" width="234" height="120" rx="12"/>
+  <text class="name" x="842" y="311">JSON response</text>
+  <text class="note" x="842" y="343">Answer or refusal</text>
+  <text class="note" x="842" y="369">+ citation IDs</text>
+
+  <!-- The audit path is separate from the response. -->
+  <path class="flow" stroke-dasharray="5 4" d="M534 396v32"/>
+  <path class="flow" stroke-dasharray="5 4" d="M939 396v32"/>
+  <rect x="24" y="432" width="1032" height="68" rx="12" fill="#e4ebf4"/>
+  <text class="stage" x="44" y="472">04  EVALUATION</text>
+  <text class="name" x="251" y="473">Audit log</text>
+  <path class="flow" d="M366 466h39"/>
+  <text class="name" x="424" y="473">Score and review</text>
+  <path class="flow" d="M625 466h39"/>
+  <text class="name" x="685" y="473">Fact exposure + answer success</text>
+</svg>
