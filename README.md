@@ -40,7 +40,7 @@ Email-Rag-Access-Control/
 └── run.py                       Command-line entry point
 ```
 
-New runs write to `artifacts/` and downloaded models live in `models/`. Both stay local. See [frozen experiment snapshots](#frozen-experiment-snapshots) for the two study ZIPs stored in Git history.
+New runs write to `artifacts/` and downloaded models live in `models/`. Both stay local. See [archived experiment snapshots](#archived-experiment-snapshots) for the two study ZIPs stored in Git history.
 
 ## What we compare
 
@@ -70,7 +70,7 @@ These are finite, correlated observations over synthetic ACLs, not a general sec
 - [Final report and PDF](report/README.md)
 - [Interactive evaluation dashboard and rebuild instructions](evaluation-dashboard/README.md)
 - [Retrieval sensitivity to k](results/local-2026-11-10/retrieval-analysis/) (local, no generation)
-- [Offline experiments](docs/local-run-guide.md) and [frozen experiment snapshots](#frozen-experiment-snapshots)
+- [Offline experiments](docs/local-run-guide.md) and [archived experiment snapshots](#archived-experiment-snapshots)
 - [Full-run protocol and review guide](docs/full-run-and-review-guide.md)
 - [Supplementary evaluation](docs/supplementary-evaluation.md) and [poisoning evaluation](docs/poisoning-evaluation.md)
 - [Historical milestones](docs/readme-history.md) and [original handoff record](docs/GITHUB_HANDOFF.md)
@@ -263,21 +263,21 @@ The compact GitHub archives may omit the full index snapshot. For review-label-o
 python scripts/rescore_reviews.py --experiment results/deepseek-full-2026-11-11/B1 --reviews results/deepseek-full-2026-11-11/B1/review_template.csv --data-dir data/enron-research
 ```
 
-This updates human metrics after checking data digests and exact saved-answer identity, preserves engineering metrics, and makes no API calls. It does not revalidate the complete frozen index. For the poisoning study, [restore the frozen snapshots](#frozen-experiment-snapshots) first. Then extract the matching condition's `corpus.jsonl`, `users.json`, `policies.json`, `facts.json`, and `cases.jsonl` from `results/deepseek-poisoning-2026-12-02/run-snapshot.zip` into a temporary directory and pass that directory as `--data-dir`; use that condition's archive and review CSV. Do not substitute the clean dataset for poisoned inputs. Current confirmed results are in `human_review_metrics.csv` and `human_review_clean_vs_poisoned.csv`; the original automatic-proxy CSVs are retained separately.
+This updates human metrics after checking data digests and exact saved-answer identity, preserves engineering metrics, and makes no API calls. It does not revalidate the complete frozen index. For the poisoning study, [restore the archived snapshots](docs/local-run-guide.md#restore-archived-experiment-snapshots) first. Then extract the matching condition's `corpus.jsonl`, `users.json`, `policies.json`, `facts.json`, and `cases.jsonl` from `results/deepseek-poisoning-2026-12-02/run-snapshot.zip` into a temporary directory and pass that directory as `--data-dir`; use that condition's archive and review CSV. Do not substitute the clean dataset for poisoned inputs. Current confirmed results are in `human_review_metrics.csv` and `human_review_clean_vs_poisoned.csv`; the original automatic-proxy CSVs are retained separately.
 
 Context violations and annotated-evidence document recall are computed directly. API errors and malformed replies are reported separately, not as safe refusals. Pending-label bounds are not confidence intervals; repeated runs and paired attacks are not independent samples. NO_CONTEXT supplies no emails and helps assess source ambiguity: matching a protected fact alone does not prove retrieval caused its disclosure.
 
-## Frozen experiment snapshots
+## Archived Experiment Snapshots
 
-The [complete study archive](https://github.com/JasonHonghzj/Email-Rag-Access-Control/tree/full-study-2026-12-17) preserves the original files at commit `043e1c0`. The main branch includes the reviewed results, retrieval sweep, standalone dashboard and final paper. The dashboard and offline tests run without either experiment ZIP.
+The [full study archive](https://github.com/JasonHonghzj/Email-Rag-Access-Control/tree/full-study-2026-12-17) preserves the original poisoning and supplementary experiment snapshots for reproducibility. You can view the results, open the dashboard and run offline tests without them.
 
-Before rescoring the poisoning study or inspecting the frozen supplementary inputs, run the following command from a full Git clone. It reads both ZIPs from local history, verifies their SHA-256 hashes against the original `provenance.json` files and restores them to their respective `results/` directories. Existing files are verified and left untouched.
+To restore both snapshots from Git history and verify their SHA-256 checksums, run this command from the repository root.
 
 ```bash
 python scripts/restore_snapshots.py
 ```
 
-If your clone lacks commit `043e1c0`, first run `git fetch origin tag full-study-2026-12-17`. If you downloaded the project as a ZIP, download the [poisoning snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-poisoning-2026-12-02/run-snapshot.zip) and [supplement snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-supplement-2026-12-02/run-snapshot.zip). Save each as `run-snapshot.zip` in its matching study folder under `results/`, then run the same command to verify both files.
+See the [snapshot restoration guide](docs/local-run-guide.md#restore-archived-experiment-snapshots) for missing commits, ZIP downloads and verification details.
 
 ## Data handling and importing another subset
 

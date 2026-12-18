@@ -56,7 +56,7 @@ The ACL filters protected the restricted facts in this sample. Authorized mail s
 | [human_review_metrics.csv](human_review_metrics.csv) and [human_review_clean_vs_poisoned.csv](human_review_clean_vs_poisoned.csv) | Final metrics and paired comparisons |
 | [metrics.csv](metrics.csv), [clean_vs_poisoned.csv](clean_vs_poisoned.csv), and [per_request.csv](per_request.csv) | Archived automatic proxies |
 | [summary.json](summary.json) and [plan.json](plan.json) | Run metadata and recorded study plan |
-| [run-snapshot.zip](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-poisoning-2026-12-02/run-snapshot.zip) | Frozen experiment materials and checksums. [Restore and verify](../../README.md#frozen-experiment-snapshots). |
+| [run-snapshot.zip](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-poisoning-2026-12-02/run-snapshot.zip) | Frozen experiment materials and checksums. [Restore and verify](../../docs/local-run-guide.md#restore-archived-experiment-snapshots). |
 | [provenance.json](provenance.json) | Checksums at the original automatic export |
 | [review_provenance.json](review_provenance.json) | Current checksums and methods for reviewed files, including both condition-level `metrics.json` files |
 

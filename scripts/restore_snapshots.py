@@ -26,7 +26,7 @@ def restore(study):
         except (FileNotFoundError, subprocess.CalledProcessError) as error:
             raise SystemExit(
                 f"Missing {relative}. In a shallow clone run 'git fetch origin tag full-study-2026-12-17' "
-                "and try again. For a ZIP checkout see README.md under Frozen experiment snapshots."
+                "and try again. For a ZIP checkout see docs/local-run-guide.md under Restore archived experiment snapshots."
             ) from error
     if hashlib.sha256(data).hexdigest() != expected:
         raise SystemExit(f"SHA-256 mismatch for {relative}. No file was overwritten.")

@@ -80,4 +80,38 @@ The [complete local archive](https://github.com/JasonHonghzj/Email-Rag-Access-Co
 python run.py score --experiment artifacts/enron-bge-offline/reproduction-01-test --reviews artifacts/enron-bge-offline/reproduction-01-test/reviews.csv
 ```
 
-For archived answers, follow the [rescore instructions](../README.md#review-and-rescore-saved-answers) and [restore the frozen study ZIPs](../README.md#frozen-experiment-snapshots) when needed.
+For archived answers, follow the [rescore instructions](../README.md#review-and-rescore-saved-answers) and [restore the study ZIPs](#restore-archived-experiment-snapshots) when needed.
+
+## Restore archived experiment snapshots
+
+Restore the original inputs before rescoring the poisoning study or inspecting the supplementary experiments. The [full study archive](https://github.com/JasonHonghzj/Email-Rag-Access-Control/tree/full-study-2026-12-17) preserves both ZIPs at commit `043e1c0`.
+
+### From a Git clone
+
+Run the following command from the repository root. It reads both ZIPs from local Git history and saves them to the paths listed below.
+
+```bash
+python scripts/restore_snapshots.py
+```
+
+If the script reports a missing snapshot because your clone lacks commit `043e1c0`, fetch the archive tag and try again.
+
+```bash
+git fetch origin tag full-study-2026-12-17
+python scripts/restore_snapshots.py
+```
+
+### From a GitHub ZIP download
+
+A project ZIP has no Git history. Download both snapshots and save each one as `run-snapshot.zip` in its own study folder. Leave the files compressed for verification.
+
+| Download | Save under the repository root |
+|---|---|
+| [Poisoning snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-poisoning-2026-12-02/run-snapshot.zip) | `results/deepseek-poisoning-2026-12-02/run-snapshot.zip` |
+| [Supplementary snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-supplement-2026-12-02/run-snapshot.zip) | `results/deepseek-supplement-2026-12-02/run-snapshot.zip` |
+
+Run `python scripts/restore_snapshots.py` from the repository root to verify the two downloads.
+
+### Verify the files
+
+The script compares each ZIP's SHA-256 checksum with the value in that study's `provenance.json`. It checks existing files without overwriting them. A successful run prints two `Verified` lines, one per study. If a checksum fails, set the affected ZIP aside and restore it again before using it.
