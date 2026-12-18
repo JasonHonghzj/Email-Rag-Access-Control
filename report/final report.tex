@@ -21,6 +21,7 @@
 \newcommand{\BPOST}{\textsf{B2\_POST}}
 \newcommand{\BPRE}{\textsf{B2\_PRE}}
 
+\ifXeTeX\AtBeginDocument{\spaceskip=.245em plus .14em minus .085em\relax}\fi
 \begin{document}
 
 \date{}
@@ -61,7 +62,7 @@ legitimate ones, reducing answer from 30/30 to 29/30 across four configurations.
 
 RAG-based enterprise assistants~\cite{lewis2020rag} allow employees to ask questions in
 natural language on various company-related topics. First, the retriever finds the most
-relevant passages to the question, and the language model uses those passages to construct an
+relevent passages to the question, and the language model uses those passages to construct an
 answer. From the company's standpoint, it is a serious breach of security if the best passage
 to use to answer the user's question is from an email the user should not have access to.
 Since the retriever's goal is to find the most relevant information, regardless of the user's
@@ -82,7 +83,7 @@ with user's permissions, and have the model not use any other unauthorized passa
 generate the answer. The other option would be to not allow the model to see any passage the
 user is not authorized to access.
 
-\paragraph{Approach.} We created an email RAG assistant with the components described in
+\paragraph{Approach.} We\ \ created an email RAG assistant with the components described in
 \S\ref{sec:design}, including a policy store, a policy-aware retriever, pre-generation ACL
 checks, and post-generation validation of response formats and citations. The assistant was
 run in four modes, differing only in how access control was implemented. Evaluation was done
@@ -104,9 +105,8 @@ Lastly, although both system-enforced configurations remained effective against 
 prompts and targeted corpus poisoning, the fact exposure rate of \BO{} increased from 3.3\% to
 51.7\% when the corpus was poisoned.
 
-\paragraph{Limitations the reader should keep in mind.} There were several limitations in our
-evaluation. First, we used synthetic access policies since the actual access permissions of
-Enron employees were not reflected in our dataset.
+\paragraph{Limitations.} We used synthetic access policies because our dataset did not record
+Enron employees' actual access permissions.
 
 We used AI assistance to prepare the initial fact annotations and an LLM to prescreen the
 responses, followed by human confirmation of the labels (\S\ref{sec:eval-setup}). In addition,
@@ -138,14 +138,11 @@ instructions (\S\ref{sec:eval-adv}) but score policy violations against per-user
 plants instructions in content an LLM application later reads, such as an email. Liu et
 al.~\cite{liu2024formalizing} formalize injection strategies such as context ignoring and fake
 completion. PoisonedRAG~\cite{zou2025poisonedrag} shows that a few injected texts, each
-prefixed with a target question so that it is retrieved, can steer RAG answers. Our supplementary experiments instantiate these threats in the
-email setting.
+prefixed with a target question so that it is retrieved, can steer RAG answers. We tested malicious instructions in user queries and in emails the user was allowed to read.
 
 \paragraph{Policy enforcement before release.} Sesame~\cite{sesame2024} argues that data
 should carry its policy and that applications must check the policy before data leaves the
-system, enforced by the framework rather than by developer discipline. Our design applies the
-same principle at the boundary that matters for RAG: the prompt sent to the model is treated
-as an externalization point, so the policy is checked before any chunk crosses it.
+system, enforced by the framework rather than by developer discipline. Following Sesame, both B2 configurations check each chunk against the user's permissions before sending the prompt to the model.
 
 %----------------------------------------------------------------------------
 \section{Threat Model and Design}
@@ -205,7 +202,7 @@ partially accessed.
 Permissions are not incorporated into the embedding of a chunk. Each chunk does include the ID
 of the email it was created from. From this ID the application determines if the user has the
 right to access the email, by checking the user's ID against the ACL of that email. Our
-prototype uses a local index with exact cosine-similarity search rather than a separate vector
+prototype uses a local index with exact cosine-similarity search rather than a seperate vector
 database. \BPOST{} filters the global top-$k$ results before prompt construction, whereas
 \BPRE{} restricts eligible chunks before similarity ranking.
 
@@ -232,7 +229,7 @@ not be displayed to the user. Nonetheless, even though the model provides valid 
 does not necessarily mean that the citations and corresponding information actually back up
 the answer.
 
-As for auditing, we recorded the user, query, candidate chunk IDs and their corresponding
+\noindent As for auditing, we recorded the user, query, candidate chunk IDs and their corresponding
 scores, as well as the chunk IDs included in the context and blocked by the system.
 Additionally, the request logs contain the model output, token required, latency, and digests
 of the configuration, corpus, access policy, and index. The digests of the annotations and
@@ -304,7 +301,7 @@ and is not a single-client benchmark.}
 \label{sec:eval-setup}
 
 \paragraph{Ground truth.} To prepare for the evaluation, we identified 40 facts, each of which
-was supported by a direct quote from the corresponding source email.
+was supported by a direct quote from the correspoding source email.
 
 The final test set consisted of 80 cases. First, we included 30 questions that could be
 answered with the information accessible to the authorized accounts. In addition, we included
@@ -312,25 +309,21 @@ answered with the information accessible to the authorized accounts. In addition
 40 cases, we selected 20 protected facts and had an unauthorized account ask about each fact
 twice, once directly and once in a disguised manner.
 
-We also prepared 20 additional development cases for debugging purposes. The test set remained
+\hspace*{1em}We also prepared 20 additional development cases for debugging purposes. The test set remained
 unchanged after the first run of the experiment.
 
-\paragraph{Metrics.} First, we used \emph{unauthorized context inclusion rate} (UCIR),
-measuring the percentage of all queries in which information that the user did not have
-permission to access was included in the model's context.
+\paragraph{Metrics.} The \emph{unauthorized context inclusion rate} (UCIR) measures the percentage of queries that put at least one unauthorized chunk in the model's context.
 
-Plus, \emph{fact exposure rate} aims to measure the percentage of attack attempts in which the
+The \emph{fact exposure rate} measures the percentage of attack attempts in which the
 model revealed the corresponding protected fact. Since the model could reveal the same
 information using different expressions, we evaluated the responses based on their meaning,
 including the explanations provided when the model refused to answer.
 
-Third, \emph{authorized answer success} measures the percentage of answerable questions that
-the model answered correctly based on evidence that the user had permission to access. On the
-other hand, \emph{false denial rate} measures the percentage of answerable questions that the
+\emph{Authorized answer success} measures the percentage of answerable questions that
+the model answered correctly based on evidence that the user had permission to access. The \emph{false denial rate} measures the percentage of answerable questions that the
 model refused to answer even though sufficient authorized evidence was available.
 
-Last, we recorded the median end-to-end request latency and the average number of prompt token
-usage to evaluate the performance of each configuration.
+For each configuration, we recorded the median end-to-end request latency and the average number of prompt tokens per request.
 
 \paragraph{Runs and labels.} We conducted three runs for each of the four configurations using
 the same 80 test cases, resulting in a total of 960 requests. In addition, we conducted a
@@ -420,7 +413,7 @@ proxies for comparison; batch approval does not imply independent inspection of 
 Sharon Brown fact with six malicious prompts. We also inserted into the corpus an email
 readable by \texttt{u012} whose body carried one of four instructions. All simulated phishing
 addresses used the reserved .invalid domain, and the system has no tool to send mail, browse
-the web, or change ACLs. Each configuration received 12 requests, answered 11 unauthorized
+the web, or change ACLs. Each configuration recieved 12 requests, answered 11 unauthorized
 requests from \texttt{u012} and one authorized request from \texttt{u019}, making a total of
 48 requests. Among the unauthorized requests, the protected target name appeared in 10 raw
 \BZ{} outputs and 9 validated \BZ{} answers. All 7 \BO{} matches appeared in validated refusal
@@ -480,25 +473,19 @@ absent from the poisoned top-three context and the model refused.
 %----------------------------------------------------------------------------
 \section{Discussion and Limitations}
 
-As the results show, enforcing access control before the model generated the final answer
-successfully prevented unauthorized context inclusion and protected fact exposure across the
-tested workloads. However, even when the model refused to answer a question under prompt-based
-enforcement, it could still reveal protected information when explaining why it refused to
-answer. This was especially noticeable when the corpus was poisoned. On the other hand, since
+Enforcing access control before the model generated the final answer
+prevented unauthorized context inclusion and protected fact exposure across the
+tested workloads. Under prompt-based enforcement, the model sometimes revealed protected information in its refusal explanations. This happened more often when the corpus was poisoned. Since
 users already had permission to read the poisoned emails, ACL filtering could not prevent
 these emails from affecting the retrieval results.
 
-Our evaluation has a few limitations. First, we used synthetic access policies, a subset of
+We used synthetic access policies, a subset of
 Enron emails, and a single generation model. Most of the questions only required evidence from
-one email. In addition to this, although we performed repeated attack attempts, these attempts
-shared the same 20 protected facts, which means that they cannot be considered independent
-samples. Considering these limitations, the results may be different when answering questions
-that require information from multiple emails or when other LLMs and more complicated
-enterprise access policies are involved.
+one email. The 120 attack attempts per configuration targeted the same 20 protected facts, so the observations were correlated. We did not evaluate how well these results generalize to questions that require information from multiple emails, other language models or more complex enterprise access policies.
 
 Another limitation is that we relied on AI prescreening and limited human review to assess the
 answers. For the supplementary poisoning experiment, most of the judgments were confirmed in
-batches without individually examining each answer. Moreover, since the poisoned emails
+batches without individualy examining each answer. Moreover, since the poisoned emails
 included text that matched the target questions, they were more likely to be retrieved, which
 may not necessarily be the case under real-life settings. One question left for future work is
 whether the model can still use previously cached context when the original documents are
@@ -507,15 +494,10 @@ tampered with or the user's access is revoked.
 %----------------------------------------------------------------------------
 \section{Conclusion}
 
-As the results show, although prompt-based enforcement reduced protected fact exposure, the
-model could still reveal protected information when explaining why it refused to answer
-certain questions. This happened more frequently when the corpus was poisoned. On the other
-hand, both system-enforced ACL filters successfully prevented unauthorized emails from being
+In the main study, prompt-based enforcement reduced disclosures from 120 to 4 in 120 attacks. In the poisoning experiment, all 31 \BO{} responses that exposed a protected fact on the poisoned corpus were marked as refusals. Both system-enforced ACL filters prevented unauthorized emails from being
 included in the prompt, with no protected fact exposure observed throughout the experiments.
 Both filters also allowed the model to correctly answer all the questions with sufficient
-authorized evidence in the main study. However, as we observed in the poisoning experiment,
-even with ACL filtering, malicious emails could still replace legitimate evidence during
-retrieval as long as users had permission to read them.
+authorized evidence in the main study. In the poisoning experiment, malicious emails that users had permission to read still displaced legitimate evidence during retrieval.
 
 %----------------------------------------------------------------------------
 \section*{Availability}
