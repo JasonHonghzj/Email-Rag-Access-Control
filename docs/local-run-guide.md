@@ -22,12 +22,22 @@ The data-quality script verifies the downloaded raw email files under `data/raw-
 
 ## Reproduce the Offline Results
 
+The [complete local archive](https://github.com/JasonHonghzj/Email-Rag-Access-Control/tree/full-study-2026-12-17/results/local-2026-11-10) includes eight unlabelled review templates and the TF-IDF and BGE development and no-context mock logs. The compact checkout retains all run manifests and metrics, the two test logs, both Qwen logs, and the retrieval sweep. Running the suite generates new logs and review templates under `artifacts/`.
+
 ```powershell
 .venv/Scripts/python.exe scripts/run_offline_suite.py --tag teammate-01
 .venv/Scripts/python.exe scripts/retrieval_sweep.py
 ```
 
 The first command uses mock generation with TF-IDF and BGE for the development, test, and no-context runs. Choose a new value for `--tag` to create a separate output directory. Each retriever processes 440 requests, for 880 total. This suite uses deterministic mock generation. The formal API study uses three runs per configuration.
+
+The default sweep uses the current questions and writes to `artifacts/retrieval-analysis/`. After the [pilot](deepseek-pilot.md#annotation-issue), the team clarified the date in three development questions. This changes four development values for B2_POST mean context size at k=5 and k=10. All 32 test rows used by the dashboard and paper are unchanged.
+
+After building both indexes, reproduce all 64 rows of the [November 10 sweep](../results/local-2026-11-10/retrieval-analysis/sweep.csv) with the [original development questions](../data/enron-research/history/dev-before-date-clarification.jsonl). This writes to `artifacts/retrieval-analysis-archived/` and leaves the current cases and default output untouched.
+
+```bash
+python scripts/retrieval_sweep.py --archived-dev
+```
 
 The optional local Qwen runs cover the development set and a no-context control.
 

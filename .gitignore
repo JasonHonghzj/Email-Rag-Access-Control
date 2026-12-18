@@ -9,3 +9,12 @@ models/
 *.partial
 .worktmp/
 data/raw-enron/
+
+# Frozen originals are in the full-study-2026-12-17 tag.
+/results/deepseek-poisoning-2026-12-02/run-snapshot.zip
+/results/deepseek-supplement-2026-12-02/run-snapshot.zip
+/results/local-2026-11-10/*/review_template.csv
+/results/local-2026-11-10/bge-dev/attempts.jsonl
+/results/local-2026-11-10/tfidf-dev/attempts.jsonl
+/results/local-2026-11-10/bge-test-control/attempts.jsonl
+/results/local-2026-11-10/tfidf-test-control/attempts.jsonl

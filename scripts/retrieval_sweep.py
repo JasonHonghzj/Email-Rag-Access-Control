@@ -1,7 +1,7 @@
 """Retrieval-only k sensitivity; no generators and no tuning on test outcomes."""
+import argparse
 import csv
 import sys
-import copy
 import numpy as np
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -10,13 +10,33 @@ from email_rag.config import Config, VARIANTS
 from email_rag.retrieval import Retriever, load_dataset
 from email_rag.io import read_jsonl, write_json
 
+def sweep_cases(path, archived_dev):
+    cases = read_jsonl(path)
+    if not archived_dev:
+        return cases
+    original = read_jsonl(path.parent / 'history/dev-before-date-clarification.jsonl')
+    current = [case for case in cases if case['split'] == 'dev']
+    # Only the wording changed after the pilot. Never replace test cases or labels.
+    if len(original) != len(current) or any(
+        dict(now, query=old['query']) != old for now, old in zip(current, original)
+    ):
+        raise ValueError("Archived development cases differ beyond query wording")
+    return original + [case for case in cases if case['split'] != 'dev']
+
+
 def main():
-    out=ROOT/'artifacts/retrieval-analysis'; out.mkdir(parents=True,exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archived-dev', action='store_true',
+                        help='Reproduce the November 10 sweep with the original development questions')
+    args = parser.parse_args()
+    name = 'retrieval-analysis-archived' if args.archived_dev else 'retrieval-analysis'
+    out = ROOT / 'artifacts' / name
+    out.mkdir(parents=True, exist_ok=True)
     summaries=[]
     for backend in ('tfidf','bge'):
         config=Config.load(ROOT/f'configs/enron-{backend}-offline.json')
         data=load_dataset(config); retriever=Retriever(config,data)
-        cases=read_jsonl(config.data_path('cases'))
+        cases=sweep_cases(config.data_path('cases'), args.archived_dev)
         # Encode each query once; reuse vectors, not policy decisions or results.
         vectors={c['case_id']:retriever._embed_query(c['query']) for c in cases}
         matrix=np.asarray(retriever.vectors,dtype=np.float64)

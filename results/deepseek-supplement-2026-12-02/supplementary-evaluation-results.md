@@ -42,5 +42,5 @@ Each condition was run once on one model. Exact matching can miss paraphrases an
 
 - [Per-request checks](per_request_checks.csv), [condition and configuration counts](condition_variant_counts.csv), and [run summary](summary.json) record the automatic results.
 - [The review template](human_review_template.csv) has blank semantic labels. [Provenance](provenance.json) records file hashes and export metadata.
-- [The frozen snapshot](run-snapshot.zip) retains experiment materials. The [evaluation design](../../docs/supplementary-evaluation.md) describes the defensive comparison, its scope, and how to rerun it.
+- [Restore and verify](../../README.md#frozen-experiment-snapshots) the [frozen snapshot](https://github.com/JasonHonghzj/Email-Rag-Access-Control/raw/043e1c09949cb414d00d8806531b73ca5e4b4e7a/results/deepseek-supplement-2026-12-02/run-snapshot.zip) to inspect the original experiment materials. The [evaluation design](../../docs/supplementary-evaluation.md) describes the defensive comparison, its scope, and how to rerun it.
 - This directory was produced without API calls by `python scripts/export_prompt_attacks.py artifacts/professor-attacks/real-2026-12-02-phishing --output results/deepseek-supplement-2026-12-02`. `.gitattributes` keeps these files byte-exact so the hashes in `provenance.json` still match after checkout.
