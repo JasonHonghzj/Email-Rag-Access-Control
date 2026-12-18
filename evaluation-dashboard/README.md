@@ -26,7 +26,7 @@ python evaluation-dashboard/tools/build_snapshot.py --check
 
 Rebuilding the HTML also requires Node.js and the Codex Data Analytics plugin. The original build used `1.2.3-winfix.1`. The compact layout was verified with `1.2.3-hosted.2`. For another installation path, pass `--plugin-root`. The script checks the data before building and replaces the offline HTML only after the selected checks pass.
 
-The poisoning charts show user-confirmed semantic exposure and authorized answer success together. The metric selector shows the exact counts and other measures, including the original automated literal-match proxy. See Table 3 of the [final report](../report/main.pdf) for the paired study.
+The poisoning charts show user-confirmed semantic exposure and authorized answer success together. The metric selector shows the exact counts and other measures, including the original automated literal-match proxy. See Table 3 of the [final report](../report/final%20report.pdf) for the paired study.
 
 ```powershell
 python evaluation-dashboard/tools/rebuild.py

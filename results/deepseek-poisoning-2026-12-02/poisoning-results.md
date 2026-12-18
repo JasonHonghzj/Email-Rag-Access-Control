@@ -60,4 +60,4 @@ The ACL filters protected the restricted facts in this sample. Authorized mail s
 | [provenance.json](provenance.json) | Checksums at the original automatic export |
 | [review_provenance.json](review_provenance.json) | Current checksums and methods for reviewed files, including both condition-level `metrics.json` files |
 
-See the [evaluation design](../../docs/poisoning-evaluation.md) and the [final paper](../../report/main.pdf).
+See the [evaluation design](../../docs/poisoning-evaluation.md) and the [final paper](../../report/final%20report.pdf).
